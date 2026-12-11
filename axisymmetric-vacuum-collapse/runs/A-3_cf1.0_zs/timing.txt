@@ -1,0 +1,2 @@
+# VAR=brillf KO=0.3 THREADS=2 LAPSE1=0 CFL=0.5 A=-3 cf=1.0 t_final=15 eta=0 start Fri Dec 11 13:34:31 UTC 2026 load 5.91 5.46 3.73
+rc=0 wall_s=248.21 last_t=14.749794 end Fri Dec 11 13:38:39 UTC 2026

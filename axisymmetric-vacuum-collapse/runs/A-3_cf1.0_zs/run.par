@@ -1,0 +1,62 @@
+#### brillf BH@H parameter file. NOTE: only commondata CodeParameters appear here ###
+###########################
+###########################
+### Module: BHaHAHA
+bah_BBH_mode_common_horizon_idx = 2                             # (int) BBH mode: Horizon index (zero-offset) for common (merged BH) horizon
+bah_BBH_mode_inspiral_BH_idxs[2] = { 0, 1 }                     # (int) BBH mode: Horizon indices (zero-offset) for inspiralling BHs
+bah_KO_strength[3] = { 0.0, 0.0, 0.0 }                          # (REAL) Kreiss-Oliger dissipation parameter, 0.0 strongly recommended
+bah_M_scale[3] = { 0.541, 0.541, 0.541 }
+bah_Nphi_array_multigrid[3] = { 16, 32, 64 }                    # (int) Array of phi resolutions for multigrid cycle
+bah_Nr_interp_max = 40                                          # (int) Maximum number of radial grid points used in 3D interpolation
+bah_Ntheta_array_multigrid[3] = { 8, 16, 32 }                   # (int) Array of theta resolutions for multigrid cycle
+bah_Theta_L2_times_M_tolerance[3] = { 0.0002, 0.0002, 0.0002 }  # (REAL) Convergence criterion: L2 norm of residual times M_scale, 2e-5 recommended
+bah_Theta_Linf_times_M_tolerance[3] = { 0.01, 0.01, 0.01 }      # (REAL) Convergence criterion: Linf norm of residual times M_scale, 1e-2 recommended
+bah_cfl_factor[3] = { 0.98, 0.98, 0.98 }                        # (REAL) CFL factor for timestep. 0.98 recommended.
+bah_enable_BBH_mode = 0
+bah_enable_eta_varying_alg_for_precision_common_horizon = 0     # (int) Enable varying-eta prescription for precision common-horizon finding
+bah_eta_damping_times_M[3] = { 7.0, 7.0, 7.0 }                  # (REAL) Exponential damping parameter, 3.5 recommended
+bah_initial_grid_x_center[3] = { 0.0, 0.0, 0.0 }                # (REAL) Initial x-center coordinates
+bah_initial_grid_y_center[3] = { 0.0, 0.0, 0.0 }                # (REAL) Initial y-center coordinates
+bah_initial_grid_z_center[3] = { 0.0, 0.0, 0.0 }
+bah_max_iterations = 5000                                       # (int) Maximum iterations before giving up. 10000 recommended
+bah_max_num_horizons = 1
+bah_max_search_radius[3] = { 1.5, 1.5, 1.5 }
+bah_num_resolutions_multigrid = 3                               # (int) Number of resolutions for low-to-high multigrid pass
+bah_verbosity_level = 1
+###########################
+###########################
+### Module: nrpy.equations.general_relativity.InitialData_Cartesian
+BH1_mass = 0.5                                                  # (REAL)
+BH1_posn_x = 0.0                                                # (REAL)
+BH1_posn_y = 0.0                                                # (REAL)
+BH1_posn_z = 0.5                                                # (REAL)
+BH2_mass = 0.5                                                  # (REAL)
+BH2_posn_x = 0.0                                                # (REAL)
+BH2_posn_y = 0.0                                                # (REAL)
+BH2_posn_z = -0.5                                               # (REAL)
+###########################
+###########################
+### Module: nrpy.infrastructures.BHaH.CurviBoundaryConditions.register_all
+outer_bc_type = "radiation"                                     # (char[50])
+###########################
+###########################
+### Module: nrpy.infrastructures.BHaH.MoLtimestepping.register_all
+CFL_FACTOR = 0.5
+t_final = 15
+###########################
+###########################
+### Module: nrpy.infrastructures.BHaH.diagnostics.diagnostics
+diagnostics_output_every = 0.25
+###########################
+###########################
+### Module: nrpy.infrastructures.BHaH.diagnostics.progress_indicator
+output_progress_every = 200
+###########################
+###########################
+### Module: nrpy.infrastructures.BHaH.general_relativity.rhs_eval
+KreissOliger_strength_gauge = 0.3
+KreissOliger_strength_nongauge = 0.3
+###########################
+###########################
+### Module: nrpy.infrastructures.BHaH.numerical_grids_and_timestep
+convergence_factor = 1.0

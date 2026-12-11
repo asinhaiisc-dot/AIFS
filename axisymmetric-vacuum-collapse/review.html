@@ -1,0 +1,959 @@
+<title>Axisymmetric vacuum collapse review</title>
+<meta name="claude:search" content="A review of axisymmetric vacuum gravitational collapse in four dimensions and its relation to 2→2 scattering of scalars or gravitons. It tabulates the published threshold studies, their critical exponents and horizon results, reports low-resolution Brill-wave runs made in one session, and estimates the computing time of a threshold study. A long report page with tables, one line chart of the central lapse against time, and a linked source list. Also called critical collapse of gravitational waves or Choptuik scaling in vacuum.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one reading column of about 70 characters beside a sticky contents rail; tables and the figure run wider than the text, set like journal tables with ruled top and bottom. */
+:root{
+  --bg:#f5f6f8; --surface:#ffffff; --ink:#17212c; --ink-2:#52606e; --rule:#d5dbe3; --rule-2:#e8ebf0;
+  --accent:#1c5a9e;
+  --ours:#5a3fc0; --ours-soft:#f0edfb;
+  --meas:#0b6657; --meas-soft:#e2f2ee;
+  --series-1:#257de0; --series-2:#f47230; --grid:#e7e7e7; --axis:#c2c2c2;
+  --font-text:Charter,"Bitstream Charter","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --font-ui:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --measure:42rem;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f141a; --surface:#161c24; --ink:#e4e9ef; --ink-2:#9ba8b6; --rule:#2c3642; --rule-2:#222b36;
+    --accent:#84b7f2;
+    --ours:#b6a7f7; --ours-soft:#211c38;
+    --meas:#72d1be; --meas-soft:#132f2a;
+    --series-1:#338ced; --series-2:#e76624; --grid:#2a323c; --axis:#46515d;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f141a; --surface:#161c24; --ink:#e4e9ef; --ink-2:#9ba8b6; --rule:#2c3642; --rule-2:#222b36;
+  --accent:#84b7f2;
+  --ours:#b6a7f7; --ours-soft:#211c38;
+  --meas:#72d1be; --meas-soft:#132f2a;
+  --series-1:#338ced; --series-2:#e76624; --grid:#2a323c; --axis:#46515d;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.62 var(--font-text);-webkit-text-size-adjust:100%}
+.page{max-width:88rem;margin-inline:auto;padding-block:2.5rem 5rem;padding-left:max(16px,env(safe-area-inset-left,0px),3vw);padding-right:max(16px,env(safe-area-inset-right,0px),3vw)}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:2px}
+a:focus-visible,summary:focus-visible,svg:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+sup,sub{line-height:0;font-size:.72em}
+
+/* header */
+.top{max-width:50rem}
+.eyebrow{font:650 .74rem/1.3 var(--font-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin:0}
+h1{font:680 clamp(1.7rem,1.2rem + 2vw,2.3rem)/1.14 var(--font-ui);letter-spacing:-.015em;margin:.6rem 0 0;text-wrap:balance}
+.lede{margin:1rem 0 0;color:var(--ink-2);max-width:var(--measure)}
+.lede q{color:var(--ink);quotes:"“" "”"}
+
+/* layout */
+.layout{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"answers" "rail" "main";gap:2.5rem;margin-top:2.25rem}
+.answers{grid-area:answers;min-width:0}
+.rail{grid-area:rail;min-width:0}
+main{grid-area:main;min-width:0}
+@media (min-width:1100px){
+  .layout{grid-template-columns:13rem minmax(0,1fr);grid-template-areas:"rail answers" "rail main";column-gap:3rem}
+  .rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 1.25rem);align-self:start;max-height:calc(100vh - 2.5rem);overflow:auto}
+}
+
+/* contents rail */
+.rail{font:400 .86rem/1.4 var(--font-ui)}
+.rail-h{font:700 .7rem/1 var(--font-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin:0 0 .7rem}
+.rail ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}
+.rail ol ol{margin:.35rem 0 0 .8rem;gap:.3rem 1.2rem;font-size:.95em}
+.rail a{color:var(--ink);text-decoration:none}
+.rail a:hover{color:var(--accent);text-decoration:underline}
+.rail .legend{display:none}
+@media (min-width:1100px){
+  .rail ol{display:grid;gap:.45rem}
+  .rail .legend{display:grid;gap:.5rem;margin-top:1.8rem;padding-top:1.2rem;border-top:1px solid var(--rule);color:var(--ink-2);font-size:.8rem}
+  .rail .legend div{display:grid;grid-template-columns:2.3rem minmax(0,1fr);gap:.3rem;align-items:baseline}
+}
+
+/* evidence markers */
+.evs{white-space:nowrap;margin-left:.15em}
+.ev{display:inline-block;font:650 .64rem/1 var(--font-ui);letter-spacing:.02em;padding:.16em .36em;border:1px solid var(--rule);border-radius:3px;color:var(--ink-2);background:var(--surface);vertical-align:.14em;cursor:help}
+.ev + .ev{margin-left:.15em}
+.ev-i{color:var(--ours);background:var(--ours-soft);border-color:transparent}
+.ev-m{color:var(--meas);background:var(--meas-soft);border-color:transparent}
+
+/* answers */
+.answers-card{max-width:60rem;background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:1.4rem clamp(1rem,3vw,2rem) 1.2rem}
+.answers-card > h2{font:700 .74rem/1 var(--font-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin:0 0 1rem}
+.qa{display:grid;grid-template-columns:minmax(0,1fr);gap:.35rem 2rem;padding-block:1rem;border-top:1px solid var(--rule-2)}
+.qa > h3{font:650 .98rem/1.3 var(--font-ui);margin:0;text-wrap:balance}
+.qa > div{min-width:0}
+.qa p{margin:0;max-width:39rem}
+.qa p + p{margin-top:.55rem}
+.qa .verdict{font-weight:700}
+@media (min-width:760px){.qa{grid-template-columns:11rem minmax(0,1fr)}}
+.keyline{font:400 .8rem/1.5 var(--font-ui);color:var(--ink-2);margin:0;padding-top:.9rem;border-top:1px solid var(--rule-2)}
+.keyline .ev{margin-right:.25em}
+.keyline span.k{margin-right:.9em}
+
+/* main text */
+main section + section{margin-top:3.5rem;padding-top:2.75rem;border-top:1px solid var(--rule)}
+main :is(h2,h3,h4,p,ul,ol,figure){margin:0}
+main section > * + *{margin-top:1rem}
+main h2{font:680 1.55rem/1.2 var(--font-ui);letter-spacing:-.01em;text-wrap:balance;max-width:var(--measure)}
+main h3{font:650 1.14rem/1.3 var(--font-ui);text-wrap:balance;max-width:var(--measure)}
+main section > h3{margin-top:2.4rem}
+main h4{font:650 .98rem/1.3 var(--font-ui);max-width:var(--measure)}
+main section > h4{margin-top:1.6rem}
+main section > :is(p,ul,ol){max-width:var(--measure)}
+main :is(ul,ol){padding-left:1.3rem}
+main li + li{margin-top:.45rem}
+main li > ul{margin-top:.45rem}
+.small{font-size:.92rem;color:var(--ink-2)}
+code,.mono{font:400 .86em var(--font-mono)}
+.nw{white-space:nowrap}
+
+/* our reading */
+.ours{background:var(--ours-soft);border-radius:4px;padding:1rem 1.15rem 1.05rem;max-width:var(--measure)}
+.ours > * + *{margin-top:.7rem}
+.ours .tag{display:block;font:700 .7rem/1 var(--font-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--ours)}
+.ours p,.ours ul{margin-block:0}
+.ours .tag + *{margin-top:.55rem}
+
+/* tables: ruled top and bottom, no vertical lines */
+.tbl{overflow-x:auto;max-width:100%}
+.tbl:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+table{border-collapse:collapse;width:100%;min-width:var(--minw,34rem);font:400 .84rem/1.45 var(--font-ui);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+caption{caption-side:top;text-align:left;font:400 .88rem/1.45 var(--font-ui);color:var(--ink-2);padding:0 0 .55rem}
+.capn{font-weight:680;color:var(--ink)}
+th,td{padding:.5rem .9rem .5rem 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule-2)}
+th:last-child,td:last-child{padding-right:0}
+thead th{font-weight:650;font-size:.76rem;line-height:1.3;color:var(--ink-2);border-bottom:1px solid var(--ink);vertical-align:bottom}
+tbody tr:last-child > *{border-bottom:0}
+tbody th{font-weight:650}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td .evs{margin-left:0}
+.yr{white-space:nowrap;font-weight:650}
+.tnote{font:400 .84rem/1.5 var(--font-ui);color:var(--ink-2);max-width:52rem}
+main section > .tbl + .tnote{margin-top:.6rem}
+tr[data-status] td.stc::before{font:650 .72rem/1 var(--font-ui);padding:.2em .5em;border-radius:3px;border:1px solid var(--rule);white-space:nowrap;display:inline-block}
+tr[data-status="have"] td.stc::before{content:"ran today";color:var(--meas);background:var(--meas-soft);border-color:transparent}
+tr[data-status="part"] td.stc::before{content:"not adequate";color:var(--ink)}
+tr[data-status="none"] td.stc::before{content:"to be written";color:var(--ink-2)}
+
+/* figure */
+.fig{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:1.2rem clamp(.8rem,2.5vw,1.5rem) 1.1rem}
+.fig h4{max-width:none}
+.fig-sub{font:400 .84rem/1.45 var(--font-ui);color:var(--ink-2);margin:.25rem 0 0}
+.keys{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;font:400 .82rem/1.4 var(--font-ui);color:var(--ink-2);margin:.7rem 0 0;padding:0;list-style:none}
+.keys li{margin:0}
+.key{display:inline-block;width:18px;height:0;border-top:2px solid var(--ink-2);vertical-align:middle;margin-right:.45rem}
+.k1{border-color:var(--series-1)} .k2{border-color:var(--series-2)}
+.panels{display:flex;flex-wrap:wrap;gap:1.2rem 2.2rem;margin-top:1rem}
+.panel{flex:1 1 21rem;min-width:0;max-width:35rem;position:relative}
+.panel-title{font:650 .84rem/1.3 var(--font-ui);margin:0 0 .35rem}
+.panel svg{display:block;width:100%;height:auto;touch-action:pan-y;font-family:var(--font-ui)}
+.grid{stroke:var(--grid);stroke-width:1}
+.axis{stroke:var(--axis);stroke-width:1}
+.tk{fill:var(--ink-2);font-size:11px;font-variant-numeric:tabular-nums}
+.s{stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.s1{stroke:var(--series-1)} .s2{stroke:var(--series-2)}
+.f1{fill:var(--series-1)} .f2{fill:var(--series-2)}
+.dot{stroke:var(--surface);stroke-width:2}
+.lab{fill:var(--ink-2);font-size:11px;paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round}
+.lab .strong{fill:var(--ink);font-weight:650}
+.xhair{stroke:var(--ink-2);stroke-width:1}
+.xhair,.hd{visibility:hidden}
+.panel.is-hover .xhair{visibility:visible}
+.tip{position:absolute;display:none;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--rule);border-radius:4px;padding:.4rem .6rem;font:400 .78rem/1.4 var(--font-ui);font-variant-numeric:tabular-nums;box-shadow:0 2px 10px rgba(0,0,0,.14);white-space:nowrap;z-index:2}
+.panel.is-hover .tip{display:block}
+.tip-t{color:var(--ink-2);margin-bottom:.15rem}
+.tip-row strong{font-weight:650;margin-right:.45rem}
+.tip-row span:last-child{color:var(--ink-2)}
+figcaption{font:400 .9rem/1.55 var(--font-text);color:var(--ink-2);margin-top:1rem;max-width:46rem}
+.tv{margin-top:.9rem;font:400 .84rem/1.4 var(--font-ui)}
+.tv summary{cursor:pointer;color:var(--accent);width:max-content;max-width:100%}
+.tv .tbl{margin-top:.7rem;max-width:34rem}
+.tv-note{color:var(--ink-2);margin:.6rem 0 0;max-width:40rem}
+
+/* sources */
+.srcs{list-style:none;padding-left:0;font:400 .88rem/1.5 var(--font-ui)}
+main .srcs{max-width:52rem}
+.srcs li{padding-left:1.2rem;text-indent:-1.2rem}
+.srcs cite{font-style:italic}
+.src-r{color:var(--ink-2)}
+.src-r::before{content:"· "}
+footer{margin-top:3.5rem;padding-top:1.5rem;border-top:1px solid var(--rule);font:400 .82rem/1.5 var(--font-ui);color:var(--ink-2);max-width:var(--measure)}
+@media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
+:target{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 1rem)}
+</style>
+
+<div class="page">
+<header class="top">
+  <p class="eyebrow">Literature review and feasibility estimate · 11 December 2026</p>
+  <h1>Axisymmetric vacuum collapse in four dimensions, and what it says about 2→2 scattering</h1>
+  <p class="lede">Prepared for Aninda Sinha, who asked for a review of <q>the status of axisymmetric vacuum collapse in 4 dimensions that could model incoming 2-2 scattering of scalars or gravitons, in particular if critical scaling shows up in those simulations, if horizon forms and if it is feasible to carry out simulations using the resources we have at present, including a time estimate</q>. The answers come first. The rest of the page gives the studies, the numbers with their sources, what was run today, and the estimate with its assumptions.</p>
+</header>
+
+<div class="layout">
+
+<section class="answers" id="answers" aria-labelledby="answers-h">
+<div class="answers-card">
+  <h2 id="answers-h">The answers</h2>
+
+  <div class="qa">
+    <h3>Where does the field stand?</h3>
+    <div>
+      <p><span class="verdict">A threshold is established and three independent codes agree on it; a universal critical solution is not.</span> Abrahams and Evans reported Choptuik-like scaling for collapsing gravitational-wave packets in <a href="https://inspirehep.net/literature/362163">1993</a> and <a href="https://inspirehep.net/literature/378583">1994</a> <span class="evs"><span class="ev ev-a" title="Read in the abstract only">A</span><span class="ev ev-rev" title="As reported by the 2025 review; not checked in the original">Rev</span></span>. Their initial data have not been reproduced exactly <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>, and for the other standard family, Brill waves, the 2025 review puts the best tuning of the early studies at <q>around 10<sup>−1</sup></q> <span class="evs"><span class="ev ev-rev" title="As reported by the 2025 review; not checked in the original">Rev</span></span>. Since 2017 the threshold has been bracketed to between 10<sup>−5</sup> and 10<sup>−7</sup> in relative amplitude in several families, and since 2023 three codes built on different methods agree on the threshold amplitude and on the curvature near it <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>.</p>
+      <p>The best tuning is about 10<sup>−7</sup>, where spherical studies routinely reach 10<sup>−15</sup> <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span><span class="ev ev-rev" title="As reported by the 2025 review; not checked in the original">Rev</span></span>. Every study starts from a single wave configuration set up at or near its moment of focus. None collides two packets.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <h3>Does critical scaling show up?</h3>
+    <div>
+      <p><span class="verdict">Within one family of initial data, yes. Across families there is no single law.</span> Within a family the largest curvature reached in runs just below threshold follows a power law in the distance from threshold, with a wiggle on top; for Brill waves of positive amplitude even that is hard to identify <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>. The fitted exponent γ ranges from 0.19 to 0.51 and the echoing period Δ from 0.1 to 1.3 between families, and no threshold solution studied so far is exactly self-similar <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>.</p>
+      <p>The authors attach <q>at the current level of fine-tuning</q> to all of this. They cannot rule out that universality appears closer to threshold, and they have no evidence that it does <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <h3>Does a horizon form?</h3>
+    <div>
+      <p><span class="verdict">Yes above threshold, down to about 2% of the total mass.</span> Every study with a working horizon finder reports apparent horizons in supercritical runs <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span><span class="ev ev-rev" title="As reported by the 2025 review; not checked in the original">Rev</span></span>. Far from threshold a single horizon forms around the centre. Close to threshold, in the Brill and time-asymmetric families, a pair of disjoint horizons forms on the symmetry axis <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>.</p>
+      <p>Horizon masses depend on the time slicing and differ between codes by <q>a factor of a few</q>, so the modern exponents are taken from curvature in subcritical runs, and the runs nearest threshold often fail before a horizon can be found <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>. In today's runs a horizon was found at 14% and 42% above the published threshold and not at 5% above <span class="evs"><span class="ev ev-m" title="Measured in this session">M</span></span>.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <h3>How far does this model 2→2 scattering?</h3>
+    <div>
+      <p><span class="verdict">Only partly: same symmetry, different initial state, and no two-packet vacuum simulation exists.</span> The standard data are one packet centred on the origin, set up at or near its moment of focus, not two packets coming in from far away <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span><span class="ev ev-rev" title="As reported by the 2025 review; not checked in the original">Rev</span></span>. They share the symmetry of an equal head-on collision. We found no simulation that collides two packets of pure gravitational waves and tunes to the black-hole threshold. The head-on collisions that have been simulated use null particles, boson stars, fluid stars, electromagnetic pulses or black holes <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span><span class="ev ev-a" title="Read in the abstract only">A</span></span>.</p>
+      <p>On the analytic side, the S-matrix work of <a href="https://arxiv.org/abs/0712.1209">Amati, Ciafaloni and Veneziano</a> and its follow-ups finds square-root and 3/2-power behaviour at a critical point, and the tentative reading of it by <a href="https://arxiv.org/abs/0804.3321">Veneziano and Wosiek</a> is γ = 3/4 <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>. We found no numerical test of these. Our own reading, given in the section on scattering, is that the simulations describe classical packets of very many quanta and bear on a two-quantum process only in the regime Gs/ħ ≫ 1, and that the analytic exponents are of a different kind from the simulated ones <span class="evs"><span class="ev ev-i" title="Our inference or arithmetic; not a result from the literature">I</span></span>.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <h3>Is it feasible here, and how long would it take?</h3>
+    <div>
+      <p><span class="verdict">A bracket around the threshold was done today. A study at the depth of the cheapest published code is marginal on this machine; anything deeper is out of reach.</span> We read <q>the resources we have at present</q> as the cloud machine of one Claude session: 4 virtual CPUs, 13.35 GiB of memory, no GPU, a 2-hour limit per command. That reading is ours, not the requester's.</p>
+      <p>On that machine, runs that bracket the published threshold took 2 to 5 minutes each <span class="evs"><span class="ev ev-m" title="Measured in this session">M</span></span>. Tuning one family to 10<sup>−2</sup> would take 0.5 to 9 hours of computing. To 10<sup>−4</sup> it would take about 1 day on a 256 × 48 grid and about 10 days on a 384 × 96 grid with the generated code as it stands, 4 times less with a purpose-built two-dimensional layout. To 10<sup>−6</sup>, which is what the cheapest published code reached, it would take 16 to 31 days of continuous 4-core computing as it stands, or 4 to 8 days with a purpose-built layout, at the published 384 × 96 resolution and more with a resolution study. We would not plan that as a chain of 2-hour segments on a machine that may be reset <span class="evs"><span class="ev ev-i" title="Our inference or arithmetic; not a result from the literature">I</span></span>. Anything deeper, the families that collapse away from the centre, and the methods of the other two published codes (about 10<sup>4</sup> CPU-hours per run; 10<sup>6</sup> to 10<sup>7</sup> core-hours per family) are out of reach here <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>.</p>
+      <p>These are computing times only. Several components would have to be written first, and no figure is given for that work. Computing time is also the smaller obstacle: the published studies are limited by gauge pathologies, by error at the coordinate origin, and by being unable to decide whether a near-threshold run formed a horizon <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>. Today's runs met all three within an hour <span class="evs"><span class="ev ev-m" title="Measured in this session">M</span></span>.</p>
+    </div>
+  </div>
+
+  <p class="keyline"><span class="k"><span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span> read in the paper's full text</span> <span class="k"><span class="evs"><span class="ev ev-a" title="Read in the abstract only">A</span></span> abstract only</span> <span class="k"><span class="evs"><span class="ev ev-rev" title="As reported by the 2025 review; not checked in the original">Rev</span></span> as reported by the 2025 review, not checked in the original</span> <span class="k"><span class="evs"><span class="ev ev-i" title="Our inference or arithmetic; not a result from the literature">I</span></span> our inference or arithmetic</span> <span class="k"><span class="evs"><span class="ev ev-m" title="Measured in this session">M</span></span> measured in this session</span></p>
+</div>
+</section>
+
+<nav class="rail" aria-label="Contents">
+  <p class="rail-h">Contents</p>
+  <ol>
+    <li><a href="#answers">The answers</a></li>
+    <li><a href="#status">Status of the vacuum problem</a></li>
+    <li><a href="#scaling">Critical scaling</a></li>
+    <li><a href="#horizons">Horizons</a></li>
+    <li><a href="#scattering">The link to 2→2 scattering</a></li>
+    <li><a href="#feasibility">Feasibility and time estimate</a>
+      <ol>
+        <li><a href="#runs">What ran today</a></li>
+        <li><a href="#estimate">The estimate</a></li>
+        <li><a href="#components">What would have to be written</a></li>
+      </ol>
+    </li>
+    <li><a href="#failures">What failed or stayed unverified</a></li>
+    <li><a href="#sources">Sources</a></li>
+  </ol>
+  <div class="legend" aria-label="Markers">
+    <div><span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span><span>read in the paper's full text</span></div>
+    <div><span class="evs"><span class="ev ev-a" title="Read in the abstract only">A</span></span><span>abstract only</span></div>
+    <div><span class="evs"><span class="ev ev-rev" title="As reported by the 2025 review; not checked in the original">Rev</span></span><span>as reported by the 2025 review, not checked in the original</span></div>
+    <div><span class="evs"><span class="ev ev-i" title="Our inference or arithmetic; not a result from the literature">I</span></span><span>our inference or arithmetic, not a result from the literature</span></div>
+    <div><span class="evs"><span class="ev ev-m" title="Measured in this session">M</span></span><span>measured in this session</span></div>
+  </div>
+</nav>
+
+<main>
+
+<section id="status">
+<h2>Status of the vacuum problem</h2>
+
+<p>The question is what happens at the threshold between dispersal and black-hole formation when the collapsing object is a gravitational wave with no matter. Each study takes a one-parameter family of vacuum initial data, labelled by an amplitude p, evolves it for many values of p, and brackets the threshold value p*. <q>Tuning</q> below means |p − p*|/p*, the relative width of that bracket.</p>
+
+<p>With the early exceptions noted in the table, the data are axisymmetric without twist (no rotation about the axis) and symmetric under reflection through the equatorial plane <span class="evs"><span class="ev ev-rev" title="As reported by the 2025 review; not checked in the original">Rev</span></span>. Two kinds of data recur.</p>
+<ul>
+  <li>A <strong>Brill wave</strong> is time-symmetric: the extrinsic curvature vanishes at t = 0, so the wave is posed at its moment of maximal focus, as a superposition of ingoing and outgoing parts. The spatial metric is ψ<sup>4</sup>[e<sup>2q</sup>(dρ<sup>2</sup> + dz<sup>2</sup>) + ρ<sup>2</sup>dφ<sup>2</sup>] with a freely chosen seed function q, and ψ follows from the Hamiltonian constraint. The centred family has q = Aρ<sup>2</sup>e<sup>−(ρ² + z²)</sup>; positive A gives prolate and negative A oblate geometries.</li>
+  <li>A <strong>Teukolsky wave</strong> is a solution of the linearised vacuum equations with one multipole (l = 2 is the quadrupole), made into nonlinear data by solving the constraints. It can be built mostly ingoing, time-antisymmetric, time-symmetric or time-asymmetric. In the linearised setting Brill waves <q>reduce to initial data that give rise to time-symmetric Teukolsky waves</q> <span class="evs"><span class="ev ev-rev" title="As reported by the 2025 review; not checked in the original">Rev</span></span>.</li>
+</ul>
+<p>Masses are quoted in units of the <strong>ADM mass</strong> M<sub>ADM</sub>, the total mass-energy of the initial data measured at infinity. An <strong>apparent horizon</strong> is the outermost marginally trapped surface on a given time slice. It is what a code can look for during a run, and unlike the event horizon it depends on how spacetime is sliced into moments of time.</p>
+
+<p>Three codes carry the modern results, and the papers refer to them by name: <em>bamps</em> (pseudospectral, generalized harmonic formulation), <em>prague</em> (finite differences on nested Cartesian grids, BSSN formulation, quasi-maximal slicing) and <em>sphGR</em> (finite differences in spherical polar coordinates, BSSN formulation).</p>
+
+<div class="tbl" tabindex="0" id="t-timeline">
+<table style="--minw:58rem">
+<caption><span class="capn">Table 1.</span> Threshold studies of vacuum gravitational-wave collapse in four dimensions, 1993 to 2026.</caption>
+<thead><tr><th>Year</th><th style="min-width:8rem">Authors</th><th style="min-width:8.5rem">Initial data</th><th style="min-width:8.5rem">Method</th><th style="min-width:17rem">What was found</th><th style="min-width:7.5rem">Tuning reached</th><th></th></tr></thead>
+<tbody>
+<tr><td class="yr">1993</td><td><a href="https://inspirehep.net/literature/362163">Abrahams and Evans</a></td><td>Teukolsky wave, <q>a mostly incoming pulse with pure l = 2 angular dependence</q></td><td>Partially constrained scheme, maximal slicing</td><td>Black-hole mass M ∝ |p − p*|<sup>β</sup> with β ≃ 0.37 in the abstract (0.36 in later citations); echoes with Δ ≃ 0.6, about three seen. Black holes down to 0.2 M<sub>ADM</sub>.</td><td>about 10<sup>−4</sup></td><td><span class="evs"><span class="ev ev-a" title="Read in the abstract only">A</span><span class="ev ev-rev" title="As reported by the 2025 review; not checked in the original">Rev</span></span></td></tr>
+<tr><td class="yr">1994</td><td><a href="https://inspirehep.net/literature/378583">Abrahams and Evans</a></td><td>Time-antisymmetric Teukolsky-type data</td><td>Same</td><td>β ≃ 0.36, Δ between 0.5 and 0.6; <q>evidence of universality</q>. Black holes down to 0.06 M<sub>ADM</sub>.</td><td>about 10<sup>−5</sup></td><td><span class="evs"><span class="ev ev-a" title="Read in the abstract only">A</span><span class="ev ev-rev" title="As reported by the 2025 review; not checked in the original">Rev</span></span></td></tr>
+<tr><td class="yr">2000 to 2008</td><td><a href="https://arxiv.org/abs/gr-qc/9904013">Alcubierre et al. 2000</a>; <a href="https://arxiv.org/abs/gr-qc/0006073">Garfinkle and Duncan 2001</a>; Rinne (<a href="https://arxiv.org/abs/gr-qc/0601064">thesis</a>, <a href="https://arxiv.org/abs/0802.3791">2008</a>)</td><td>Brill waves; also non-axisymmetric (Alcubierre et al.), with twist and highly prolate (Rinne)</td><td>Three-dimensional BSSN; partially and fully constrained axisymmetric schemes</td><td>Critical amplitude located, with coarse and mutually compatible bounds. Alcubierre et al. were <q>unable to achieve the same degree of tuning</q> as Abrahams and Evans. Rinne's highly prolate wave forms <q>a black hole rather than a naked singularity</q>.</td><td>The review puts the best tuning for Brill data in the studies to this point at <q>around 10<sup>−1</sup></q></td><td><span class="evs"><span class="ev ev-a" title="Read in the abstract only">A</span><span class="ev ev-rev" title="As reported by the 2025 review; not checked in the original">Rev</span></span></td></tr>
+<tr><td class="yr">2011</td><td><a href="https://arxiv.org/abs/1008.3319">Sorkin</a></td><td>Brill-type families of several shapes</td><td>Axisymmetric generalized harmonic code with mesh refinement</td><td>Curvature scaling in subcritical runs with β = 0.385 ± 0.015; Δ ≃ 1.1; up to three echoes; curvature maximum on rings off the axis; scaling said to be <q>independent of the initial data</q>. The review: <q>obtained results incompatible with earlier and subsequent work</q>.</td><td>a/a* ≃ 0.99997 in one quoted run</td><td><span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span><span class="ev ev-rev" title="As reported by the 2025 review; not checked in the original">Rev</span></span></td></tr>
+<tr><td class="yr">2013</td><td><a href="https://arxiv.org/abs/1309.5008">Hilditch et al.</a></td><td>Brill and Teukolsky waves</td><td>Two three-dimensional BSSN codes in the standard black-hole gauge (1+log slicing, Gamma-driver shift)</td><td>Teukolsky data are easier; horizon formation followed far from threshold. For Brill data the slicing develops a coordinate singularity and the run fails.</td><td>No precise bisection</td><td><span class="evs"><span class="ev ev-a" title="Read in the abstract only">A</span><span class="ev ev-r" title="Read in the paper's full text">R</span></span></td></tr>
+<tr><td class="yr">2017</td><td><a href="https://arxiv.org/abs/1706.01829">Hilditch, Weyhausen and Brügmann</a> (code: <a href="https://arxiv.org/abs/1504.04732">2016</a>)</td><td>Centred Brill wave, A &gt; 0</td><td>bamps</td><td>Curvature spikes on the axis away from the origin; <strong>two disjoint apparent horizons</strong>; power law with wiggle <q>not conclusive</q>. Runs closer to threshold could not be classified. According to the 2022 paper, about 10<sup>6</sup> core-hours were used for this one family.</td><td>1 − A*/A ≃ 10<sup>−6</sup></td><td><span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span></td></tr>
+<tr><td class="yr">2021</td><td><a href="https://arxiv.org/abs/2102.09579">Ledvinka and Khirnov</a></td><td>Two time-asymmetric families (TA±, modelled on Abrahams and Evans) and two Brill families (±)</td><td>prague</td><td>Five echoes in the best family. γ differs between families. Echoes are irregular, but each has a universal profile along the axis. Pairs of horizons. Abrahams and Evans's data could not be reproduced exactly, and the constraints have two solution branches.</td><td>3 × 10<sup>−7</sup> (TA+)</td><td><span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span></td></tr>
+<tr><td class="yr">2022</td><td><a href="https://arxiv.org/abs/2205.04379">Suárez Fernández et al.</a></td><td>Six Brill families, two centred and four off-centre</td><td>bamps with adaptive mesh refinement</td><td>Largest curvature on the axis away from the origin in all families; horizons found around those peaks in three of six. <q>Evidence neither for strict discrete-self-similarity nor for universal power-law scaling</q>. Bisection stops where the horizon finder fails.</td><td>3 to 6 × 10<sup>−5</sup> (centred); 4 to 8 × 10<sup>−3</sup> (off-centre)</td><td><span class="evs"><span class="ev ev-a" title="Read in the abstract only">A</span><span class="ev ev-r" title="Read in the paper's full text">R</span></span></td></tr>
+<tr><td class="yr">2023</td><td><a href="https://arxiv.org/abs/2303.05530">Baumgarte, Gundlach and Hilditch</a></td><td>Time-symmetric Teukolsky waves, l = 2 and l = 4</td><td>sphGR with shock-avoiding slicing and zero shift</td><td>l = 2: γ ≃ 0.25, Δ ≃ 0.5, a single accumulation point at the centre. l = 4: Δ ≃ 0.1 and a distinct threshold solution. Subcritical diagnostics only.</td><td>6 × 10<sup>−6</sup> (l = 2); 2 × 10<sup>−4</sup> (l = 4)</td><td><span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span></td></tr>
+<tr><td class="yr">2023</td><td><a href="https://arxiv.org/abs/2305.17171">Baumgarte et al.</a> (three groups)</td><td>Centred Brill waves, A &lt; 0 and A &gt; 0</td><td>bamps, prague and sphGR compared</td><td>The three codes agree on A* (≃ −3.509 and 4.696695) and on the curvature maxima. A &lt; 0: approximately self-similar, Δ ≃ 0.6, accumulation at the centre. A &gt; 0: no self-similarity with accumulation at the centre. <q>No single, universal critical solution</q>.</td><td>A* for A &lt; 0 agrees to about 10<sup>−5</sup> between bamps and prague; sphGR gives −3.5088</td><td><span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span></td></tr>
+<tr><td class="yr">2025</td><td><a href="https://arxiv.org/abs/2503.17549">Rostworowski</a></td><td>Modelled on Abrahams and Evans</td><td>Fully constrained scheme in spherical polar coordinates</td><td><q>Preliminary</q>; reports <q>problems in achieving numerically stable evolution at the threshold</q>, and suggests a different reading of Abrahams and Evans's notation for their data.</td><td>None</td><td><span class="evs"><span class="ev ev-a" title="Read in the abstract only">A</span><span class="ev ev-rev" title="As reported by the 2025 review; not checked in the original">Rev</span></span></td></tr>
+<tr><td class="yr">2026</td><td><a href="https://arxiv.org/abs/2606.27431">Baumgarte, Gundlach and Hilditch</a></td><td><q>Nakamura waves</q> (wave content in the extrinsic curvature), two families, and the l = 2 Teukolsky family</td><td>sphGR, parallelised, higher radial resolution</td><td>One more echo than in 2023. γ <q>roughly consistent with</q> 0.25. Δ ranges over 0.5 to 0.85 and 0.52 to 0.88 (Teukolsky: 0.67 to 0.73). Curvature maxima alternate between axis and equator. No unique solution; self-similarity not exact. No horizon search.</td><td><q>about six digits</q></td><td><span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span></td></tr>
+<tr><td class="yr">2026</td><td><a href="https://arxiv.org/abs/2607.10843">Adhikari et al.</a></td><td>Centred Brill ±, off-centre Brill, time-asymmetric</td><td>bamps, prague and sphGR compared</td><td>Fits of γ and Δ (<a class="tref" href="#t-scaling">Table 2</a>); horizons compared between codes; <q>in all cases the results from the three codes agree very well</q>. In a window of amplitudes the bamps gauge forms coordinate singularities, and runs inside the last bracket crash without a horizon being found.</td><td>1.2 × 10<sup>−7</sup> (bracket of width 1.525 × 10<sup>−7</sup> at A ≈ 1.3008)</td><td><span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span></td></tr>
+</tbody>
+</table>
+</div>
+<p class="tnote">Tuning is the relative bracket width; where a paper gives a bracket, the division is ours <span class="evs"><span class="ev ev-i" title="Our inference or arithmetic; not a result from the literature">I</span></span>. Method papers between these studies: <a href="https://arxiv.org/abs/1908.06034">Khirnov and Ledvinka 2018</a> (quasi-maximal slicing avoids the failure of the standard black-hole gauge) <span class="evs"><span class="ev ev-a" title="Read in the abstract only">A</span></span>; <a href="https://arxiv.org/abs/2308.01812">Cors et al. 2023</a> (gauge and constraint-damping changes take the tuning of the spherical scalar field <q>from 6 up to 11 digits</q> in bamps) <span class="evs"><span class="ev ev-a" title="Read in the abstract only">A</span></span>; <a href="https://arxiv.org/abs/2409.01527">Alcoforado, Aranha and de Oliveira</a> (a pseudospectral BSSN code in cylindrical coordinates, tested on Brill and Teukolsky waves, no threshold study) <span class="evs"><span class="ev ev-a" title="Read in the abstract only">A</span></span>. The field is summarised in Sec. V of the <a href="https://arxiv.org/abs/2507.07636">2025 review by Gundlach, Hilditch and Martín-García</a> <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>, which predates the two 2026 papers.</p>
+
+<h3>For contrast: where vacuum or near-vacuum collapse does look universal</h3>
+<p>In 4+1 dimensions, with an ansatz that reduces the problem to one radial coordinate and time, vacuum collapse shows <q>discretely self-similar Type II critical behavior</q> (<a href="https://arxiv.org/abs/gr-qc/0506074">Bizoń, Chmaj and Schmidt 2005</a>) <span class="evs"><span class="ev ev-a" title="Read in the abstract only">A</span></span>. With angular momenta the mass exponent is universal but the angular-momentum exponent is not (<a href="https://arxiv.org/abs/2610.22475">Dias, Gundlach, Santos and Way 2026</a>) <span class="evs"><span class="ev ev-a" title="Read in the abstract only">A</span></span>.</p>
+<p>In axisymmetric electrovacuum, dipole and quadrupole families first gave different γ and Δ (<a href="https://arxiv.org/abs/1909.00850">Baumgarte, Gundlach and Hilditch 2019</a>; <a href="https://arxiv.org/abs/2104.03980">Mendoza and Baumgarte 2021</a>). <a href="https://arxiv.org/abs/2308.03943">Reid and Choptuik 2023</a>, working in cylindrical coordinates, then found <q>similar growth characteristics and periodicity across all families</q>, with γ ≈ 0.149(9) and Δ ≈ 0.62(8) <span class="evs"><span class="ev ev-a" title="Read in the abstract only">A</span></span>. We read this as the one case where apparent non-universality went away with a method better suited to features away from the centre <span class="evs"><span class="ev ev-i" title="Our inference or arithmetic; not a result from the literature">I</span></span>.</p>
+
+<h3>Present consensus</h3>
+<ul>
+  <li>A threshold between dispersal and black-hole formation exists in every family, and three independent codes agree on where it is and on gauge-invariant curvature data near it <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>.</li>
+  <li>Within one family the maximum curvature follows a power law with a superposed wiggle <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>.</li>
+  <li>The exponent and the period of the wiggle differ between families. There is <q>no evidence for a unique critical solution</q>, <q>nor do the threshold solutions for any of the families studied so far display an exact self-similarity</q> (2026) <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>.</li>
+  <li>Local curvature features on the axis repeat with a nearly universal profile (Ledvinka and Khirnov, confirmed with bamps) <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>.</li>
+  <li>All of this carries the authors' own qualifier <q>at the current level of fine-tuning</q>: 10<sup>−7</sup> at best, against 10<sup>−15</sup> routinely in spherical symmetry <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>.</li>
+</ul>
+<p>The review's own summary: <q>although there is room for improvement in the degree of tuning, all the evidence presently suggests that power-law scaling (with a wiggle) is manifest for individual families, but the critical exponent and echoing period are not universal across families. This suggests that there is no universal threshold axisymmetric vacuum solution. Threshold solutions may or may not exhibit approximate DSS. Even if they do not, however, local curvature features do repeat, albeit irregularly.</q> (DSS: discrete self-similarity, defined in the next section.)</p>
+
+<h3>Open questions, as of the newest papers</h3>
+<ol>
+  <li>Does a universal vacuum threshold solution emerge at finer tuning than 10<sup>−7</sup>, as happened in electrovacuum, or are there genuinely several threshold solutions?</li>
+  <li>Is any vacuum threshold solution exactly discretely self-similar?</li>
+  <li>What explains the change of exponent by a factor of two (0.26 to 0.51) within the best-tuned family?</li>
+  <li>How many accumulation points are there: one at the centre (quadrupolar Teukolsky waves; Brill waves with A &lt; 0) or two on the axis (Brill waves with A &gt; 0; time-asymmetric data)? Is the second case two separate self-similar solutions?</li>
+  <li>Black-hole mass scaling from horizons depends on the slicing, and no measurement of an event horizon or of a late-time mass exists near threshold. Do the two horizons merge?</li>
+  <li>Abrahams and Evans's exact initial data have not been reproduced: the constraint solutions are not unique, and Rostworowski reads their notation differently.</li>
+  <li>No slicing works across the whole near-threshold range in bamps, and 1+log slicing fails. What gauge respects approximate self-similarity in vacuum?</li>
+  <li>Beyond twist-free axisymmetry with equatorial symmetry (twist, angular momentum, no symmetry at all), nothing is published for vacuum in four dimensions.</li>
+  <li>Two colliding packets of vacuum gravitational waves tuned to threshold: not done. Whether the threshold solution would be one of the known ones, and whether the S-matrix exponent γ = 3/4 of <a href="https://arxiv.org/abs/0804.3321">Veneziano and Wosiek</a> has any counterpart, is untested.</li>
+  <li>For high-energy collisions of matter near threshold: is the critical solution <q>that of the underlying matter source, or of vacuum gravity</q> (<a href="https://arxiv.org/abs/1807.11562">Pretorius and East 2018</a>)?</li>
+</ol>
+</section>
+
+<section id="scaling">
+<h2>Critical scaling</h2>
+
+<p>The benchmark is Choptuik's spherical scalar field. Just above threshold the black-hole mass scales as M ∝ |p − p*|<sup>γ</sup> with a universal exponent γ, so black holes of arbitrarily small mass form (<q>type II</q> behaviour; in <q>type I</q> the mass at threshold is finite and the lifetime of an intermediate state scales instead). The solution at threshold is <strong>discretely self-similar</strong> (DSS): it repeats itself on scales smaller by a factor e<sup>Δ</sup>, and each repetition is an <q>echo</q>. For the scalar field Δ ≃ 3.44 <span class="evs"><span class="ev ev-rev" title="As reported by the 2025 review; not checked in the original">Rev</span></span> and γ is about 0.37 <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>; <a href="https://inspirehep.net/literature/33714">Choptuik's 1993 paper</a> itself was not read for this page.</p>
+
+<p>In the vacuum studies γ is measured in two ways: from the mass of the first apparent horizon in supercritical runs, M ∝ |p − p*|<sup>γ</sup>, or from the largest value reached in subcritical runs by the Kretschmann scalar I = R<sub>abcd</sub>R<sup>abcd</sup>, I<sub>max</sub> ∝ |p − p*|<sup>−4γ</sup>. Δ is the logarithmic period of the echoes.</p>
+
+<div class="tbl" tabindex="0" id="t-scaling">
+<table style="--minw:60rem">
+<caption><span class="capn">Table 2.</span> Exponent γ, echoing period Δ, number of echoes and tuning, by study and family.</caption>
+<thead><tr><th style="min-width:7rem">Study</th><th style="min-width:6.5rem">Family</th><th style="min-width:9rem">γ</th><th style="min-width:6.5rem">γ measured from</th><th style="min-width:9.5rem">Δ</th><th>Echoes</th><th style="min-width:6rem">Tuning</th><th style="min-width:8rem">Self-similarity</th><th></th></tr></thead>
+<tbody>
+<tr><td><a href="https://inspirehep.net/literature/362163">Abrahams and Evans 1993</a></td><td>Ingoing l = 2 Teukolsky</td><td>0.37 (abstract); 0.36 (later citations)</td><td>Horizon mass (from area) and quasi-normal ringing</td><td>≃ 0.6</td><td><q>about three</q></td><td>about 10<sup>−4</sup></td><td><q>tentative evidence</q></td><td><span class="evs"><span class="ev ev-a" title="Read in the abstract only">A</span><span class="ev ev-rev" title="As reported by the 2025 review; not checked in the original">Rev</span></span></td></tr>
+<tr><td><a href="https://inspirehep.net/literature/378583">Abrahams and Evans 1994</a></td><td>Time-antisymmetric</td><td>0.36</td><td>Horizon mass</td><td>0.5 to 0.6 (their Table I, as cited in the 2023 comparison)</td><td></td><td>about 10<sup>−5</sup></td><td><q>evidence of universality</q></td><td><span class="evs"><span class="ev ev-a" title="Read in the abstract only">A</span><span class="ev ev-r" title="Read in the paper's full text">R</span><span class="ev ev-rev" title="As reported by the 2025 review; not checked in the original">Rev</span></span></td></tr>
+<tr><td><a href="https://arxiv.org/abs/1008.3319">Sorkin 2011</a></td><td>Brill-type, several</td><td>0.385 ± 0.015</td><td>Subcritical curvature</td><td>≃ 1.1 (1.10 ± 0.04)</td><td>up to 3</td><td>a/a* ≃ 0.99997 in one quoted run</td><td>Claimed universal; not confirmed by others</td><td><span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span></td></tr>
+<tr><td><a href="https://arxiv.org/abs/1706.01829">Hilditch et al. 2017</a></td><td>Brill, A &gt; 0</td><td><q>consistent with</q> Abrahams and Evans; 0.37 according to Ledvinka and Khirnov, who add that leaving out the first echo <q>seems to yield γ &gt; 0.5</q></td><td>Subcritical curvature</td><td>about 3 (tentative: <q>we only see one period of the wiggle</q>)</td><td>1</td><td>10<sup>−6</sup></td><td>Not conclusive</td><td><span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span></td></tr>
+<tr><td><a href="https://arxiv.org/abs/2102.09579">Ledvinka and Khirnov 2021</a></td><td>TA+ / TA− / Brill−</td><td>0.35 ± 0.03 / 0.37 ± 0.08 / 0.19 ± 0.03</td><td>Subcritical curvature</td><td>Estimates from successive echoes, Δ<sup>(ζ)</sup>. TA+: 0.68, 0.98, 1.02 ± 0.02, 1.2 ± 0.3. Brill−: 0.38, 0.68 ± 0.01, 0.5 ± 0.1. TA−: 0.55, 0.96 ± 0.04. The estimates from time scales, Δ<sup>(τ)</sup>, scatter more (TA+: −0.1, 0.4, 2.1 ± 0.1).</td><td>five / four / three</td><td>3 × 10<sup>−7</sup> / 4 × 10<sup>−5</sup> / 1.4 × 10<sup>−6</sup></td><td><q>these numbers seem incompatible with DSS behavior</q></td><td><span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span></td></tr>
+<tr><td>same paper</td><td>TA+ / TA− / Brill− / Brill+</td><td>0.17 / 0.21 / 0.17 / about 0.16</td><td><strong>Mass of the first horizon</strong> (slopes of log M), with about 20% sampling error</td><td></td><td></td><td></td><td>The horizon-mass slopes are about half the curvature exponents</td><td><span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span></td></tr>
+<tr><td><a href="https://arxiv.org/abs/2205.04379">Suárez Fernández et al. 2022</a></td><td>Six Brill families</td><td><q>no evidence of a universal exponent</q></td><td>Subcritical curvature</td><td>Wiggle periods depend on the family, <q>if the latter can even be defined</q></td><td></td><td>3 × 10<sup>−5</sup> to 8 × 10<sup>−3</sup></td><td>No strict DSS</td><td><span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span></td></tr>
+<tr><td><a href="https://arxiv.org/abs/2303.05530">Baumgarte, Gundlach and Hilditch 2023</a></td><td>Teukolsky l = 2, time-symmetric</td><td>≃ 0.25 (<q>crudely</q>)</td><td>Subcritical curvature</td><td>≃ 0.5 (0.53 in similarity coordinates; single estimates from 0.21 to 1.06 depending on the method)</td><td>several</td><td>6 × 10<sup>−6</sup></td><td>Approximate, accumulating at the centre</td><td><span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span></td></tr>
+<tr><td>same paper</td><td>Teukolsky l = 4</td><td>not fitted</td><td></td><td>≃ 0.1 (<q>crude</q>; <q>Δ ≃ 0.5 is not a good fit</q>)</td><td>one more than l = 2</td><td>2 × 10<sup>−4</sup></td><td>Approximate</td><td><span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span></td></tr>
+<tr><td><a href="https://arxiv.org/abs/2305.17171">Baumgarte et al. 2023</a> (three codes)</td><td>Brill, A &lt; 0</td><td>A wiggle about a power law <q>without clear periodicity</q></td><td>Subcritical curvature</td><td>≃ 0.6 (<q>crudely</q>)</td><td></td><td>A* agrees to about 10<sup>−5</sup> between bamps and prague; sphGR gives −3.5088</td><td>Approximately DSS at the centre</td><td><span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span></td></tr>
+<tr><td>same paper</td><td>Brill, A &gt; 0</td><td><q>difficult to identify a power-law or a periodic wiggle</q></td><td></td><td>none</td><td></td><td></td><td><q>no evidence for a DSS with a single accumulation point at the center</q></td><td><span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span></td></tr>
+<tr><td><a href="https://arxiv.org/abs/2606.27431">Baumgarte, Gundlach and Hilditch 2026</a></td><td>Nakamura A / Nakamura B / Teukolsky l = 2</td><td><q>roughly consistent with γ ≃ 0.25</q> for all three</td><td>Subcritical curvature and its volume integral</td><td>0.5 to 0.85 / 0.52 to 0.88 / 0.67 to 0.73</td><td>one more than 2023</td><td><q>about six digits</q></td><td>Approximate; departures from exact DSS <q>larger for the two families of Nakamura waves</q></td><td><span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span></td></tr>
+<tr><td><a href="https://arxiv.org/abs/2607.10843">Adhikari et al. 2026</a></td><td>Brill, A &lt; 0 (bamps fits)</td><td>0.22 ± 0.01 (all data, linear fit); 0.23 ± 0.00 (near threshold, double fit)</td><td>Subcritical curvature</td><td>0.67 ± 0.03 (peaks); 0.71 ± 0.02 (double fit)</td><td></td><td></td><td>Approximate DSS at the centre (from 2023)</td><td><span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span></td></tr>
+<tr><td>same paper</td><td>Time-asymmetric, upper branch (bamps fits; prague agrees)</td><td>0.37 ± 0.01 (all data); 0.26 ± 0.01 (far, −log<sub>10</sub>(A* − A) &lt; 4.5); 0.51 ± 0.02 (near, ≥ 4.5); 0.51 ± 0.01 (near, double fit)</td><td>Subcritical curvature</td><td>1.1 ± 0.04 (peaks); 1.32 ± 0.06 (double fit)</td><td></td><td>1.2 × 10<sup>−7</sup></td><td>Curvature peaks <q>do not accumulate at the origin</q>; DSS could not be tested</td><td><span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span></td></tr>
+</tbody>
+</table>
+</div>
+<p class="tnote">TA±: time-asymmetric data of positive and negative amplitude; Brill±: centred Brill waves with A &gt; 0 and A &lt; 0. Tuning is |p − p*|/p*; where the paper gives a bracket the division is ours <span class="evs"><span class="ev ev-i" title="Our inference or arithmetic; not a result from the literature">I</span></span>. The fit types in the last two rows are those of the paper's Table II: <q>linear</q> returns γ only, <q>peaks</q> returns Δ only, <q>double</q> returns both.</p>
+
+<h3>What agrees: different codes on the same family</h3>
+<ul>
+  <li>Centred Brill waves with A &lt; 0: A* = −3.509144 (prague), −3.509091 (bamps), −3.5088 (sphGR). With A &gt; 0: 4.696695 for all three <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>.</li>
+  <li>Time-asymmetric family: A* = 1.3008079 ± 4 × 10<sup>−7</sup> (prague, 2021), and a bracket from 1.300807615 to 1.3008077675 (bamps, 2026) <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>.</li>
+  <li>The three codes also agree on the departures from exact self-similarity, which the 2023 authors take to mean that these <q>are real, rather than numerical artifacts</q> <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>.</li>
+</ul>
+
+<h3>What does not agree: one family against another</h3>
+<ul>
+  <li>Between families γ runs from 0.19 to 0.51 and Δ from 0.1 to 1.3. The authors: <q>The different values found for each family in both the period and the exponent are direct evidence of a lack of universality at the vacuum threshold of collapse in axisymmetry up to the current level of tuning. The possibility of these slopes becoming universal closer to the threshold remains open, but we have no evidence for this at present.</q> <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span></li>
+  <li>A value near 0.37 recurs (Abrahams and Evans; Hilditch et al. 2017 for Brill+; Ledvinka and Khirnov for TA±; Adhikari et al. for the time-asymmetric family over its whole range). The 2026 authors call the agreement with Choptuik's scalar-field value <q>presumably by coincidence</q>. In that best-tuned family the fit is better split in two, 0.26 far from threshold and 0.51 near it, <q>an approximate factor two</q>. The authors: <q>It remains to be seen if a compelling model can be given to explain this behavior.</q> <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span></li>
+  <li>The curvature exponent and the horizon-mass slope disagree within one paper: 0.35 against 0.17 for TA+ in Ledvinka and Khirnov <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>. The horizon-based values mix single and paired horizons and depend on the slicing.</li>
+  <li>Sorkin (2011) claims universality with β = 0.385 and curvature maxima on rings. The <a href="https://arxiv.org/abs/2507.07636">2025 review</a> calls his results <q>incompatible with earlier and subsequent work</q> <span class="evs"><span class="ev ev-rev" title="As reported by the 2025 review; not checked in the original">Rev</span></span>.</li>
+  <li>The sources also disagree about what Abrahams and Evans found. The abstract of the 1993 paper gives β ≃ 0.37. The abstract of the 1994 paper gives β ≃ 0.36, <q>consistent with our previous determination</q>. The 2023 comparison and the 2025 review quote 0.36 for the 1993 paper as well, and Sorkin quotes them as <q>β ≃ 0.35−0.38</q> <span class="evs"><span class="ev ev-a" title="Read in the abstract only">A</span><span class="ev ev-r" title="Read in the paper's full text">R</span></span>. We had only the abstracts of the two originals and did not resolve this.</li>
+</ul>
+
+<h3>Explanations on offer, none established</h3>
+<ol>
+  <li><strong>There is no unique critical solution.</strong> <q>Different families appear to lead to different threshold solutions with different scaling exponents and different locations of the accumulation point</q>, possibly through <q>multiple DSS solutions with one or more unstable modes</q>, or because vacuum collapse <q>requires a more fundamental departure from our understanding of critical collapse in spherical symmetry</q> <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>.</li>
+  <li><strong>Collapse around two centres on the axis.</strong> In the aspherical scalar field (<a href="https://arxiv.org/abs/gr-qc/0305003">Choptuik et al. 2003</a>; <a href="https://arxiv.org/abs/1807.10342">Baumgarte 2018</a>; <a href="https://arxiv.org/abs/2402.06724">Marouda et al. 2024</a>) an l = 2 deformation that is linearly stable becomes effectively unstable at finite amplitude and the centre of collapse splits in two <span class="evs"><span class="ev ev-a" title="Read in the abstract only">A</span><span class="ev ev-rev" title="As reported by the 2025 review; not checked in the original">Rev</span></span>. Hilditch et al. (2017) suggested that for gravitational waves, where <q>spherical decay is impossible</q>, this bifurcation <q>is perhaps the generic near-critical behavior</q> <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>.</li>
+  <li><strong>Different multipole content selects different threshold solutions.</strong> l = 2 against l = 4 gives Δ ≃ 0.5 against 0.1 <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>.</li>
+  <li><strong>Insufficient tuning.</strong> <q>We cannot rule out, of course, that these threshold solutions approach exact DSS with better fine-tuning</q> <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>. The electrovacuum precedent of <a href="https://arxiv.org/abs/2308.03943">Reid and Choptuik</a> shows that apparent non-universality can disappear <span class="evs"><span class="ev ev-a" title="Read in the abstract only">A</span></span>.</li>
+  <li><strong>Competing regimes within one family.</strong> The factor-two change of slope in the time-asymmetric family is also seen in scalar and electromagnetic cases. There is no model for it yet <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>.</li>
+</ol>
+</section>
+
+<section id="horizons">
+<h2>Horizons</h2>
+
+<h3>Where they form</h3>
+<p>Apparent horizons form in supercritical runs in every study with a working horizon finder: <a href="https://inspirehep.net/literature/362163">Abrahams and Evans</a>, who took the mass from the horizon area and from the ringing <span class="evs"><span class="ev ev-rev" title="As reported by the 2025 review; not checked in the original">Rev</span></span>; <a href="https://arxiv.org/abs/1309.5008">Hilditch et al. 2013</a>, far from threshold <span class="evs"><span class="ev ev-a" title="Read in the abstract only">A</span></span>; <a href="https://arxiv.org/abs/1706.01829">Hilditch et al. 2017</a>; <a href="https://arxiv.org/abs/2102.09579">Ledvinka and Khirnov 2021</a>; <a href="https://arxiv.org/abs/2205.04379">Suárez Fernández et al. 2022</a>, in three of six families; and <a href="https://arxiv.org/abs/2607.10843">Adhikari et al. 2026</a>, with two independent finders in bamps and prague <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>.</p>
+<ul>
+  <li><strong>Far from threshold</strong> a single horizon forms around the centre.</li>
+  <li><strong>Close to threshold</strong> a pair of disjoint horizons forms on the symmetry axis, above and below the equatorial plane, around the curvature peaks that sit away from the centre. Hilditch et al. (2017): <q>close to the critical point these initial data produce what seem to be axisymmetric binary black hole spacetimes!</q> <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span> In the 2026 comparison the first horizons are single for A up to about 1.30076 and paired closer to threshold; the pairing appears one bisection step earlier in bamps than in prague <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>.</li>
+  <li><strong>No common horizon</strong> enclosing the pair was found in 2017, within the short time the runs survive after collapse <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>.</li>
+  <li><strong>Rings</strong> appear only in <a href="https://arxiv.org/abs/1008.3319">Sorkin (2011)</a>: the curvature maximum lies <q>along concentric rings of finite radius around the axis</q>, and in supercritical runs <q>an apparent horizon forms, engulfing the ring-shaped locus</q> <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>. Later work finds the peaks on the axis and does not confirm this.</li>
+  <li><strong>At the centre</strong>: quadrupolar Teukolsky data in sphGR (<a href="https://arxiv.org/abs/2303.05530">Baumgarte, Gundlach and Hilditch 2023</a>) have their curvature maxima at the centre, a single accumulation point, and the <a href="https://arxiv.org/abs/2606.27431">2026 Nakamura-wave paper</a> finds maxima alternating between the axis and the equatorial plane. Those papers did not search for horizons <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>.</li>
+</ul>
+
+<h3>Smallest masses</h3>
+<div class="tbl" tabindex="0" id="t-masses">
+<table style="--minw:44rem">
+<caption><span class="capn">Table 3.</span> Smallest apparent-horizon masses reported, at or near the moment of formation.</caption>
+<thead><tr><th style="min-width:11rem">Study</th><th>Smallest mass</th><th></th></tr></thead>
+<tbody>
+<tr><td>Abrahams and Evans 1993, 1994</td><td>0.2, then 0.06, of M<sub>ADM</sub></td><td><span class="evs"><span class="ev ev-rev" title="As reported by the 2025 review; not checked in the original">Rev</span></span></td></tr>
+<tr><td>Hilditch et al. 2017</td><td>0.05 M<sub>ADM</sub> <q>at the instant of formation</q> according to the review. The paper's own table has a horizon mass of 0.08 at M<sub>ADM</sub> = 0.621 for A = 4.697.</td><td><span class="evs"><span class="ev ev-rev" title="As reported by the 2025 review; not checked in the original">Rev</span><span class="ev ev-r" title="Read in the paper's full text">R</span></span></td></tr>
+<tr><td>Ledvinka and Khirnov 2021</td><td>A pair with 0.037 σ each at A = 1.3008012 (time-asymmetric); a pair with 0.10 σ each at A = 4.698 (Brill). σ is the length scale of their data.</td><td><span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span></td></tr>
+<tr><td>Adhikari et al. 2026</td><td>M<sub>AH</sub>/M<sub>ADM</sub> = 0.0173 at A = 1.300805 and 0.021 at the best-tuned A = 1.300807615 in bamps; 0.023 in the best case of prague. <q>In our best-tuned data we find that the around 2% of the ADM mass lies inside the black hole around the instant of formation.</q></td><td><span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Why the exponents are taken below threshold</h3>
+<p>Only Abrahams and Evans make a clean claim of mass scaling from horizons. Ledvinka and Khirnov fitted horizon masses and found slopes of 0.17 to 0.21 with about 20% sampling error, different from their curvature exponents <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>. Adhikari et al. tabulate horizon masses and see a trend to zero (<q>the data strongly support a trend towards smaller M<sub>AH</sub> that will vanish at the threshold</q>), but the masses are not monotonic in the distance from threshold and differ between the two codes by <q>up to a factor of a few</q>, so the authors <q>do not plot the horizon masses obtained with the two codes together</q> <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>.</p>
+<p>Their conclusion: <q>due to the foliation dependence of apparent horizons, scaling properties in the vicinity of the threshold can be assessed more reliably for subcritical data than for supercritical data</q> <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>. All other modern exponents are curvature exponents from subcritical runs. The supercritical end states were not evolved until they settle, which <q>in addition to significant computer time</q> would need gauge conditions better suited to black holes than the ones used <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>.</p>
+
+<h3>Where the codes fail before a horizon is found</h3>
+<ul>
+  <li><strong>Standard black-hole gauge (1+log slicing).</strong> <q>A coordinate singularity appears. This leads to a failure of the simulation</q> (Hilditch et al. 2013) <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>. The 2026 Nakamura-wave paper attributes this to coordinate shocks of 1+log slicing, which <q>do form in simulations of vacuum gravitational waves</q> <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>.</li>
+  <li><strong>bamps, 2017.</strong> The difficulty is in classifying the last runs: the code fails as a curvature spike dissipates and a sharp feature forms in a metric component <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>.</li>
+  <li><strong>bamps, 2022.</strong> The bisection ended when the finder <q>failed to find apparent horizons in near threshold simulations</q> <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>.</li>
+  <li><strong>bamps, 2026.</strong> Inside the final bracket <q>the simulations blow up at a certain point, but we fail to locate horizons</q>. In a window of subcritical amplitudes the default gauge gives <q>a large, very sharp, probably divergent spike</q> in the lapse and a second gauge had to be used, which itself fails closer to threshold. Horizons are found only <q>after these features begin to explode without bound</q>, and <q>failure to find a horizon is often the termination condition for the bisection</q> <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>.</li>
+  <li><strong>prague.</strong> <q>The limiting factor in near-critical simulations is the sufficient resolution of the QMS solver</q> (the elliptic solver for the quasi-maximal slicing), <q>without which the coordinate singularities</q> appear <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>. Late-time artifacts at refinement boundaries are reported in 2026 <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>.</li>
+  <li><strong>sphGR.</strong> Numerical error at the innermost grid points of spherical polar coordinates limits the tuning <q>to about six digits</q> <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>, and the code is poorly suited to collapse away from the centre.</li>
+  <li><strong>Null coordinates</strong> (<a href="https://arxiv.org/abs/2404.15839">Gundlach, Baumgarte and Hilditch 2024</a>). The method works for moderately non-spherical scalar collapse. Future work <q>with larger deviations from spherical symmetry, and in particular vacuum collapse, will require a different choice of radial coordinate that allows the null generators to reconverge locally</q> <span class="evs"><span class="ev ev-a" title="Read in the abstract only">A</span></span>.</li>
+</ul>
+</section>
+
+<section id="scattering">
+<h2>The link to 2→2 scattering</h2>
+
+<h3>What the standard data are, and are not</h3>
+<ul>
+  <li>A Brill wave is time-symmetric. The data are posed at the instant of maximal focus, as a superposition of ingoing and outgoing parts <span class="evs"><span class="ev ev-rev" title="As reported by the 2025 review; not checked in the original">Rev</span></span>.</li>
+  <li>The Teukolsky wave of <a href="https://inspirehep.net/literature/362163">Abrahams and Evans</a> is <q>a mostly incoming pulse with pure l = 2 angular dependence</q> <span class="evs"><span class="ev ev-rev" title="As reported by the 2025 review; not checked in the original">Rev</span></span>: one shell-like pulse centred on the origin with a quadrupole pattern, not two beams. The Teukolsky and Nakamura data of Baumgarte, Gundlach and Hilditch (<a href="https://arxiv.org/abs/2303.05530">2023</a>, <a href="https://arxiv.org/abs/2606.27431">2026</a>) are time-symmetric or nearly so. The time-asymmetric data of <a href="https://arxiv.org/abs/2102.09579">Ledvinka and Khirnov</a> are centred as well.</li>
+  <li>The point is made explicitly for electromagnetic waves by <a href="https://arxiv.org/abs/2607.15761">Patiño, Cardoso and Rüter (2026)</a>: critical collapse has been studied <q>for initial conditions that do not correspond to incoming radiation from infinity (since the initial data are set up at the focusing point directly)</q> <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>.</li>
+  <li>What the data share with a head-on collision is the symmetry: axisymmetry without twist and, for equal packets, reflection through the equatorial plane (<q>there is a reflection symmetry z → −z</q>) <span class="evs"><span class="ev ev-rev" title="As reported by the 2025 review; not checked in the original">Rev</span></span>.</li>
+</ul>
+<div class="ours">
+  <span class="tag">Our reading, not a result from the literature</span>
+  <p>An equal head-on collision of two packets is one family inside the symmetry class of the vacuum studies. Whether its threshold solution resembles any of the known ones is not known.</p>
+  <p>One resemblance is suggestive and unproven: the vacuum threshold solutions concentrate curvature at two centres on the axis and form two horizons, which is also what the fluid and electromagnetic head-on collisions do just above threshold (<a href="https://arxiv.org/abs/1210.0443">East and Pretorius 2013</a>; Patiño et al. 2026).</p>
+</div>
+
+<h3>Head-on collisions that have been simulated</h3>
+<div class="tbl" tabindex="0" id="t-collisions">
+<table style="--minw:58rem">
+<caption><span class="capn">Table 4.</span> Head-on collisions simulated in full general relativity, and what each says about the threshold. <q>Lorentz factor</q> is the boost of the colliding objects, not the critical exponent.</caption>
+<thead><tr><th style="min-width:8rem">Paper</th><th style="min-width:10rem">Colliding objects</th><th style="min-width:8rem">Symmetry and method</th><th style="min-width:10.5rem">Threshold tuned?</th><th style="min-width:15rem">Critical scaling?</th><th></th></tr></thead>
+<tbody>
+<tr><td><a href="https://arxiv.org/abs/1807.11562">Pretorius and East 2018</a></td><td>Plane-fronted gravitational waves <strong>sourced by null particles</strong> (a regularised Aichelburg–Sexl shock wave). Not vacuum.</td><td>Axisymmetric; generalized harmonic with particles; adaptive mesh</td><td>No: <q>initial conditions are chosen so that a black hole forms promptly</q>. 15 ± 1% of the energy is radiated.</td><td>Not studied. Listed as open: <q>if critical phenomena is present, and if so, when tuning to threshold, which critical solution is revealed: that of the underlying matter source, or of vacuum gravity</q>. The gauges used are <q>not adequate for slightly weaker interactions</q>.</td><td><span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span></td></tr>
+<tr><td><a href="https://arxiv.org/abs/0908.1780">Choptuik and Pretorius 2010</a></td><td>Two boson stars (solitons of a complex scalar field), Lorentz factors shown up to 4</td><td>Axisymmetric; generalized harmonic; adaptive mesh</td><td>Coarsely: a black hole forms at a Lorentz factor of 2.9 ± 10%, <q>less than a third that predicted by the hoop conjecture</q></td><td>No. A remark: <q>there seems to be a trend of smaller length-scale features developing the closer to threshold we tune, which will continue if the threshold exhibits type II critical behavior</q>.</td><td><span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span></td></tr>
+<tr><td><a href="https://arxiv.org/abs/1210.0443">East and Pretorius 2013</a></td><td>Two fluid stars, Lorentz factors 8 to 12</td><td>Axisymmetric; generalized harmonic with hydrodynamics; seven refinement levels</td><td>Coarsely: Lorentz factor ≥ 8.5 ± 0.5 (<q>the uncertainty is from the sampling resolution of our survey</q>)</td><td>No. Slightly above threshold <q>two separate apparent horizons</q> form, <q>which some time later are encompassed by a single horizon</q>. Below threshold the stars are completely disrupted.</td><td><span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span></td></tr>
+<tr><td><a href="https://arxiv.org/abs/1209.6138">Rezzolla and Takami 2013</a></td><td>Two fluid stars, boosted</td><td>Axisymmetric hydrodynamics</td><td>Yes, in the mass</td><td><strong>Type I</strong> critical behaviour (finite mass at threshold). The critical mass scales as M<sub>c</sub> ~ K⟨γ⟩<sup>−1.0</sup> with the Lorentz factor.</td><td><span class="evs"><span class="ev ev-a" title="Read in the abstract only">A</span></span></td></tr>
+<tr><td><a href="https://arxiv.org/abs/gr-qc/0603094">Jin and Suen 2007</a>; <a href="https://arxiv.org/abs/1007.2797">Kellermann, Rezzolla and Radice 2010</a></td><td>Neutron stars head-on at low boost</td><td>Axisymmetric hydrodynamics</td><td>Yes</td><td>Type I: a metastable star whose lifetime scales, with fine structure.</td><td><span class="evs"><span class="ev ev-a" title="Read in the abstract only">A</span></span></td></tr>
+<tr><td><a href="https://arxiv.org/abs/2607.15761">Patiño, Cardoso and Rüter 2026</a></td><td>Focused electromagnetic pulses: one pulse alone, and two head-on</td><td>bamps for Einstein–Maxwell; the data start at t<sub>0</sub> = −8a, <q>effectively in the linear regime</q></td><td>Yes, modestly. Single pulse: A* ≃ 0.5271, where extrapolating the hoop conjecture from the linear regime gives 1.34. Head-on: runs at A = 0.38 and 0.381 near threshold.</td><td>No exponent quoted. Towards threshold <q>the horizon mass decreases. This strongly suggests that a zero mass BH forms at the threshold</q>, with <q>no indication of a mass gap</q>. Near threshold the states are long-lived compact objects, more compact than the hoop bound. Head-on collisions <q>can form two horizonless states, two small black holes or one big black hole</q>.</td><td><span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span></td></tr>
+<tr><td><a href="https://arxiv.org/abs/0806.1738">Sperhake et al. 2008</a>, <a href="https://arxiv.org/abs/0907.1252">2009</a>; <a href="https://arxiv.org/abs/2604.26253">Zhu, Pretorius and Stone 2026</a></td><td>Two black holes at high boost, head-on and grazing</td><td>Three-dimensional</td><td>Impact parameter tuned (2009): zoom-whirl orbits at the threshold of immediate merger</td><td>A different threshold, between merging and scattering. The number of orbits scales logarithmically, n ≃ −γ ln|p − p*| with γ ≃ 0.31 to 0.38 (<a href="https://arxiv.org/abs/gr-qc/0702084">Pretorius and Khurana 2007</a>).</td><td><span class="evs"><span class="ev ev-a" title="Read in the abstract only">A</span><span class="ev ev-rev" title="As reported by the 2025 review; not checked in the original">Rev</span></span></td></tr>
+</tbody>
+</table>
+</div>
+<p class="tnote">The hoop conjecture is the rule of thumb that a black hole forms when an amount of energy is compressed within its own Schwarzschild radius in every direction.</p>
+
+<p><strong>We found no paper that collides two packets of pure vacuum gravitational waves and tunes to the black-hole threshold.</strong> What was searched, on INSPIRE on 11 December 2026: the papers citing Pretorius and East 2018 (28 records), the <a href="https://arxiv.org/abs/2305.17171">2023 three-code comparison</a> (31) and the <a href="https://arxiv.org/abs/2507.07636">2025 review</a> (34); the papers citing both <a href="https://inspirehep.net/literature/33714">Choptuik 1993</a> and <a href="https://arxiv.org/abs/0712.1209">Amati, Ciafaloni and Veneziano 2007</a> (10); the papers citing <a href="https://arxiv.org/abs/0811.3969">Álvarez-Gaumé et al. 2008</a> (77); and title searches combining <q>Choptuik</q> or <q>critical collapse</q> with scattering, amplitude, S-matrix or eikonal (no records, in two query forms).</p>
+<p>The nearest items are three. Pretorius and East 2018 is sourced by matter and collapses promptly. <a href="https://arxiv.org/abs/2610.26320">J. Li (2026)</a> proves rigorously that an outer trapped surface forms in the collision of <q>two transversely localized, nearly plane-fronted gravitational waves</q> in smooth vacuum without symmetry; that is a sufficient condition, not a threshold study <span class="evs"><span class="ev ev-a" title="Read in the abstract only">A</span></span>. Patiño et al. 2026 is electromagnetic, not vacuum.</p>
+
+<h3>Scalar packets: the <q>scalars</q> in the question</h3>
+<ul>
+  <li><a href="https://arxiv.org/abs/gr-qc/0305003">Choptuik, Hirschmann, Liebling and Pretorius 2003</a>: nearly spherical data approach the Choptuik solution, then a non-spherical mode grows and <q>two distinct regions form on the axis, each resembling the spherically symmetric self-similar solution</q> <span class="evs"><span class="ev ev-a" title="Read in the abstract only">A</span></span>. Tuning about 10<sup>−15</sup> <span class="evs"><span class="ev ev-rev" title="As reported by the 2025 review; not checked in the original">Rev</span></span>.</li>
+  <li><a href="https://arxiv.org/abs/1807.10342">Baumgarte 2018</a>: small deformations decay as linear theory predicts; the effective γ and Δ <q>appear to decrease with increasing departure from sphericity</q>; large deformations grow and the centre splits. Tuning about 10<sup>−12</sup> <span class="evs"><span class="ev ev-a" title="Read in the abstract only">A</span><span class="ev ev-r" title="Read in the paper's full text">R</span></span>.</li>
+  <li><a href="https://arxiv.org/abs/2402.06724">Marouda et al. 2024</a> (complex scalar field, bamps): the same picture. <q>At sufficiently high asphericities we find that the center of collapse bifurcates, on the symmetry axis</q>. Tuning about 10<sup>−10</sup> <span class="evs"><span class="ev ev-a" title="Read in the abstract only">A</span><span class="ev ev-rev" title="As reported by the 2025 review; not checked in the original">Rev</span></span>.</li>
+  <li><a href="https://arxiv.org/abs/2404.15839">Gundlach, Baumgarte and Hilditch 2024</a> (null coordinates): the Choptuik solution <q>persists when fine-tuning moderately non-spherical initial data</q>; deformations large enough to split the centre could not be reached <span class="evs"><span class="ev ev-a" title="Read in the abstract only">A</span></span>.</li>
+  <li><a href="https://arxiv.org/abs/1802.08682">Deppe, Kidder, Scheel and Teukolsky 2019</a> (three dimensions, no symmetry): the spherical critical solution appears even with <q>35% of the power in the ℓ=2</q> harmonic. Tuning about 10<sup>−6</sup> <span class="evs"><span class="ev ev-a" title="Read in the abstract only">A</span><span class="ev ev-rev" title="As reported by the 2025 review; not checked in the original">Rev</span></span>.</li>
+  <li>With an angular dependence e<sup>imφ</sup> (<a href="https://arxiv.org/abs/gr-qc/0405101">Choptuik et al. 2004</a>; <a href="https://arxiv.org/abs/2511.04649">Marouda et al. 2025</a>): a universal discretely self-similar solution within each m sector, with Δ ≃ 0.42 and γ ≃ 0.11 for m = 1, and Δ ≃ 0.09 and γ ≃ 0.035 for m = 2 <span class="evs"><span class="ev ev-a" title="Read in the abstract only">A</span></span>.</li>
+</ul>
+<div class="ours">
+  <span class="tag">Our reading, not a result from the literature</span>
+  <p>For scalar packets that are not too aspherical, Choptuik scaling (Δ ≃ 3.44, γ about 0.37) is the expected behaviour at threshold. A head-on collision of two scalar packets is strongly aspherical, which is the regime where the splitting of the centre and shifted effective exponents were seen.</p>
+</div>
+
+<h3>The analytic side</h3>
+<ul>
+  <li><strong>Trapped surfaces in shock-wave collisions.</strong> Penrose (1974, unpublished) and <a href="https://arxiv.org/abs/gr-qc/0201034">Eardley and Giddings 2002</a>: a closed trapped surface exists in the collision of two Aichelburg–Sexl shock waves <q>for sufficiently small impact parameter</q> in four dimensions <span class="evs"><span class="ev ev-a" title="Read in the abstract only">A</span></span>. Amati, Ciafaloni and Veneziano quote the resulting bound on the critical impact parameter as (b/R)<sub>c</sub> &gt; 0.80, with R = 2G√s, and Rezzolla and Takami quote the bound on the cross-section as σ &gt; 32.5 (GE/2c<sup>4</sup>)<sup>2</sup> <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>.</li>
+  <li><strong>Finite beams.</strong> <a href="https://arxiv.org/abs/gr-qc/0203093">Kohlprath and Veneziano 2002</a> treat <q>two beams of massless particles, i.e. of two finite-front shock waves</q> with <q>arbitrary axisymmetric profiles</q> <span class="evs"><span class="ev ev-a" title="Read in the abstract only">A</span></span>. For the central collision of two homogeneous beams of radius Σ, Amati, Ciafaloni and Veneziano summarise the result as: a closed trapped surface forms when R/Σ exceeds a critical value, <q>for which an upper limit was established</q>, (R/Σ)<sub>CTS</sub> &lt; 1 <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>.</li>
+  <li><strong>Wave packets.</strong> <a href="https://arxiv.org/abs/hep-th/0409131">Giddings and Rychkov 2004</a>: <q>for a particle described by a quantum wavepacket, or for a continuous matter distribution, trapped surfaces indeed form in a controlled regime</q> <span class="evs"><span class="ev ev-a" title="Read in the abstract only">A</span></span>.</li>
+  <li><strong><a href="https://arxiv.org/abs/0712.1209">Amati, Ciafaloni and Veneziano 2007</a>.</strong> An S-matrix for trans-Planckian (Gs ≫ ħ) scattering of light particles, from b ≫ R down to b ~ R. The semiclassical solution ceases to exist at (b/R)<sub>c</sub> = 3<sup>3/4</sup>/√2 ≃ 1.61; the action has a branch cut of type (b − b<sub>c</sub>)<sup>3/2</sup>; for b &lt; b<sub>c</sub> there are complex solutions and extra absorption. For the central collision of two homogeneous beams the critical ratio is (R/Σ)<sub>c</sub> ≃ 0.47 <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>.</li>
+  <li><strong><a href="https://arxiv.org/abs/0803.0250">Marchesini and Onofri 2008</a>.</strong> A numerical solution without azimuthal averaging: <q>all observables that we examined have a scaling behaviour near the transition which can be reproduced very accurately by a square root singularity</q> <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>. The critical impact parameter is reported inconsistently: b ~ 2.22 R in the arXiv abstract, b ≃ 2.25 R in the abstract of the PDF, and Amati, Ciafaloni and Veneziano quote the same preliminary result as (b/R)<sub>c</sub> ≃ 2.38 <span class="evs"><span class="ev ev-a" title="Read in the abstract only">A</span><span class="ev ev-r" title="Read in the paper's full text">R</span></span>.</li>
+  <li><strong>Veneziano and Wosiek 2008 (<a href="https://arxiv.org/abs/0804.3321">I</a>, <a href="https://arxiv.org/abs/0805.2973">II</a>).</strong> Axisymmetric collisions of extended sources. The critical lines in the sources' parameter space are <q>consistent with (and numerically close to)</q> the trapped-surface bounds (R<sub>c</sub>/L = 0.47 for homogeneous beams, 0.62 for a particle and a ring). Near the critical point the mean number of quanta behaves as ⟨N⟩ = c<sub>0</sub> + c<sub>1</sub>(R<sub>c</sub> − R)<sup>1/2</sup> and the action as (R<sub>c</sub> − R)<sup>3/2</sup>. Near the critical lines <q>the phase of the elastic S-matrix exhibits a universal fractional-power behaviour reminiscent of Choptuik's scaling near critical collapse</q>. Their reading of this is tentative and conditional. The behaviour <q>could be possibly related</q> to a Choptuik-like dependence of the mass of the barely formed black hole on R − R<sub>c</sub>. <q>In that case our result would be interpreted as meaning that</q> M<sub>BH</sub> ∼ (R − R<sub>c</sub>)<sup>γ</sup> with <strong>γ = 3/4</strong>, <q>an exponent which is about twice the one found by Choptuik</q>. They add: <q>It will be very interesting to see what values of γ will come out of future numerical studies of the collapse of extended sources of the type discussed here.</q> <span class="evs"><span class="ev ev-a" title="Read in the abstract only">A</span><span class="ev ev-r" title="Read in the paper's full text">R</span></span></li>
+  <li><strong><a href="https://arxiv.org/abs/0807.2117">Ciafaloni and Colferai 2008</a>.</strong> The S-matrix below b<sub>c</sub> as a tunnelling amplitude; quantum corrections <q>tend to smooth out the semiclassical results</q> <span class="evs"><span class="ev ev-a" title="Read in the abstract only">A</span></span>.</li>
+  <li><strong><a href="https://arxiv.org/abs/0811.3969">Álvarez-Gaumé, Gómez, Sabio Vera, Tavanfar and Vázquez-Mozo 2008</a>.</strong> The marginally trapped surface in head-on shock-wave collisions as a function of the transverse spread of the energy. In four dimensions the trapped surface has finite size at the critical spread, with exponent 1/2, which they call type I. In five dimensions it has zero size at criticality (γ = 1/2 in flat space, 1 in anti-de Sitter space). In six and more dimensions there is always a trapped surface. Two caveats in their own words: the absence of this trapped surface <q>cannot be interpreted as implying that there is no apparent horizon, or eventually a black hole</q>, and <q>the type of critical behavior described in this work takes place in a setup in which gravity is weak</q> <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>.</li>
+  <li><strong>2→N and amplitudes.</strong> <a href="https://arxiv.org/abs/1409.7405">Dvali, Gómez, Isermann, Lüst and Stieberger 2014</a>: tree-level 2→N graviton amplitudes in a <q>classicalization limit</q>, with a suppression factor that matches the black-hole entropy at N ~ Gs/ħ; no statement about critical scaling <span class="evs"><span class="ev ev-a" title="Read in the abstract only">A</span></span>. <a href="https://arxiv.org/abs/2202.08280">Häring and Zhiboedov 2022</a>: for a sub-class of smeared amplitudes <q>black hole formation reduces the number of subtractions to one</q>, a use of the black-hole regime on the amplitude side, again without critical scaling <span class="evs"><span class="ev ev-a" title="Read in the abstract only">A</span></span>. Page's two notes of 2022 (<a href="https://arxiv.org/abs/2209.15014">one</a>, <a href="https://arxiv.org/abs/2212.03890">two</a>) conjecture a critical impact parameter for two ultrarelativistic particles at which all the energy is radiated <span class="evs"><span class="ev ev-a" title="Read in the abstract only">A</span></span>.</li>
+</ul>
+<p>The papers that connect Choptuik scaling with trans-Planckian 2→2 scattering explicitly are Veneziano and Wosiek I; Amati, Ciafaloni and Veneziano, as Veneziano and Wosiek attribute it; Marchesini and Onofri, through the square-root scaling at the transition; Álvarez-Gaumé et al. 2008 (<q>Choptuik-like critical behavior was found in the context of transplanckian scattering</q>); Choptuik and Pretorius 2010, in the type II remark; and Pretorius and East 2018, as an open question. None of them is a numerical-relativity test of the S-matrix exponent.</p>
+
+<h3>What the simulations do and do not say about scattering</h3>
+<p><strong>What is established numerically.</strong> A sharp threshold exists. Black holes of arbitrarily small mass appear to form: no mass gap is seen down to about 2% of the total mass in vacuum. Power-law scaling holds family by family <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>.</p>
+<p><strong>What is not.</strong> A universal exponent for vacuum; any exponent for a collision of two packets of gravitational waves; any test of γ = 3/4.</p>
+<div class="ours">
+  <span class="tag">Our reading, not a result from the literature</span>
+  <p><strong>The parameter to tune at zero impact parameter.</strong> With b = 0 there is no angular-momentum parameter. The threshold is crossed by varying the ratio of the Schwarzschild radius of the total energy, R = 2G√s, to the transverse size of the packets. That ratio is the R/Σ of Amati, Ciafaloni and Veneziano, the beams of Kohlprath and Veneziano and the <q>spread</q> of Álvarez-Gaumé et al. Equivalently one varies the amplitude of a packet of fixed shape, which is the family parameter p of the simulations. Point particles at b = 0 always have a trapped surface, so that problem has no threshold. The analytic statements are from the papers; the mapping onto the simulations is ours.</p>
+  <p><strong>The analytic exponents are of a different kind.</strong> The values 1/2, 3/2 and 3/4 come from the disappearance of a real solution of a reduced field equation, or of a trapped surface on the initial null data. That is a fold, generically a square root, in a region where the field is weak. The exponents of the simulations are inverse Lyapunov exponents of a strong-field threshold solution. Álvarez-Gaumé et al. stress the weak-gravity difference themselves <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>.</p>
+  <p><strong>Classical packets against two quanta.</strong> The simulations evolve classical fields, which are coherent states with occupation number N ≫ 1. A packet of wavelength λ at the collapse threshold has energy E ~ λc<sup>4</sup>/G, so N ~ E/(ħc/λ) ~ (λ/ℓ<sub>P</sub>)<sup>2</sup>. A true two-quantum process has N = 2 in the initial state. Its gravitational field is classical, an Aichelburg–Sexl-like shock, only when Gs/ħ ≫ 1, which is the regime Amati, Ciafaloni and Veneziano assume, and Giddings and Rychkov argue that trapped surfaces then form <q>in a controlled regime</q> for wave packets. The final state is a coherent state of many gravitons (⟨N⟩ ∝ Gs/ħ in Amati, Ciafaloni and Veneziano). Near threshold the would-be black-hole mass goes to zero, so the classical scaling regime ends once M<sub>BH</sub> ~ M<sub>Planck</sub>: with M ~ √s |p − p*|<sup>γ</sup> the classical window is |p − p*| ≳ (M<sub>P</sub>/√s)<sup>1/γ</sup>.</p>
+  <p><strong>Scalars against gravitons.</strong> For scalar packets the nearby attractor is the Choptuik solution, provided the configuration is not too aspherical. For gravitons there is no spherical solution to fall back on, which is why the vacuum problem is the hard and non-universal one.</p>
+</div>
+</section>
+
+<section id="feasibility">
+<h2>Feasibility and time estimate</h2>
+
+<p><strong>The assumption.</strong> The request says <q>the resources we have at present</q>. We read that as the cloud machine of one Claude session, measured below. That reading is ours and was not confirmed with the requester. Everything in this section is computing time on that machine unless it says otherwise.</p>
+
+<h3 id="machine">The machine, as measured</h3>
+<div class="tbl" tabindex="0" id="t-machine">
+<table style="--minw:36rem">
+<caption><span class="capn">Table 5.</span> The machine the estimate refers to, measured at the start of this session.</caption>
+<thead><tr><th style="min-width:8rem">Item</th><th>Measured</th></tr></thead>
+<tbody>
+<tr><td>Processor</td><td>4 virtual CPUs (Intel Xeon at 2.30 GHz, one thread per core, AVX-512 available), a virtual machine with no CPU quota</td></tr>
+<tr><td>Memory</td><td>15.7 GiB visible, of which 13.35 GiB is usable by a command; no swap</td></tr>
+<tr><td>Disk</td><td>61 GiB free</td></tr>
+<tr><td>GPU</td><td>None</td></tr>
+<tr><td>Software</td><td>C compilers (gcc 13.3.0, clang 18.1.3); no Fortran compiler and no MPI installed, both installable; Python 3.13.18 with numpy 2.5.3</td></tr>
+<tr><td>Time limits</td><td>A command may run for at most 10 minutes in the foreground or 2 hours in the background. These are the environment's stated limits and were not re-measured; a background job given a 10-minute limit was stopped at that limit with its work unfinished.</td></tr>
+<tr><td>Persistence</td><td>Not guaranteed and not testable from inside. The machine was fresh when the work began (uptime 1 minute) and was not reset during it (uptime 1 h 13 min at the end of the sizing work). Whether it survives between sessions was not tested.</td></tr>
+<tr><td>Timing noise</td><td>Identical timings differ by up to ±25% on the otherwise idle machine. The cause was not found; time taken by the hypervisor is about 1.4%.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3 id="runs">What ran today</h3>
+<p>A complete chain was put together and run: constraint-solved Brill-wave initial data, an evolution to either dispersal or collapse of the lapse, and a horizon search. It has three parts.</p>
+<ul>
+  <li>An initial-data solver for Brill waves, written today (Legendre expansion in angle, block-tridiagonal solve in radius).</li>
+  <li>An evolution code generated by the public package nrpy (version 2.2026.10) from a parametrised copy of its example of two colliding black holes: the BSSN formulation in spherical polar coordinates with a sinh radial grid, 4th-order finite differences, 4th-order Runge–Kutta time stepping, Kreiss–Oliger dissipation, and the package's apparent-horizon finder.</li>
+  <li>A hook that hands the data to that code (3-metric, vanishing extrinsic curvature, initial lapse ψ<sup>−2</sup>) and a monitor that records the lapse and stops the run on non-finite data, both written today.</li>
+</ul>
+<p>The data are the centred Brill wave defined above, q = Aρ<sup>2</sup>e<sup>−(ρ² + z²)</sup>, in the convention of Hilditch et al. (<a href="https://arxiv.org/abs/1309.5008">2013</a>, <a href="https://arxiv.org/abs/1706.01829">2017</a>). Every run used N<sub>r</sub> × N<sub>θ</sub> × N<sub>φ</sub> = 128 × 32 × 2 points unless stated, with θ over the full sphere (16 points per hemisphere), r = 24 sinh(4x)/sinh(4), an innermost cell of 0.0275 and a time step of 1/1482.5.</p>
+<p>The <strong>lapse</strong> α sets how much proper time elapses between one time slice and the next. In the slicing used here it falls towards zero where a black hole forms and returns towards 1 where the wave disperses, so its value at the centre is a cheap indicator of the outcome. The <strong>shift</strong> says how the spatial coordinates are carried from one slice to the next.</p>
+
+<h4>Check of the initial data</h4>
+<div class="tbl" tabindex="0" id="t-idcheck">
+<table style="--minw:30rem">
+<caption><span class="capn">Table 6.</span> ADM mass of the Brill-wave data from today's solver against the published values.</caption>
+<thead><tr><th>A</th><th>M<sub>ADM</sub>, today's solver</th><th>M<sub>ADM</sub>, <a href="https://arxiv.org/abs/1706.01829">Hilditch et al. 2017</a>, Table I</th><th></th></tr></thead>
+<tbody>
+<tr><td>4.6</td><td>0.59729</td><td>0.597</td><td><span class="evs"><span class="ev ev-m" title="Measured in this session">M</span></span></td></tr>
+<tr><td>4.69</td><td>0.61948</td><td>0.619</td><td><span class="evs"><span class="ev ev-m" title="Measured in this session">M</span></span></td></tr>
+<tr><td>4.7</td><td>0.62198 (0.62197 and 0.62199 at two other resolutions)</td><td>0.622</td><td><span class="evs"><span class="ev ev-m" title="Measured in this session">M</span></span></td></tr>
+</tbody>
+</table>
+</div>
+<p>The masses agree to the three digits published. The Hamiltonian constraint of the data was not checked at high order. On the evolution grid the constraint monitor at the innermost point reads 3.9 × 10<sup>−3</sup> at t = 0 for A = −2.5 and 9.1 × 10<sup>−3</sup> on a grid 1.5 times finer. It does not fall with resolution because the innermost point moves inward as the grid is refined, so this is not a clean convergence test, and none was made. The masses of the data used below are 0.3360 (A = −2.5), 0.5409 (−3), 0.7066 (−3.3), 0.9977 (−3.7), 1.2891 (−4) and 3.2135 (−5) <span class="evs"><span class="ev ev-m" title="Measured in this session">M</span></span>.</p>
+
+<h4>The series that worked: 1+log slicing with zero shift</h4>
+<p>The published threshold for this family is A* = −3.509 (−3.509144, −3.509091 and −3.5088 in the three codes of <a href="https://arxiv.org/abs/2305.17171">Baumgarte et al. 2023</a>).</p>
+<div class="tbl" tabindex="0" id="t-runs">
+<table style="--minw:56rem">
+<caption><span class="capn">Table 7.</span> Today's runs with zero shift, ordered from below to above the published threshold A* = −3.509. Grid 128 × 32 × 2.</caption>
+<thead><tr><th>A</th><th>(A − A*)/A*</th><th style="min-width:10rem">Outcome</th><th style="min-width:12rem">Central lapse</th><th style="min-width:14rem">Apparent horizon</th><th style="min-width:9rem">Wall time</th></tr></thead>
+<tbody>
+<tr><td class="num">−2.5</td><td class="num">−0.29</td><td>Disperses</td><td>Minimum 0.417; back to 0.927 at t = 11.75</td><td>None found</td><td>165 s for t = 12 (2 threads)</td></tr>
+<tr><td class="num">−3.0</td><td class="num">−0.15</td><td>Disperses</td><td>Minimum 0.252; back to 0.888 at t = 14.75</td><td>None found</td><td>248 s for t = 15 (2 threads)</td></tr>
+<tr><td class="num">−3.3</td><td class="num">−0.060</td><td>Disperses after several large oscillations</td><td>Minimum 0.085 at t = 7; back to 0.877 at t = 20</td><td>None found</td><td>284 s for t = 20 (2 threads)</td></tr>
+<tr><td class="num">−3.7</td><td class="num">+0.054</td><td>The lapse collapses; the run ends with non-finite data at t = 14.25</td><td>2.7 × 10<sup>−4</sup> at t = 13, then negative</td><td><strong>Not found</strong>, with two settings of the finder</td><td>231 s (2 threads); 133 s (4 threads)</td></tr>
+<tr><td class="num">−4.0</td><td class="num">+0.14</td><td>Collapses</td><td>0.011 at t = 14.75</td><td>Found from t = 14.0: mean coordinate radius 0.785, mass 0.860 (M<sub>ADM</sub> = 1.289), rising to 0.940 at t = 14.75</td><td>219 s for t = 15 (2 threads)</td></tr>
+<tr><td class="num">−5.0</td><td class="num">+0.42</td><td>Collapses</td><td>0.077 at t = 7.75</td><td>Found from t = 5.25: radius 1.78, mass 3.158 (M<sub>ADM</sub> = 3.214)</td><td>102 s for t = 8 (2 threads)</td></tr>
+</tbody>
+</table>
+</div>
+<p class="tnote">All entries measured today <span class="evs"><span class="ev ev-m" title="Measured in this session">M</span></span>. Horizon masses are irreducible masses, from the horizon area.</p>
+<p>On this grid the outcome changes between A = −3.3 and A = −3.7, which brackets the published threshold to about 6% on either side. An apparent horizon was found only from A = −4 upward. For A = −3.7 the supercritical classification rests on the collapse of the lapse alone: the finder did not locate a horizon and we did not establish whether one exists there.</p>
+<p>The dispersing run closest to threshold shows several deep oscillations of the central lapse, with dips near t = 2, 4, 7 and 9, before it recovers. The collapsing run closest to threshold shows two rebounds before the final collapse. This is the qualitative behaviour the literature describes. It was not analysed further.</p>
+
+<figure class="fig" id="fig-lapse">
+  <h4>Central lapse against time for runs on either side of the threshold</h4>
+  <p class="fig-sub">Centred Brill waves of negative amplitude A; published threshold A* = −3.509. Time in units of the wave's width.</p>
+  <ul class="keys"><li><span class="key k1"></span>disperses: the lapse returns towards 1</li><li><span class="key k2"></span>collapses: the lapse falls to zero</li></ul>
+  <div class="panels"><div class="panel" data-panel="a"><p class="panel-title">Nearest pair: 6% below and 5% above</p><svg viewBox="0 0 420 296" role="img" tabindex="0" aria-label="Line chart of the central lapse against coordinate time for A = −3.3 (disperses) and A = −3.7 (collapses). Use the left and right arrow keys to read values."><line class="grid" x1="36.0" x2="388.0" y1="196.0" y2="196.0" fill="none"/><line class="grid" x1="36.0" x2="388.0" y1="140.0" y2="140.0" fill="none"/><line class="grid" x1="36.0" x2="388.0" y1="84.0" y2="84.0" fill="none"/><line class="grid" x1="36.0" x2="388.0" y1="28.0" y2="28.0" fill="none"/><line class="axis" x1="36.0" x2="388.0" y1="252.0" y2="252.0" fill="none"/><text class="tk" x="30.0" y="255.8" text-anchor="end">0</text><text class="tk" x="30.0" y="199.8" text-anchor="end">0.25</text><text class="tk" x="30.0" y="143.8" text-anchor="end">0.5</text><text class="tk" x="30.0" y="87.8" text-anchor="end">0.75</text><text class="tk" x="30.0" y="31.8" text-anchor="end">1</text><line class="axis" x1="36.0" x2="36.0" y1="252.0" y2="256.0" fill="none"/><text class="tk" x="36.0" y="269.0" text-anchor="middle">0</text><line class="axis" x1="124.0" x2="124.0" y1="252.0" y2="256.0" fill="none"/><text class="tk" x="124.0" y="269.0" text-anchor="middle">5</text><line class="axis" x1="212.0" x2="212.0" y1="252.0" y2="256.0" fill="none"/><text class="tk" x="212.0" y="269.0" text-anchor="middle">10</text><line class="axis" x1="300.0" x2="300.0" y1="252.0" y2="256.0" fill="none"/><text class="tk" x="300.0" y="269.0" text-anchor="middle">15</text><line class="axis" x1="388.0" x2="388.0" y1="252.0" y2="256.0" fill="none"/><text class="tk" x="388.0" y="269.0" text-anchor="middle">20</text><text class="tk" x="4" y="13">central lapse α</text><text class="tk" x="212.0" y="289.0" text-anchor="middle">coordinate time t</text><path class="s s1" d="M36.0,168.3 L40.4,169.2 L44.8,171.8 L49.2,175.7 L53.6,180.4 L58.0,185.1 L62.4,188.9 L66.8,190.4 L71.2,186.9 L75.6,171.2 L80.0,127.6 L84.4,112.0 L88.8,148.7 L93.2,178.7 L97.6,192.6 L102.0,194.9 L106.4,188.9 L110.8,176.6 L115.2,161.2 L119.6,146.9 L124.0,137.3 L128.4,135.8 L132.8,143.6 L137.2,157.7 L141.6,174.6 L146.0,195.4 L150.4,216.5 L154.8,229.2 L159.2,233.0 L163.6,228.7 L168.0,214.5 L172.4,198.5 L176.8,180.7 L181.2,173.1 L185.6,186.7 L190.0,197.7 L194.4,202.2 L198.8,200.8 L203.2,190.9 L207.6,173.6 L212.0,156.2 L216.4,142.7 L220.8,132.5 L225.2,124.6 L229.6,118.3 L234.0,113.1 L238.4,108.7 L242.8,104.9 L247.2,101.4 L251.6,98.3 L256.0,95.4 L260.4,92.7 L264.8,90.1 L269.2,87.7 L273.6,85.4 L278.0,83.2 L282.4,81.2 L286.8,79.3 L291.2,77.5 L295.6,75.8 L300.0,74.2 L304.4,72.7 L308.8,71.3 L313.2,70.0 L317.6,68.8 L322.0,67.6 L326.4,66.5 L330.8,65.4 L335.2,64.4 L339.6,63.5 L344.0,62.6 L348.4,61.7 L352.8,60.9 L357.2,60.1 L361.6,59.4 L366.0,58.7 L370.4,58.0 L374.8,57.4 L379.2,56.7 L383.6,56.1 L388.0,55.6" fill="none"/><path class="s s2" d="M36.0,184.7 L40.4,185.1 L44.8,186.4 L49.2,188.3 L53.6,190.9 L58.0,193.8 L62.4,196.9 L66.8,199.8 L71.2,202.1 L75.6,203.3 L80.0,202.5 L84.4,197.2 L88.8,178.8 L93.2,119.3 L97.6,109.2 L102.0,152.2 L106.4,185.7 L110.8,206.7 L115.2,218.5 L119.6,224.7 L124.0,227.2 L128.4,227.1 L132.8,224.4 L137.2,218.7 L141.6,209.9 L146.0,198.8 L150.4,186.9 L154.8,175.8 L159.2,165.9 L163.6,157.5 L168.0,151.7 L172.4,150.2 L176.8,154.6 L181.2,165.0 L185.6,179.2 L190.0,194.6 L194.4,208.6 L198.8,220.1 L203.2,229.1 L207.6,236.1 L212.0,241.5 L216.4,245.2 L220.8,247.7 L225.2,249.3 L229.6,250.2 L234.0,250.9 L238.4,251.2 L242.8,251.5 L247.2,251.7 L251.6,251.8 L256.0,251.8 L260.4,251.9 L264.8,251.9 L269.2,252.0 L273.6,252.0 L278.0,252.0 L282.4,252.0" fill="none"/><circle class="dot f1" cx="388.0" cy="55.6" r="4"/><text class="lab" x="388.0" y="95.2" text-anchor="end"><tspan class="strong">A = −3.3</tspan> disperses</text><circle class="dot f2" cx="282.4" cy="252.0" r="4"/><text class="lab" x="295.6" y="226.2" text-anchor="start"><tspan class="strong">A = −3.7</tspan> collapses</text><text class="lab" x="295.6" y="239.2" text-anchor="start">no horizon found</text><line class="xhair" x1="0" x2="0" y1="28.0" y2="252.0" fill="none"/><circle class="hd dot f1" cx="0" cy="0" r="4"/><circle class="hd dot f2" cx="0" cy="0" r="4"/></svg><div class="tip" role="status"></div></div><div class="panel" data-panel="b"><p class="panel-title">Further out: 15% below and 14% above</p><svg viewBox="0 0 420 296" role="img" tabindex="0" aria-label="Line chart of the central lapse against coordinate time for A = −3.0 (disperses) and A = −4.0 (collapses). Use the left and right arrow keys to read values."><line class="grid" x1="36.0" x2="388.0" y1="196.0" y2="196.0" fill="none"/><line class="grid" x1="36.0" x2="388.0" y1="140.0" y2="140.0" fill="none"/><line class="grid" x1="36.0" x2="388.0" y1="84.0" y2="84.0" fill="none"/><line class="grid" x1="36.0" x2="388.0" y1="28.0" y2="28.0" fill="none"/><line class="axis" x1="36.0" x2="388.0" y1="252.0" y2="252.0" fill="none"/><text class="tk" x="30.0" y="255.8" text-anchor="end">0</text><text class="tk" x="30.0" y="199.8" text-anchor="end">0.25</text><text class="tk" x="30.0" y="143.8" text-anchor="end">0.5</text><text class="tk" x="30.0" y="87.8" text-anchor="end">0.75</text><text class="tk" x="30.0" y="31.8" text-anchor="end">1</text><line class="axis" x1="36.0" x2="36.0" y1="252.0" y2="256.0" fill="none"/><text class="tk" x="36.0" y="269.0" text-anchor="middle">0</text><line class="axis" x1="124.0" x2="124.0" y1="252.0" y2="256.0" fill="none"/><text class="tk" x="124.0" y="269.0" text-anchor="middle">5</text><line class="axis" x1="212.0" x2="212.0" y1="252.0" y2="256.0" fill="none"/><text class="tk" x="212.0" y="269.0" text-anchor="middle">10</text><line class="axis" x1="300.0" x2="300.0" y1="252.0" y2="256.0" fill="none"/><text class="tk" x="300.0" y="269.0" text-anchor="middle">15</text><line class="axis" x1="388.0" x2="388.0" y1="252.0" y2="256.0" fill="none"/><text class="tk" x="388.0" y="269.0" text-anchor="middle">20</text><text class="tk" x="4" y="13">central lapse α</text><text class="tk" x="212.0" y="289.0" text-anchor="middle">coordinate time t</text><path class="s s1" d="M36.0,155.5 L40.4,157.0 L44.8,161.0 L49.2,166.8 L53.6,173.1 L58.0,178.1 L62.4,179.4 L66.8,172.3 L71.2,145.6 L75.6,107.4 L80.0,123.4 L84.4,152.4 L88.8,162.4 L93.2,155.9 L97.6,140.1 L102.0,124.4 L106.4,118.7 L110.8,127.3 L115.2,144.5 L119.6,164.0 L124.0,185.8 L128.4,195.5 L132.8,184.7 L137.2,162.6 L141.6,150.3 L146.0,149.9 L150.4,148.9 L154.8,142.7 L159.2,132.9 L163.6,122.4 L168.0,113.4 L172.4,106.0 L176.8,99.9 L181.2,94.9 L185.6,90.6 L190.0,86.9 L194.4,83.7 L198.8,80.8 L203.2,78.3 L207.6,76.0 L212.0,73.9 L216.4,71.9 L220.8,70.2 L225.2,68.5 L229.6,67.0 L234.0,65.6 L238.4,64.3 L242.8,63.1 L247.2,61.9 L251.6,60.9 L256.0,59.9 L260.4,58.9 L264.8,58.0 L269.2,57.2 L273.6,56.4 L278.0,55.6 L282.4,54.9 L286.8,54.2 L291.2,53.6 L295.6,53.0" fill="none"/><path class="s s2" d="M36.0,196.4 L40.4,196.6 L44.8,197.2 L49.2,198.3 L53.6,199.6 L58.0,201.3 L62.4,203.2 L66.8,205.1 L71.2,207.2 L75.6,209.1 L80.0,210.7 L84.4,211.8 L88.8,212.2 L93.2,211.1 L97.6,207.2 L102.0,195.2 L106.4,142.8 L110.8,80.6 L115.2,135.4 L119.6,171.2 L124.0,197.0 L128.4,214.3 L132.8,225.3 L137.2,232.2 L141.6,236.6 L146.0,239.4 L150.4,241.1 L154.8,242.1 L159.2,242.4 L163.6,242.1 L168.0,241.1 L172.4,239.0 L176.8,235.3 L181.2,229.2 L185.6,220.1 L190.0,209.0 L194.4,198.1 L198.8,188.9 L203.2,181.1 L207.6,174.3 L212.0,168.0 L216.4,162.6 L220.8,159.0 L225.2,158.3 L229.6,161.4 L234.0,168.4 L238.4,178.6 L242.8,190.6 L247.2,202.6 L251.6,213.4 L256.0,222.6 L260.4,229.8 L264.8,235.3 L269.2,239.5 L273.6,242.6 L278.0,244.9 L282.4,246.6 L286.8,247.8 L291.2,248.8 L295.6,249.5" fill="none"/><circle class="dot f1" cx="295.6" cy="53.0" r="4"/><text class="lab" x="307.9" y="56.7" text-anchor="start"><tspan class="strong">A = −3.0</tspan> disperses</text><circle class="dot f2" cx="295.6" cy="249.5" r="4"/><text class="lab" x="307.9" y="226.2" text-anchor="start"><tspan class="strong">A = −4.0</tspan> collapses</text><text class="lab" x="307.9" y="239.2" text-anchor="start">horizon from t = 14.0</text><line class="xhair" x1="0" x2="0" y1="28.0" y2="252.0" fill="none"/><circle class="hd dot f1" cx="0" cy="0" r="4"/><circle class="hd dot f2" cx="0" cy="0" r="4"/></svg><div class="tip" role="status"></div></div></div>
+  <figcaption>The central lapse α, taken at the innermost radial grid point on the equatorial plane and recorded every 0.25 in t, for four of today's runs. Grid: 128 × 32 × 2 points in (r, θ, φ), that is 16 angular points per hemisphere, with r = 24 sinh(4x)/sinh(4) and 4th-order finite differences. Gauge: 1+log slicing with zero shift. The lapse starts at ψ<sup>−2</sup>, so the starting values differ. The A = −3.7 line stops at t = 14.0: the lapse there has fallen to 2.7 × 10<sup>−4</sup> at t = 13 and is slightly negative from t = 13.5, and the next record, at t = 14.25, reports non-finite data, at which point the run was aborted. This is a low-resolution demonstration that the outcome changes across the published threshold. It is not a critical-collapse study: no curvature, scaling or echo was measured.</figcaption>
+  <details class="tv"><summary>Values behind the figure</summary><div class="tbl"><table style="--minw:26rem"><thead><tr><th>t</th><th>A = −3.0</th><th>A = −3.3</th><th>A = −3.7</th><th>A = −4.0</th></tr></thead><tbody><tr><td>0.00</td><td>0.431</td><td>0.374</td><td>0.300</td><td>0.248</td></tr><tr><td>1.00</td><td>0.352</td><td>0.320</td><td>0.273</td><td>0.234</td></tr><tr><td>2.00</td><td>0.475</td><td>0.291</td><td>0.223</td><td>0.200</td></tr><tr><td>3.00</td><td>0.400</td><td>0.461</td><td>0.327</td><td>0.178</td></tr><tr><td>4.00</td><td>0.595</td><td>0.282</td><td>0.296</td><td>0.487</td></tr><tr><td>5.00</td><td>0.296</td><td>0.512</td><td>0.110</td><td>0.246</td></tr><tr><td>6.00</td><td>0.454</td><td>0.346</td><td>0.188</td><td>0.069</td></tr><tr><td>7.00</td><td>0.532</td><td>0.085</td><td>0.384</td><td>0.043</td></tr><tr><td>8.00</td><td>0.679</td><td>0.318</td><td>0.435</td><td>0.075</td></tr><tr><td>9.00</td><td>0.751</td><td>0.222</td><td>0.194</td><td>0.241</td></tr><tr><td>10.00</td><td>0.795</td><td>0.427</td><td>0.047</td><td>0.375</td></tr><tr><td>11.00</td><td>0.826</td><td>0.597</td><td>7.8 × 10⁻³</td><td>0.405</td></tr><tr><td>12.00</td><td>0.848</td><td>0.672</td><td>1.5 × 10⁻³</td><td>0.221</td></tr><tr><td>13.00</td><td>0.866</td><td>0.723</td><td>2.7 × 10⁻⁴</td><td>0.074</td></tr><tr><td>14.00</td><td>0.880</td><td>0.762</td><td>−8.2 × 10⁻⁵</td><td>0.024</td></tr><tr><td>15.00</td><td>–</td><td>0.794</td><td>–</td><td>–</td></tr><tr><td>16.00</td><td>–</td><td>0.818</td><td>–</td><td>–</td></tr><tr><td>17.00</td><td>–</td><td>0.837</td><td>–</td><td>–</td></tr><tr><td>18.00</td><td>–</td><td>0.853</td><td>–</td><td>–</td></tr><tr><td>19.00</td><td>–</td><td>0.866</td><td>–</td><td>–</td></tr><tr><td>20.00</td><td>–</td><td>0.877</td><td>–</td><td>–</td></tr></tbody></table></div><p class="tv-note">Central lapse at every fourth record. A dash means the run had ended: A = −3.0 and A = −4.0 were stopped at t = 14.75; A = −3.7 reported non-finite data at t = 14.25.</p></details>
+</figure>
+
+<h4>The gauge that failed: 1+log slicing with a Gamma-driver shift</h4>
+<p>This is the standard gauge of black-hole simulations and the default of the generator's example.</p>
+<div class="tbl" tabindex="0" id="t-gauge">
+<table style="--minw:38rem">
+<caption><span class="capn">Table 8.</span> Today's runs in the standard black-hole gauge. η is the damping parameter of the shift condition.</caption>
+<thead><tr><th>A</th><th>η</th><th>Outcome</th></tr></thead>
+<tbody>
+<tr><td class="num">−5.0</td><td class="num">0.6</td><td>Ran to t = 20. Apparent horizon found from t = 5.25, mass 3.158 rising to 3.186; central lapse 0.011 at t = 20.</td></tr>
+<tr><td class="num">−4.0</td><td class="num">1.5</td><td><strong>Failed</strong>: non-finite data at t = 4.25, before any horizon was found.</td></tr>
+<tr><td class="num">−2.5</td><td class="num">2.0</td><td><strong>Failed</strong>: non-finite data at t = 1.75.</td></tr>
+<tr><td class="num">−2.5</td><td class="num">0.6</td><td><strong>Failed</strong> at the same time, t = 1.75.</td></tr>
+<tr><td class="num">−3.0, −3.3, −3.7</td><td></td><td>Not run to completion: the queue was stopped by us (see the list of failures).</td></tr>
+</tbody>
+</table>
+</div>
+<p>In the failing runs the constraint monitor grows at the innermost radial points before the blow-up (for A = −2.5: −2.6 at r = 0.014 at t = 1.0, and −5.6 at t = 1.5). The same data with zero shift ran through. This matches what the authors of the spherical-polar code report for electromagnetic waves (<a href="https://arxiv.org/abs/1909.00850">Baumgarte, Gundlach and Hilditch 2019</a>): <q>'Gamma-freezing' shift conditions do not lead to stable evolutions in the vicinity of the black-hole threshold ... We instead choose zero shift.</q> <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span> Here it failed well below threshold too, at this resolution. Whether higher resolution or different damping cures it was not tested.</p>
+
+<h4>One resolution check</h4>
+<p>A = −2.5 was repeated on a 192 × 48 × 2 grid (633 s for t = 8 on 2 threads). The central lapse agrees with the coarser run to 0.1% (0.7353 against 0.7347 at t = 5; 0.8547 against 0.8543 at t = 7). The Hamiltonian-constraint monitor at the innermost grid point is large in both and falls by a factor of 2.1 to 2.2 for the resolution ratio of 1.5 (peak −17.7 against −8.5 near t = 2.5; late-time plateau −1.2 against −0.54). That is roughly second-order convergence of a 4th-order scheme, and the late-time residual at the origin does not decay. We read it as an under-resolved coordinate origin, not as evidence that the scheme is right there. It was not investigated <span class="evs"><span class="ev ev-m" title="Measured in this session">M</span></span>.</p>
+
+<h3 id="throughput">Measured throughput</h3>
+<p>The unit below is a <em>point update</em>: one evaluation of the full right-hand side of the evolution equations at one grid point, with everything a time step does included. One time step costs four of them per point. The timed code is the generated one, on grids matched to the published spherical-polar code (8th-order differences, zero shift, 384 radial points, r = 32 sinh(4x)/sinh(4)); the generated code carries two points in φ and both hemispheres.</p>
+<div class="tbl" tabindex="0" id="t-throughput">
+<table style="--minw:52rem">
+<caption><span class="capn">Table 9.</span> Throughput of the generated evolution code on this machine: medians over repeats, with the range in brackets.</caption>
+<thead><tr><th style="min-width:14rem">Coordinates and grid</th><th>Threads</th><th>Seconds per step</th><th>Point updates per second</th><th>Speed-up</th><th>Peak memory</th></tr></thead>
+<tbody>
+<tr><td>Spherical polar, 384 × 96 × 2, 8th order</td><td class="num">1</td><td>0.307 [0.264 to 0.365]</td><td>9.6 × 10<sup>5</sup></td><td class="num">1</td><td>382 MiB</td></tr>
+<tr><td>Spherical polar, 384 × 96 × 2, 8th order</td><td class="num">4</td><td>0.099 [0.076 to 0.125]</td><td><strong>3.0 × 10<sup>6</sup></strong> [2.4 to 3.9 × 10<sup>6</sup>]</td><td class="num">3.1</td><td>382 MiB</td></tr>
+<tr><td>Spherical polar, 384 × 96 × 2, 4th order</td><td class="num">1</td><td>0.177 [0.170 to 0.216]</td><td>1.7 × 10<sup>6</sup></td><td class="num">1</td><td>244 MiB</td></tr>
+<tr><td>Spherical polar, 384 × 96 × 2, 4th order</td><td class="num">4</td><td>0.053 [0.047 to 0.058]</td><td><strong>5.6 × 10<sup>6</sup></strong> [5.1 to 6.3 × 10<sup>6</sup>]</td><td class="num">3.4</td><td>244 MiB</td></tr>
+<tr><td>Cylindrical (ρ, z), 256 × 2 × 512, 4th order</td><td class="num">1</td><td>0.841 [0.759 to 0.842]</td><td>1.2 × 10<sup>6</sup></td><td class="num">1</td><td>838 MiB</td></tr>
+<tr><td>Cylindrical (ρ, z), 256 × 2 × 512, 4th order</td><td class="num">4</td><td>0.293 [0.272 to 0.304]</td><td><strong>3.6 × 10<sup>6</sup></strong></td><td class="num">2.9</td><td>838 MiB</td></tr>
+<tr><td>Spherical polar at twice the resolution, 768 × 192 × 2, 8th order</td><td class="num">4</td><td>0.700 (one measurement)</td><td>1.7 × 10<sup>6</sup></td><td></td><td>1428 MiB</td></tr>
+</tbody>
+</table>
+</div>
+<p class="tnote">All measured today <span class="evs"><span class="ev ev-m" title="Measured in this session">M</span></span>. The estimate below uses 3.0 × 10<sup>6</sup> (8th order) and 5.5 × 10<sup>6</sup> (4th order) point updates per second on 4 threads; the table's median for 4th order is 5.6 × 10<sup>6</sup>.</p>
+<ul>
+  <li><strong>Real runs agree.</strong> Today's A = −5 run in the Gamma-driver gauge did 29 650 steps of the 128 × 32 × 2 grid in 265.3 s with 81 diagnostic outputs and horizon searches, which is 3.7 × 10<sup>6</sup> point updates per second. The A = −3.7 run with zero shift did 20 940 steps in 132.8 s with 113 horizon searches, which is 5.2 × 10<sup>6</sup>. Both were alone on the machine with 4 threads. The six-amplitude series of <a class="tref" href="#t-runs">Table 7</a> took about 21 minutes on 2 threads <span class="evs"><span class="ev ev-m" title="Measured in this session">M</span></span>.</li>
+  <li><strong>The time step is the cost driver, not the grid size.</strong> In spherical polar coordinates the step is Δt = C (Δr<sub>0</sub>/2) Δθ, with Δr<sub>0</sub> the innermost radial cell and C the Courant factor. The generated code printed exactly this: 1/10007.0 for the 384 × 96 × 2 grid with C = 0.5, and 1/40028.0 when both resolutions were doubled <span class="evs"><span class="ev ev-m" title="Measured in this session">M</span></span>. It is the limit quoted for the published code (<a href="https://arxiv.org/abs/1211.6632">arXiv:1211.6632</a>, with C = 0.4): <q>It is a well-known disadvantage of spherical polar coordinates that the accumulation of gridpoints in the vicinity of the origin leads to a very severe limit on the timestep.</q> <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span> The number of steps therefore grows like N<sub>r</sub>N<sub>θ</sub> and the cost of a run like (N<sub>r</sub>N<sub>θ</sub>)<sup>2</sup>. The cylindrical variant has Δt = 0.5 Δx with no angular penalty <span class="evs"><span class="ev ev-m" title="Measured in this session">M</span></span>.</li>
+  <li><strong>Per-point speed falls on larger grids.</strong> At four times the points the 8th-order code managed 1.7 × 10<sup>6</sup> against 3.0 × 10<sup>6</sup>. This is one measurement only, so within the timing noise the factor is between 1.2 and 2.3. The larger working set is the likely reason; it was not investigated <span class="evs"><span class="ev ev-m" title="Measured in this session">M</span></span>.</li>
+  <li><strong>Memory is irrelevant.</strong> The generated layout needs 5.4 kB per interior point at 8th order and 3.5 kB at 4th order, most of it ghost zones of the φ direction. The largest grid in the estimate would take about 1.3 GiB <span class="evs"><span class="ev ev-m" title="Measured in this session">M</span><span class="ev ev-i" title="Our inference or arithmetic; not a result from the literature">I</span></span>.</li>
+</ul>
+
+<h3 id="estimate">The estimate</h3>
+<p>The estimate is for one strategy only: the spherical-polar code with a sinh radial grid that is regridded towards the centre as the solution shrinks, which is how sphGR works (Baumgarte, Gundlach and Hilditch <a href="https://arxiv.org/abs/2303.05530">2023</a>, <a href="https://arxiv.org/abs/2606.27431">2026</a>). It is the only published route that fits on four cores, and it has known limits: it cannot follow collapse away from the centre, and it stalls at about six digits because of error at the origin <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>. <em>Depth</em> δ means the tuning |p − p*|/p* that a bisection is carried to.</p>
+
+<h4>Assumptions that feed it</h4>
+<ul>
+  <li><strong>Throughput</strong> as measured above. Every time below inherits ±25% from its scatter.</li>
+  <li><strong>Exponent.</strong> The arithmetic carries two cases, γ = 0.25 and γ = 0.37. Which published exponent belongs to which family and which measurement is set out in <a class="tref" href="#t-scaling">Table 2</a>; the two cases used here are not affected by that. The echoing period enters only in what would be seen: one echo shrinks lengths by e<sup>Δ</sup> = 1.6 to 2.1 and costs e<sup>Δ/γ</sup> in tuning, about one decade of tuning per echo for γ = 0.25 and Δ = 0.55.</li>
+  <li><strong>Zoom needed at depth δ.</strong> zoom(δ) = 10 (2 × 10<sup>−6</sup>/δ)<sup>γ</sup>, and not less than 1. This is anchored on the one published data point, that a ten-fold regridding sufficed for the 6 × 10<sup>−6</sup> bracket (and a 15-fold one with 640 points for one more echo), and extended with the exponent. It gives a zoom of 1.0 to 1.2 at 10<sup>−2</sup>, 2.4 to 3.8 at 10<sup>−4</sup> and 12 to 13 at 10<sup>−6</sup>.</li>
+  <li><strong>Steps per run.</strong> An early part of duration 5 on the initial grid, then a critical phase of duration 5 up to the accumulation time. Two bounds are given: regridding that tracks the shrinking solution (<q>late</q>) and regridding done up front, so that the whole critical phase runs at the final zoom (<q>early</q>). The published code stops <q>before the center is affected by the outer boundaries</q> with a final boundary at 4 to 6.4, which suggests it is nearer the early bound. The total of 15 reproduces the duration of today's runs.</li>
+  <li><strong>Number of runs.</strong> Bisection from a bracket of relative width 0.3: 5 runs to 10<sup>−2</sup>, 12 to 10<sup>−4</sup>, 19 to 10<sup>−6</sup>. Each run gets the zoom its own depth needs, so early runs are cheaper. The total is multiplied by 1.5 for reruns. One resolution only: a convergence check at 1.5 times the resolution costs about 5 times a run and is not included.</li>
+  <li><strong>Resolution needed at each depth.</strong> This is the weakest input. We have no convergence data of our own beyond the one comparison above. The tiers are R1 = 128 × 24 points per hemisphere at 4th order (roughly what today's runs used); R2 = 256 × 48 at 4th order; R3 = 384 × 96 at 8th order (published, 2023); R4 = 640 × 96 at 8th order (published, 2026). R3 and R4 at 10<sup>−6</sup> are what the literature needed. Using R1 or R2 at 10<sup>−4</sup> and beyond is an untested hope.</li>
+  <li><strong>Layouts.</strong> <q>Generated code</q> is the code as it stands, with two points in φ and both hemispheres: 4 N<sub>r</sub>N<sub>θ</sub> points per step. <q>Two-dimensional code</q> is a purpose-built layout with one φ plane and one hemisphere at the same cost per point: N<sub>r</sub>N<sub>θ</sub> points per step. The second does not exist. Its factor of 4 is arithmetic, not a measurement.</li>
+</ul>
+
+<h4>One run, at the depth of the last bisection step</h4>
+<div class="tbl" tabindex="0" id="t-onerun">
+<table style="--minw:54rem">
+<caption><span class="capn">Table 10.</span> Estimated computing time of a single run. Each range runs from the <q>late</q> to the <q>early</q> regridding bound. For γ = 0.25; with γ = 0.37 the 10<sup>−4</sup> entries are up to 30% lower and the others within 10%.</caption>
+<thead><tr><th>Grid</th><th>Depth</th><th>Zoom</th><th>Smallest Δr</th><th>Time steps</th><th>Two-dimensional code</th><th>Generated code</th></tr></thead>
+<tbody>
+<tr><td>R1, 128 × 24</td><td>10<sup>−2</sup></td><td class="num">1.2</td><td>3.1 × 10<sup>−2</sup></td><td>2.9 to 3.3 × 10<sup>4</sup></td><td>65 to 74 s</td><td>4 to 5 min</td></tr>
+<tr><td>R2, 256 × 48</td><td>10<sup>−2</sup></td><td class="num">1.2</td><td>1.5 × 10<sup>−2</sup></td><td>1.2 to 1.3 × 10<sup>5</sup></td><td>17 to 20 min</td><td>69 to 79 min</td></tr>
+<tr><td>R2, 256 × 48</td><td>10<sup>−4</sup></td><td class="num">3.8</td><td>4.9 × 10<sup>−3</sup></td><td>1.8 to 2.8 × 10<sup>5</sup></td><td>27 to 41 min</td><td>1.8 to 2.7 h</td></tr>
+<tr><td>R3, 384 × 96</td><td>10<sup>−4</sup></td><td class="num">3.8</td><td>6.5 × 10<sup>−3</sup></td><td>2.7 to 4.2 × 10<sup>5</sup></td><td>3.7 to 5.7 h</td><td>15 to 23 h</td></tr>
+<tr><td>R3, 384 × 96</td><td>10<sup>−6</sup></td><td class="num">12</td><td>2.1 × 10<sup>−3</sup></td><td>3.4 × 10<sup>5</sup> to 1.2 × 10<sup>6</sup></td><td>4.7 to 16 h</td><td>19 h to 2.7 d</td></tr>
+<tr><td>R4, 640 × 96</td><td>10<sup>−6</sup></td><td class="num">12</td><td>1.2 × 10<sup>−3</sup></td><td>6.1 × 10<sup>5</sup> to 2.1 × 10<sup>6</sup></td><td>14 to 48 h</td><td>2.3 to 7.9 d</td></tr>
+<tr><td>R3, 384 × 96</td><td>10<sup>−8</sup> (both exponents)</td><td class="num">38 to 71</td><td>3.4 to 6.5 × 10<sup>−4</sup></td><td>4.1 × 10<sup>5</sup> to 6.7 × 10<sup>6</sup></td><td>5.7 h to 3.8 d</td><td>23 h to 15 d</td></tr>
+</tbody>
+</table>
+</div>
+<p class="tnote">All entries are our arithmetic from the measured throughput and the assumptions above <span class="evs"><span class="ev ev-i" title="Our inference or arithmetic; not a result from the literature">I</span></span>. Memory is below 1.5 GiB in every case.</p>
+
+<h4>One family, bisected to a given depth</h4>
+<div class="tbl" tabindex="0" id="t-family">
+<table style="--minw:56rem">
+<caption><span class="capn">Table 11.</span> Estimated computing time to bisect one family: the sum over the runs, times 1.5 for reruns, spanning both exponents.</caption>
+<thead><tr><th>Depth</th><th>Runs</th><th>Grid</th><th>Two-dimensional code</th><th>Generated code</th><th style="min-width:16rem">Credible?</th></tr></thead>
+<tbody>
+<tr><td>Bracket to about 6%</td><td class="num">6, done</td><td>128 × 32, full sphere</td><td>–</td><td><strong>21 min on 2 threads</strong> <span class="evs"><span class="ev ev-m" title="Measured in this session">M</span></span></td><td>Done today</td></tr>
+<tr><td>10<sup>−2</sup></td><td class="num">5</td><td>R1</td><td>7 to 9 min</td><td>30 to 35 min</td><td>Plausible; this is the resolution of today's runs</td></tr>
+<tr><td>10<sup>−2</sup></td><td class="num">5</td><td>R2</td><td>2.0 to 2.4 h</td><td>8 to 9.4 h</td><td>Yes</td></tr>
+<tr><td>10<sup>−4</sup></td><td class="num">12</td><td>R2</td><td>5.5 to 7.3 h</td><td>22 to 29 h</td><td>Untested whether R2 resolves it</td></tr>
+<tr><td>10<sup>−4</sup></td><td class="num">12</td><td>R3</td><td>1.9 to 2.5 d</td><td>7.5 to 10 d</td><td>Yes: below the published depth at the published resolution</td></tr>
+<tr><td>10<sup>−6</sup></td><td class="num">19</td><td>R3</td><td>3.9 to 7.7 d</td><td>16 to 31 d</td><td>The published 2023 case. The published code stalled at about this depth.</td></tr>
+<tr><td>10<sup>−6</sup></td><td class="num">19</td><td>R4</td><td>12 to 23 d</td><td>46 to 91 d</td><td>The published 2026 case</td></tr>
+</tbody>
+</table>
+</div>
+<p class="tnote">Except for the first row, all entries are our arithmetic <span class="evs"><span class="ev ev-i" title="Our inference or arithmetic; not a result from the literature">I</span></span>. For two families, double these. For the centred families studied in the literature the time base per run is similar; a family whose critical time is longer, such as the l = 4 one, costs proportionally more.</p>
+<p>The best tuning in the literature, about 10<sup>−7</sup>, belongs to the other two codes and is not in this table. The 10<sup>−6</sup> rows are what the cheapest of the three published codes reached.</p>
+
+<h4>Other grid strategies</h4>
+<ul>
+  <li><strong>A uniform grid without zoom</strong> covers only the 10<sup>−2</sup> rows. Reaching 10<sup>−4</sup> on a fixed sinh grid means running the whole evolution at the final resolution, which is the early end of each range or worse.</li>
+  <li><strong>The sinh grid with regridding</strong> is the tables above. Regridding is not in the generated code and has to be written.</li>
+  <li><strong>Mesh refinement in (ρ, z)</strong> has no angular time-step penalty. If one had an adaptive code with boxes of N × N points that follow the shrinking solution, the cost would be about 5 × 10<sup>8</sup> point updates per refinement level for N = 256, of order 10<sup>10</sup> for 12 to 20 levels, of order an hour per run at the measured cylindrical throughput. That is 5 to 20 times fewer point updates than the spherical-polar R3 run at 10<sup>−6</sup>, with the advantage growing with depth because each further level costs the same <span class="evs"><span class="ev ev-i" title="Our inference or arithmetic; not a result from the literature">I</span></span>. It is how <a href="https://arxiv.org/abs/gr-qc/0305003">Choptuik et al. 2003</a> reached 10<sup>−15</sup> for the scalar field with a serial code <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>. It needs an adaptive axisymmetric code, which neither the generator nor this session provides. With fixed refinement and large boxes it becomes the 10<sup>4</sup>-CPU-hour approach. There is no measured basis for the development effort.</li>
+  <li><strong>Null coordinates</strong> are the cheapest per run where they work, and as published they have not been made to work for vacuum collapse (<a href="https://arxiv.org/abs/2404.15839">Gundlach, Baumgarte and Hilditch 2024</a>) <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>. Papers by other authors were not searched.</li>
+</ul>
+
+<h3 id="crosscheck">Cross-check against published costs</h3>
+<p>The three modern codes are not three versions of the same expense. sphGR uses 384 × 96 = 3.7 × 10<sup>4</sup> points in total. prague uses <q>around 11 levels of 2 : 1 refined grids</q> (<a href="https://arxiv.org/abs/2607.10843">Adhikari et al. 2026</a>) and quotes <q>∼ 10<sup>4</sup> CPU-hours per run</q> (<a href="https://arxiv.org/abs/2102.09579">Ledvinka and Khirnov 2021</a>). For bamps before it had adaptive refinement, <a href="https://arxiv.org/abs/2205.04379">Suárez Fernández et al.</a> give two figures in the same paper for the 2017 campaign: <q>approximately 10<sup>6</sup> core hours were used for a single family</q>, and an allocation of <q>around 10 million core hours</q> with which <q>we were able to tune just a single family</q> <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>. Both are carried below.</p>
+<div class="tbl" tabindex="0" id="t-crosscheck">
+<table style="--minw:58rem">
+<caption><span class="capn">Table 12.</span> Published costs scaled to this machine, against the estimate for a comparable depth.</caption>
+<thead><tr><th style="min-width:10rem">Published</th><th style="min-width:7rem">Scaled to 4 cores</th><th style="min-width:8rem">This estimate</th><th>Ratio</th><th style="min-width:18rem">Why they differ</th></tr></thead>
+<tbody>
+<tr><td>prague: about 10<sup>4</sup> CPU-hours per run at about 3 × 10<sup>−7</sup> <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span></td><td>2500 h, or 104 days, per run</td><td>5 h to 3 d per run (R3 at 10<sup>−6</sup>)</td><td>30 to 500</td><td>The grid. With 2048 × 2048 points per level, the size of the 2018 validation run, 11 levels are 4.6 × 10<sup>7</sup> points against 3.7 × 10<sup>4</sup>. Per point the numbers agree: 10<sup>4</sup> CPU-hours at the measured 1.0 to 1.7 × 10<sup>6</sup> point updates per core-second is 4 to 6 × 10<sup>13</sup> updates, which is what such a grid needs for about 10<sup>6</sup> fine-level steps <span class="evs"><span class="ev ev-i" title="Our inference or arithmetic; not a result from the literature">I</span></span>.</td></tr>
+<tr><td>bamps 2017: 10<sup>6</sup> to 10<sup>7</sup> core-hours per family at about 3 × 10<sup>−6</sup> <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span></td><td>29 to 290 years</td><td>4 to 31 d per family</td><td>300 to 30 000</td><td>1105 to 16 200 spectral elements of 31<sup>2</sup> points, a first-order system, no adaptivity; <q>around 3 time units per hour</q> on 1105 cores at the lowest resolution <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>.</td></tr>
+<tr><td>sphGR: no cost published</td><td>–</td><td>14 to 51 single-core hours per run at the 2023 settings</td><td>–</td><td>Consistent with a serial code whose predecessor ran some simulations <q>on a laptop computer</q>, and with <q>our computational methods and resources limit us</q> <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>. This is our inference, not a published figure <span class="evs"><span class="ev ev-i" title="Our inference or arithmetic; not a result from the literature">I</span></span>.</td></tr>
+</tbody>
+</table>
+</div>
+<p>The published costs and this estimate differ by two to four orders of magnitude. The reason is the grid strategy, not the speed per point. The estimate is for the spherical-polar strategy only.</p>
+
+<h3 id="why-expensive">Why this is so much more expensive than the spherical scalar field</h3>
+<p>Spherical scalar-field collapse is a desktop problem even at very deep tuning: <q>Our spherically symmetric evolutions were performed on a desktop machine. The aspherical runs were done using 768 CPU cores on SuperMUC-NG</q> (<a href="https://arxiv.org/abs/2402.06724">Marouda et al. 2024</a>) <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>. We did not time it here. An estimate of minutes to an hour for the spherical problem does not carry over, for four reasons.</p>
+<ol>
+  <li>One more dimension: a few 10<sup>4</sup> points per step where the spherical problem has a few 10<sup>2</sup> to 10<sup>3</sup>.</li>
+  <li>The polar time-step limit C (Δr<sub>0</sub>/2) Δθ, about 100 times smaller than the radial limit at 96 angular points per hemisphere <span class="evs"><span class="ev ev-m" title="Measured in this session">M</span></span>.</li>
+  <li>The null and double-null formulations that give the spherical problem its automatic zoom are not available for vacuum in axisymmetry <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>.</li>
+  <li>The depth that can be reached at all is 10<sup>−6</sup> to 10<sup>−7</sup>, not 10<sup>−15</sup>, because of gauge and origin problems and not because of time <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>.</li>
+</ol>
+
+<h3 id="cap">What the 2-hour limit means</h3>
+<ul>
+  <li>Runs that fit in one command (under about 1.5 h) are everything at R1, and R2 up to 10<sup>−4</sup> in the two-dimensional layout. Everything else is a chain: R3 runs are 2 to 11 segments of 1.5 h in the two-dimensional layout and 6 to 45 in the generated one <span class="evs"><span class="ev ev-i" title="Our inference or arithmetic; not a result from the literature">I</span></span>.</li>
+  <li>Chaining needs checkpoint and restart. The generator has modules for it. They were not exercised today.</li>
+  <li>Each segment has to be started by a new command, so something has to restart the computation every 2 hours for days to weeks. Bisection is sequential, since the next amplitude depends on the last outcome, so the four cores cannot shorten it. With the measured speed-up of 3.1 to 3.4 on four threads, one 4-thread run at a time is the efficient use.</li>
+  <li>Checkpoints and results have to leave the machine after every segment, a few hundred MB per checkpoint in the generated layout. We saw no durable store attached. Where they would go is unresolved.</li>
+  <li>Running two jobs at once with more threads than cores is ruinous: a 4-thread run slowed by a factor of about 35 while a 2-thread run shared the machine <span class="evs"><span class="ev ev-m" title="Measured in this session">M</span></span>.</li>
+</ul>
+
+<h3 id="more-machines">What changes with more machines</h3>
+<ul>
+  <li>Bisection parallelises as n-section. With 9 machines of this size, each round of 9 simultaneous runs gives one decimal digit, which is the published procedure (<q>we determine the next digit by performing nine simulations for its nine possible values</q>). Six rounds to 10<sup>−6</sup> at R3, each as long as one run at that depth, come to roughly 3 to 7 days per family in the generated layout, against 16 to 31 days, and families run side by side <span class="evs"><span class="ev ev-i" title="Our inference or arithmetic; not a result from the literature">I</span></span>.</li>
+  <li>One larger node helps less than it seems. The grid has 4 × 10<sup>4</sup> to 2 × 10<sup>5</sup> points, so we would not expect useful scaling much beyond 8 to 16 cores. This was not measured. Many small nodes are the better shape.</li>
+  <li>A purpose-built two-dimensional layout is worth a factor of 4 on any hardware <span class="evs"><span class="ev ev-i" title="Our inference or arithmetic; not a result from the literature">I</span></span>. Removing the angular time-step limit, by filtering near the origin or with a (ρ, z) adaptive code, is worth far more and is a question of code development.</li>
+  <li>With 10<sup>4</sup> to 10<sup>6</sup> core-hours, a university cluster allocation, the Cartesian and spectral-element approaches become possible. Those are existing codes that belong to other groups.</li>
+</ul>
+
+<h3 id="reproduce">What could be reproduced at each level of effort</h3>
+<div class="tbl" tabindex="0" id="t-reproduce">
+<table style="--minw:56rem">
+<caption><span class="capn">Table 13.</span> What each level of computing effort on this machine would be expected to show. Computing only.</caption>
+<thead><tr><th style="min-width:9rem">Effort</th><th>Depth</th><th style="min-width:18rem">What we would expect to see</th><th style="min-width:12rem">What not</th></tr></thead>
+<tbody>
+<tr><td>Done: minutes per run</td><td>6 × 10<sup>−2</sup></td><td>Dispersal against collapse of the lapse; an apparent horizon when clearly supercritical; oscillations of the lapse that grow in number towards threshold <span class="evs"><span class="ev ev-m" title="Measured in this session">M</span></span></td><td>Any scaling</td></tr>
+<tr><td>Hours to a day</td><td>10<sup>−2</sup></td><td>The threshold amplitude to two digits, to compare with the published A* = −3.509 for centred Brill waves with A &lt; 0</td><td>Scaling. Published work says it appears only at about 10<sup>−3</sup> (<q>a*/a − 1 ~ 10<sup>−3</sup></q> in <a href="https://arxiv.org/abs/1008.3319">Sorkin 2011</a>).</td></tr>
+<tr><td>Days to two weeks</td><td>10<sup>−3</sup> to 10<sup>−4</sup></td><td>The curvature maximum against distance from threshold over one to two decades, hence a rough exponent. The published values differ between families (see the scaling section), so rough is all there is to compare with. Possibly one echo.</td><td>A period; universality; horizons near threshold</td></tr>
+<tr><td>Weeks to months, with a resolution study</td><td>10<sup>−5</sup> to 10<sup>−6</sup></td><td>What the spherical-polar papers show: two to three irregular echoes at the centre and an exponent of about 0.25, for centred families only</td><td>Horizon masses near threshold; paired horizons; anything away from the centre; more than about six digits</td></tr>
+<tr><td>Not reachable here</td><td>beyond 10<sup>−6</sup></td><td>–</td><td>Also out of reach: Brill waves of positive amplitude, the l = 4 family, and any family that needs mesh refinement away from the origin</td></tr>
+</tbody>
+</table>
+</div>
+<p><q>Does a horizon form</q> has a cheap answer far from threshold: yes, found today at A = −4 and −5. It has no cheap answer near threshold. The spherical-polar papers classify runs by curvature and lapse and <q>do not search for apparent horizons</q>, and the codes that do search report that <q>failure to find a horizon is often the termination condition for the bisection</q> <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>.</p>
+
+<h3 id="collision">The collision variant: two packets, head-on</h3>
+<ul>
+  <li>Regridding about the origin does not help. Before the collision the fine structure sits in two packets on the axis away from the centre, which is what the spherical-polar code is <q>less effective</q> at resolving <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>. The closest published vacuum data are the off-centre Brill families of the spectral-element code <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>.</li>
+  <li>A uniform (ρ, z) grid is affordable for a coarse answer. Cells of 0.02 over ρ &lt; 10 and |z| &lt; 10 are 5 × 10<sup>5</sup> points (10<sup>6</sup> in the generated layout, about 3.4 GiB). With 2000 steps to t = 20 that is 8 × 10<sup>9</sup> point updates, about 35 minutes per run at the measured 3.6 × 10<sup>6</sup> per second, and up to twice that if the speed per point falls on the larger grid as it did in the one large-grid measurement. That resolves features down to perhaps 0.1. It supports a bracket at the 10% level and the question of whether a horizon forms for a given pair of packets. It does not support scaling <span class="evs"><span class="ev ev-i" title="Our inference or arithmetic; not a result from the literature">I</span></span>.</li>
+  <li>Not available and not sized: initial data for two boosted packets, which need the momentum constraint as well as the Hamiltonian one (time-symmetric off-centre Brill packets are the easy special case); a scalar field coupled to the generated code (the generator has a switch for a stress-energy source; whether it has a scalar-field module was not checked); and mesh refinement.</li>
+  <li>For the scalar case the published axisymmetric study used adaptive mesh refinement with up to 28 levels <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>.</li>
+</ul>
+
+<h3 id="components">What would have to be written and validated</h3>
+<p id="tally" class="small">Of the twelve components, <span data-tally="have">2</span> exist and ran today, <span data-tally="part">3</span> exist but are not adequate, and <span data-tally="none">7</span> are to be written.</p>
+<div class="tbl" tabindex="0" id="t-components">
+<table style="--minw:58rem">
+<caption><span class="capn">Table 14.</span> Components of a threshold study on this machine, their state today, and what usually goes wrong with each.</caption>
+<thead><tr><th style="min-width:9.5rem">Component</th><th style="min-width:6.5rem">State</th><th style="min-width:16rem">What has to be built</th><th style="min-width:16rem">What usually goes wrong</th></tr></thead>
+<tbody>
+<tr data-status="have"><td>Initial data, Brill waves</td><td class="stc"></td><td>Done for centred seeds; masses agree with published values to three digits <span class="evs"><span class="ev ev-m" title="Measured in this session">M</span></span>. Off-centre seeds need the angular projection generalised.</td><td>Conventions: two papers write the same family with e<sup>q</sup> and e<sup>2q</sup>, and one quoted set of masses could not be matched (see the list of failures).</td></tr>
+<tr data-status="none"><td>Initial data, Teukolsky or Nakamura waves</td><td class="stc"></td><td>A linear wave solution made nonlinear by solving the Hamiltonian constraint. The Nakamura form is conformally flat and easier.</td><td>Non-uniqueness: the prague authors found two solution branches and could not reproduce the 1993 data exactly <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>.</td></tr>
+<tr data-status="none"><td>Initial data, colliding packets</td><td class="stc"></td><td>Coupled Hamiltonian and momentum constraints, with a scalar source for the scalar case.</td><td>A superposition is not a solution; spurious radiation in the data.</td></tr>
+<tr data-status="have"><td>Evolution scheme</td><td class="stc"></td><td>BSSN in spherical polar coordinates from the generator; runs here <span class="evs"><span class="ev ev-m" title="Measured in this session">M</span></span>.</td><td>The time step is limited by the innermost cell times Δθ.</td></tr>
+<tr data-status="part"><td>Gauge</td><td class="stc"></td><td>Zero shift with 1+log slicing ran. The published choice is zero shift with shock-avoiding slicing, ∂<sub>t</sub>α = −(α<sup>2</sup> + κ)K, a change to the generated lapse equation that was not made today.</td><td>The Gamma-driver shift blows up <span class="evs"><span class="ev ev-m" title="Measured in this session">M</span><span class="ev ev-r" title="Read in the paper's full text">R</span></span>. 1+log slicing forms coordinate singularities near threshold <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>. With zero shift the run dies soon after collapse <span class="evs"><span class="ev ev-m" title="Measured in this session">M</span></span>.</td></tr>
+<tr data-status="part"><td>Regularity at the axis and origin</td><td class="stc"></td><td>Handled by the generator's rescaled variables and parity ghost zones.</td><td>A large constraint residual at the innermost points that converges only at about second order <span class="evs"><span class="ev ev-m" title="Measured in this session">M</span></span>. In the published code numerical error at the origin limits the tuning to about six digits <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>.</td></tr>
+<tr data-status="none"><td>Radial regridding</td><td class="stc"></td><td>Interpolate all fields to a grid with a smaller outer boundary, on a trigger; stop before the boundary influences the centre.</td><td>Interpolation noise at high order; a boundary that is too close.</td></tr>
+<tr data-status="none"><td>Curvature invariants and central proper time</td><td class="stc"></td><td>Kretschmann or Weyl scalars from the BSSN variables, proper time at the centre, tracking of the maxima.</td><td>These are the quantities that show the scaling. Without them there is no result.</td></tr>
+<tr data-status="part"><td>Apparent-horizon finder</td><td class="stc"></td><td>The generator's finder found horizons for a black-hole collision and for A = −4 and −5 <span class="evs"><span class="ev ev-m" title="Measured in this session">M</span></span>.</td><td>Not found at A = −3.7 <span class="evs"><span class="ev ev-m" title="Measured in this session">M</span></span>. Near threshold the horizons are deformed or come in pairs, and neither of the published finders is <q>robust enough to be used without hand-holding</q> <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>.</td></tr>
+<tr data-status="none"><td>Classification and bisection driver</td><td class="stc"></td><td>An automatic decision between sub- and supercritical, bookkeeping of the bracket, rewinding when a change of resolution moves the threshold.</td><td>Misclassification through crashes that are not collapse <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>.</td></tr>
+<tr data-status="none"><td>Checkpoint chain and export</td><td class="stc"></td><td>2-hour segments, restart, copying the results out.</td><td>State lost when the machine is reset.</td></tr>
+<tr data-status="none"><td>Validation</td><td class="stc"></td><td>A convergence series; reproduction of a published threshold (A* = −3.509, or the Teukolsky value 0.00495634 with identical data).</td><td>Thresholds depend on resolution and gauge at the level being tuned.</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Time for this development.</strong> The only measured basis is that today's chain (the data solver checked against published masses, the hook into the generated code, the monitor, and the runs) was assembled and run within this session, in about an hour of machine time interleaved with other work. We have no measured basis for the remaining components and give no figure for them.</p>
+
+<h3 id="weak">Weak points of the estimate</h3>
+<ul>
+  <li>The resolution needed at each depth, the tiers R1 to R4, is extrapolated from two published settings.</li>
+  <li>The zoom law rests on one published data point and an exponent that depends on the family.</li>
+  <li>The regridding schedule of the published code is not stated in the papers. Hence the ranges from <q>late</q> to <q>early</q>.</li>
+  <li>The factor of 4 for a two-dimensional layout is arithmetic.</li>
+  <li>Checkpointing, shock-avoiding slicing, regridding and curvature diagnostics were not run.</li>
+  <li>The timing scatter of ±25% on an otherwise idle machine is unexplained, and the one measurement on a grid four times larger was 1.8 times slower per point. The R4 rows in the generated layout may be optimistic by up to that factor.</li>
+  <li>The original papers of Abrahams and Evans (<a href="https://inspirehep.net/literature/362163">1993</a>, <a href="https://inspirehep.net/literature/378583">1994</a>) were not obtained. Their numbers are second-hand.</li>
+  <li>The run times of sphGR are not published. The papers give grids and tuning, not hours.</li>
+</ul>
+</section>
+
+<section id="failures">
+<h2>What failed or stayed unverified</h2>
+<p>Everything that went wrong, was assumed wrongly, or could not be checked, in one place.</p>
+
+<h3>Starting assumptions that turned out different</h3>
+<p>Each item corrects something that was assumed when the work began.</p>
+<ul>
+  <li><strong><a href="https://arxiv.org/abs/1807.11562">Pretorius and East 2018</a> is not a vacuum calculation.</strong> The colliding <q>plane-fronted gravitational waves</q> are sourced by null particles, the data are chosen so that a black hole forms promptly, the threshold was not tuned and no critical scaling was looked for <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>.</li>
+  <li><strong><a href="https://arxiv.org/abs/1209.6138">Rezzolla and Takami 2013</a> do report critical behaviour, but of type I</strong> (a metastable star, finite mass at threshold, lifetime scaling), not Choptuik-type mass scaling <span class="evs"><span class="ev ev-a" title="Read in the abstract only">A</span></span>.</li>
+  <li><strong>There is newer work than the <a href="https://arxiv.org/abs/2507.07636">2025 review</a>.</strong> Four 2026 papers: the <a href="https://arxiv.org/abs/2606.27431">Nakamura-wave families</a>, the <a href="https://arxiv.org/abs/2607.10843">extended three-code comparison</a>, the <a href="https://arxiv.org/abs/2607.15761">head-on collisions of electromagnetic pulses</a>, and the <a href="https://arxiv.org/abs/2610.26320">rigorous trapped-surface result for colliding vacuum pulses</a>.</li>
+  <li><strong>Recalled titles and one identifier were wrong.</strong> <a href="https://arxiv.org/abs/0802.3791">Rinne 2008</a> is about <q>the gravitational collapse of prolate Brill waves</q>. A title recalled as <q>Critical gravitational collapse and BFKL evolution</q> could not be confirmed; the papers on that theme are <q>Scaling Phenomena in Gravity from QCD</q> (<a href="https://arxiv.org/abs/hep-th/0611312">hep-th/0611312</a>) and <q>Gluon Saturation and Black Hole Criticality</q> (<a href="https://arxiv.org/abs/0710.2517">arXiv:0710.2517</a>). The arXiv number first recalled for Ledvinka and Khirnov was wrong; the correct one is <a href="https://arxiv.org/abs/2102.09579">2102.09579</a>.</li>
+  <li><strong>Grid size is not the cost driver; the time step is.</strong> Memory per point is irrelevant here.</li>
+  <li><strong>The three modern codes are not three versions of the same expense.</strong> They differ by orders of magnitude, and only one fits on four cores.</li>
+  <li><strong>Null coordinates are not an available cheaper route for vacuum.</strong> The published <a href="https://arxiv.org/abs/2404.15839">null-coordinate code</a> treats an axisymmetric scalar field, and its authors say that vacuum collapse will require a different radial coordinate <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>.</li>
+  <li><strong>The default gauge of the code generator fails for this problem.</strong> With it the Brill-wave runs blew up for every amplitude tried except a strongly supercritical one <span class="evs"><span class="ev ev-m" title="Measured in this session">M</span></span>.</li>
+  <li><strong>Horizons are not how the cheap code classifies runs.</strong> The spherical-polar papers do not search for horizons, and the codes that do search report that the finder is often where the bisection stops <span class="evs"><span class="ev ev-r" title="Read in the paper's full text">R</span></span>.</li>
+</ul>
+
+<h3>Sources not obtained or read only in part</h3>
+<ul>
+  <li>Abrahams and Evans <a href="https://inspirehep.net/literature/362163">1993</a> and <a href="https://inspirehep.net/literature/378583">1994</a>: abstracts only. The details (their data, the table of Δ, the mass fractions) are taken from the 2025 review and the <a href="https://arxiv.org/abs/2305.17171">2023 three-code comparison</a>. Their grid and hardware are not known to us.</li>
+  <li>Abstracts only: <a href="https://arxiv.org/abs/gr-qc/9904013">Alcubierre et al. 2000</a>, <a href="https://arxiv.org/abs/gr-qc/0006073">Garfinkle and Duncan 2001</a>, Rinne 2008, <a href="https://arxiv.org/abs/1908.06034">Khirnov and Ledvinka 2018</a>, <a href="https://arxiv.org/abs/gr-qc/0603094">Jin and Suen</a>, <a href="https://arxiv.org/abs/1007.2797">Kellermann et al. 2010</a>, <a href="https://arxiv.org/abs/gr-qc/0201034">Eardley and Giddings</a>, <a href="https://arxiv.org/abs/gr-qc/0203093">Kohlprath and Veneziano</a>, <a href="https://arxiv.org/abs/hep-th/0409131">Giddings and Rychkov</a>, <a href="https://arxiv.org/abs/0807.2117">Ciafaloni and Colferai</a>, <a href="https://arxiv.org/abs/1409.7405">Dvali et al. 2014</a>, Page 2022 (<a href="https://arxiv.org/abs/2209.15014">first note</a>, <a href="https://arxiv.org/abs/2212.03890">second note</a>), Li 2026, <a href="https://arxiv.org/abs/2202.08280">Häring and Zhiboedov</a>. For Rezzolla and Takami the section on critical behaviour was skimmed only.</li>
+  <li>Not read: the bamps method paper of <a href="https://arxiv.org/abs/1504.04732">Hilditch et al. 2016</a>, the <a href="https://arxiv.org/abs/gr-qc/0601064">thesis of Rinne</a> and the thesis of Khirnov.</li>
+  <li><a href="https://inspirehep.net/literature/33714">Choptuik's original 1993 paper</a> was not read. Δ ≃ 3.44 is taken from the 2025 review and γ ≈ 0.37 from Adhikari et al. 2026.</li>
+  <li>Penrose 1974 is unpublished and is cited through Eardley and Giddings and through Pretorius and East.</li>
+  <li>The arXiv interface returned errors (HTTP 429, 503, <q>Rate exceeded.</q>, timeouts) for a last batch of identifiers and for author searches, after several retries. Those records were confirmed through INSPIRE only. Look-ups by identifier and downloads of PDFs worked.</li>
+  <li>For the paper cited for the time-step limit, <a href="https://arxiv.org/abs/1211.6632">arXiv:1211.6632</a>, our notes hold the identifier and the quoted passages but not the title, authors or journal reference.</li>
+  <li>For null coordinates, papers by authors other than Gundlach and collaborators were not searched.</li>
+</ul>
+
+<h3>Disagreements between sources, left unresolved</h3>
+<ul>
+  <li><strong>The exponent of Abrahams and Evans.</strong> 0.37 in the abstract of the 1993 paper; 0.36 in the abstract of the 1994 paper and in later citations of both; 0.35 to 0.38 as quoted by <a href="https://arxiv.org/abs/1008.3319">Sorkin</a>.</li>
+  <li><strong>The critical impact parameter of <a href="https://arxiv.org/abs/0803.0250">Marchesini and Onofri</a>.</strong> 2.22 R in the arXiv abstract, 2.25 R in the abstract of the PDF, 2.38 as quoted by <a href="https://arxiv.org/abs/0712.1209">Amati, Ciafaloni and Veneziano</a>.</li>
+  <li><strong>The cost of the 2017 bamps campaign.</strong> <q>Approximately 10<sup>6</sup> core hours</q> and <q>an allocation of around 10 million core hours</q> appear in the same <a href="https://arxiv.org/abs/2205.04379">later paper</a>; one is usage and the other allocation, a factor of 10 apart.</li>
+  <li><strong>The tuning of <a href="https://arxiv.org/abs/1706.01829">Hilditch et al. 2017</a>.</strong> About 10<sup>−6</sup> in the abstract; 3.3 × 10<sup>−6</sup> from the bracket in the text; <q>~10<sup>−5</sup></q> in the 2022 paper of the same group.</li>
+  <li><strong>The tuning of <a href="https://arxiv.org/abs/2303.05530">Baumgarte, Gundlach and Hilditch 2023</a>.</strong> The review says <q>three or four significant figures</q>; the paper's bracket has a relative width of 6 × 10<sup>−6</sup>.</li>
+  <li><strong>The smallest horizon of Hilditch et al. 2017.</strong> 0.05 M<sub>ADM</sub> according to the review; the paper's table has 0.08 at M<sub>ADM</sub> = 0.621.</li>
+  <li><strong>The initial outer boundary of the 2023 Teukolsky runs.</strong> 64 in the 2023 paper; 32 as we extracted it from the 2026 paper, where the extracted text is ambiguous at that point.</li>
+  <li><strong>The journal reference of <a href="https://arxiv.org/abs/2308.01812">Cors et al. 2023</a>.</strong> Phys. Rev. D 108, 124035 on arXiv; 124021 on INSPIRE.</li>
+  <li><strong>ADM masses of centred Brill waves with A &lt; 0.</strong> <a href="https://arxiv.org/abs/1309.5008">Hilditch et al. 2013</a> quote <q>approximately 0.61, 1.37 and 3.15</q> for A = −1, −2.5 and −5. Today's solver gives 0.042, 0.336 and 3.21. The first two cannot both be right, since at small amplitude the mass is quadratic in A and A = +1 gives 0.034. The same three masses are quoted in that paper for the off-centre families, so the sentence may refer to those.</li>
+  <li><strong>The convention for the Brill seed.</strong> The 2023 three-code comparison writes the metric with e<sup>q</sup> and a factor 1/8 in the constraint, Hilditch et al. 2013 and 2017 write e<sup>2q</sup> and 1/4, and both quote A* = 4.6967. We used e<sup>2q</sup>, which reproduces the published masses. Taken literally, the other form would change the amplitudes by a factor of 2.</li>
+</ul>
+
+<h3>Runs and code that failed today</h3>
+<ul>
+  <li><strong>The standard black-hole gauge.</strong> With 1+log slicing and a Gamma-driver shift the runs failed with non-finite data at t = 1.75 for A = −2.5 (with two values of the damping parameter) and at t = 4.25 for A = −4. Only the strongly supercritical A = −5 ran through.</li>
+  <li><strong>No horizon at A = −3.7.</strong> The finder was tried with a search radius of 2.5 and again with a radius of 1.0 and searches every 0.125 in t. Its messages alternate between a horizon radius below three grid spacings of its own grid, a radius below the smallest radius of the input data, the iteration limit, and once a horizon extending beyond its grid. Whether a horizon exists there was not established.</li>
+  <li><strong>With zero shift the run dies soon after collapse.</strong> For A = −3.7 the central lapse goes negative and the data become non-finite at t = 14.25, so the run cannot be continued.</li>
+  <li><strong>A queue of three runs was stopped by us.</strong> They ran with 4 threads while another series ran with 2, and under that oversubscription the 4-thread job slowed from about 290 to about 8 time units per hour. That was a scheduling mistake of ours, not a property of the code.</li>
+  <li><strong>The first attempt to generate the zero-shift code failed</strong> with <code>ValueError: Cannot adjust "eta" default value, as it does not appear in glb_code_params_dict</code>, because the example sets the shift damping unconditionally. Guarding that line fixed it.</li>
+  <li><strong>The first throughput pass was not clean.</strong> Code generation, compilation and the data solver ran beside it, and it was cut off by a 10-minute limit before its last three runs. It was repeated on an idle machine, and only the repeat is used.</li>
+  <li><strong>One table of initial data was truncated</strong> because the command's output was piped into a filter that closed early. It was rerun.</li>
+  <li><strong>The origin is under-resolved.</strong> The constraint residual at the innermost point is large, converges at about second order in a 4th-order scheme, and does not decay at late times. Not investigated.</li>
+  <li><strong>The horizon mass at A = −4 rises by 9% in 0.75 time units.</strong> Whether that is physical accretion or an artifact of the slicing was not checked.</li>
+  <li><strong>Not done at all:</strong> a curvature invariant, hence no scaling plot; regridding; shock-avoiding slicing; a convergence series beyond the single check; data of positive amplitude or Teukolsky data; checkpoint and restart.</li>
+</ul>
+
+<h3>Measurements that failed or were not made</h3>
+<ul>
+  <li>The 2-hour and 10-minute limits were taken from the environment's description and not re-measured. A long wait in the foreground is refused outright.</li>
+  <li>Whether the machine persists between sessions could not be tested from inside it.</li>
+  <li>Two standard tools were missing: the one that lists hardware devices, so the absence of a GPU rests on the missing driver utility and device files alone, and the standard timing utility, for which a small script was written.</li>
+  <li>The ±25% scatter of identical timings was not explained.</li>
+  <li>Not measured: scaling beyond 4 threads; a GPU build (the generator has an option for it; there is no GPU); the separate cost of dissipation and of the horizon finder; any code with mesh refinement.</li>
+  <li>Spherical scalar-field collapse was not timed here, so the comparison with it rests on the literature.</li>
+</ul>
+</section>
+
+<section id="sources">
+<h2>Sources</h2>
+<p>The papers cited on this page, by subject. Identifiers, titles and authors were confirmed on 11 December 2026 against the arXiv record, or against the INSPIRE record where arXiv's interface was unavailable. <q>Read</q> says how much of each paper was read.</p>
+<h3>Vacuum gravitational-wave collapse in four dimensions</h3><ul class="srcs"><li><span class="src-a">A. M. Abrahams, C. R. Evans</span>, <cite>Critical behavior and scaling in vacuum axisymmetric gravitational collapse</cite>. Phys.Rev.Lett. 70 (1993) 2980. <a href="https://inspirehep.net/literature/362163">INSPIRE record 362163</a> <span class="src-r">Read: abstract</span></li><li><span class="src-a">A. M. Abrahams, C. R. Evans</span>, <cite>Universality in axisymmetric vacuum collapse</cite>. Phys.Rev.D 49 (1994) 3998. <a href="https://inspirehep.net/literature/378583">INSPIRE record 378583</a> <span class="src-r">Read: abstract</span></li><li><span class="src-a">M. Alcubierre, G. Allen, B. Brügmann, G. Lanfermann, E. Seidel, W.-M. Suen, M. Tobias</span>, <cite>Gravitational Collapse of Gravitational Waves in 3D Numerical Relativity</cite>. Phys.Rev.D61:041501,2000. <a href="https://arxiv.org/abs/gr-qc/9904013">arXiv:gr-qc/9904013</a> <span class="src-r">Read: abstract</span></li><li><span class="src-a">D. Garfinkle, G. C. Duncan</span>, <cite>Numerical evolution of Brill waves</cite>. Phys.Rev. D63 (2001) 044011. <a href="https://arxiv.org/abs/gr-qc/0006073">arXiv:gr-qc/0006073</a> <span class="src-r">Read: abstract; passages of the text read for the cost estimate</span></li><li><span class="src-a">O. Rinne</span>, <cite>Axisymmetric numerical relativity (PhD thesis)</cite>. No journal reference listed. <a href="https://arxiv.org/abs/gr-qc/0601064">arXiv:gr-qc/0601064</a> <span class="src-r">Read: abstract</span></li><li><span class="src-a">O. Rinne</span>, <cite>Constrained evolution in axisymmetry and the gravitational collapse of prolate Brill waves</cite>. Class.Quant.Grav.25:135009,2008. <a href="https://arxiv.org/abs/0802.3791">arXiv:0802.3791</a> <span class="src-r">Read: abstract; passages of the text read for the cost estimate</span></li><li><span class="src-a">E. Sorkin</span>, <cite>On critical collapse of gravitational waves</cite>. Class.Quant.Grav.28:025011,2011. <a href="https://arxiv.org/abs/1008.3319">arXiv:1008.3319</a> <span class="src-r">Read: full text</span></li><li><span class="src-a">D. Hilditch, T. W. Baumgarte, A. Weyhausen, T. Dietrich, B. Brügmann, P. J. Montero, E. Müller</span>, <cite>Collapse of Nonlinear Gravitational Waves in Moving-Puncture Coordinates</cite>. Phys. Rev. D 88, 103009 (2013). <a href="https://arxiv.org/abs/1309.5008">arXiv:1309.5008</a> <span class="src-r">Read: full text, in part</span></li><li><span class="src-a">D. Hilditch, A. Weyhausen, B. Brügmann</span>, <cite>A Pseudospectral Method for Gravitational Wave Collapse</cite>. Phys. Rev. D 93, 063006 (2016). <a href="https://arxiv.org/abs/1504.04732">arXiv:1504.04732</a> <span class="src-r">Read: abstract</span></li><li><span class="src-a">D. Hilditch, A. Weyhausen, B. Brügmann</span>, <cite>Evolutions of centered Brill waves with a pseudospectral method</cite>. Phys. Rev. D 96, 104051 (2017). <a href="https://arxiv.org/abs/1706.01829">arXiv:1706.01829</a> <span class="src-r">Read: full text</span></li><li><span class="src-a">A. Khirnov, T. Ledvinka</span>, <cite>Slicing conditions for axisymmetric gravitational collapse of Brill waves</cite>. Class.Quant.Grav. 35 (2018) 215003. <a href="https://arxiv.org/abs/1908.06034">arXiv:1908.06034</a> <span class="src-r">Read: abstract; passages of the text read for the cost estimate</span></li><li><span class="src-a">T. Ledvinka, A. Khirnov</span>, <cite>Universality of curvature invariants in critical vacuum gravitational collapse</cite>. Phys. Rev. Lett. 127, 011104 (2021). <a href="https://arxiv.org/abs/2102.09579">arXiv:2102.09579</a> <span class="src-r">Read: full text</span></li><li><span class="src-a">I. Suárez Fernández, S. Renkhoff, D. Cors, B. Brügmann, D. Hilditch</span>, <cite>Evolution of Brill waves with an adaptive pseudospectral method</cite>. No journal reference on the arXiv record. <a href="https://arxiv.org/abs/2205.04379">arXiv:2205.04379</a> <span class="src-r">Read: full text, in part</span></li><li><span class="src-a">T. W. Baumgarte, C. Gundlach, D. Hilditch</span>, <cite>Critical phenomena in the collapse of quadrupolar and hexadecapolar gravitational waves</cite>. Phys. Rev. D 107, 084012 (2023). <a href="https://arxiv.org/abs/2303.05530">arXiv:2303.05530</a> <span class="src-r">Read: full text</span></li><li><span class="src-a">T. W. Baumgarte, B. Brügmann, D. Cors, C. Gundlach, D. Hilditch, A. Khirnov, T. Ledvinka, S. Renkhoff, I. Suárez Fernández</span>, <cite>Critical phenomena in the collapse of gravitational waves</cite>. Phys. Rev. Lett. 131, 181401 (2023). <a href="https://arxiv.org/abs/2305.17171">arXiv:2305.17171</a> <span class="src-r">Read: full text</span></li><li><span class="src-a">D. Cors, S. Renkhoff, H. R. Rüter, D. Hilditch, B. Brügmann</span>, <cite>Formulation Improvements for Critical Collapse Simulations</cite>. Phys. Rev. D 108, 124035 (2023) according to arXiv; Phys. Rev. D 108 (2023) 124021 according to INSPIRE (the two records disagree). <a href="https://arxiv.org/abs/2308.01812">arXiv:2308.01812</a> <span class="src-r">Read: abstract</span></li><li><span class="src-a">M. A. Alcoforado, R. F. Aranha, H. P. de Oliveira</span>, <cite>Baumgarte-Shapiro-Shibata-Nakamura formalism in cylindrical coordinates: Brill and Teukolsky waves in both linear and nonlinear regimes</cite>. Eur.Phys.J.C 86 (2026) 173 (reference from INSPIRE). <a href="https://arxiv.org/abs/2409.01527">arXiv:2409.01527</a> <span class="src-r">Read: abstract</span></li><li><span class="src-a">A. Rostworowski</span>, <cite>Vacuum axisymmetric gravitational collapse revisited: preliminary investigation</cite>. Phys. Rev. D111, 104067 (2025). <a href="https://arxiv.org/abs/2503.17549">arXiv:2503.17549</a> <span class="src-r">Read: abstract (full text downloaded, not read through)</span></li><li><span class="src-a">C. Gundlach, D. Hilditch, J. M. Martín-García</span>, <cite>Critical Phenomena in Gravitational Collapse</cite>. No journal reference yet (an update of the Living Reviews article). <a href="https://arxiv.org/abs/2507.07636">arXiv:2507.07636</a> <span class="src-r">Read: full text of Sec. V</span></li><li><span class="src-a">T. W. Baumgarte, C. Gundlach, D. Hilditch</span>, <cite>Critical collapse of vacuum spacetimes: Nakamura wave initial data</cite>. Phys. Rev. D 114, 044064 (2026). <a href="https://arxiv.org/abs/2606.27431">arXiv:2606.27431</a> <span class="src-r">Read: full text, in part</span></li><li><span class="src-a">A. Adhikari, T. Ledvinka, D. Cors, T. W. Baumgarte, A. Khirnov, B. Brügmann, D. Hilditch</span>, <cite>Comparing twist-free axisymmetric gravitational waves near the black hole threshold</cite>. Phys.Rev.D 114 (2026) 044095 (reference from INSPIRE). <a href="https://arxiv.org/abs/2607.10843">arXiv:2607.10843</a> <span class="src-r">Read: full text</span></li></ul><h3>Vacuum in other dimensions; electrovacuum</h3><ul class="srcs"><li><span class="src-a">P. Bizoń, T. Chmaj, B. G. Schmidt</span>, <cite>Critical behavior in vacuum gravitational collapse in 4+1 dimensions</cite>. Phys.Rev.Lett. 95 (2005) 071102. <a href="https://arxiv.org/abs/gr-qc/0506074">arXiv:gr-qc/0506074</a> <span class="src-r">Read: abstract</span></li><li><span class="src-a">O. J. C. Dias, C. Gundlach, J. E. Santos, B. Way</span>, <cite>Angular Momenta in 4+1 Vacuum Critical Collapse</cite>. No journal reference listed. <a href="https://arxiv.org/abs/2610.22475">arXiv:2610.22475</a> <span class="src-r">Read: abstract</span></li><li><span class="src-a">T. W. Baumgarte, C. Gundlach, D. Hilditch</span>, <cite>Critical phenomena in the gravitational collapse of electromagnetic waves</cite>. Phys. Rev. Lett. 123, 171103 (2019). <a href="https://arxiv.org/abs/1909.00850">arXiv:1909.00850</a> <span class="src-r">Read: through the 2025 review; passages of the text read for the cost estimate</span></li><li><span class="src-a">M. F. Perez Mendoza, T. W. Baumgarte</span>, <cite>Critical phenomena in the gravitational collapse of electromagnetic dipole and quadrupole waves</cite>. Phys.Rev.D 103 (2021) 124048. <a href="https://arxiv.org/abs/2104.03980">arXiv:2104.03980</a> <span class="src-r">Read: abstract</span></li><li><span class="src-a">G. D. Reid, M. W. Choptuik</span>, <cite>Universality in the Critical Collapse of the Einstein-Maxwell System</cite>. Phys.Rev.D 108 (2023) 104021 (reference from INSPIRE). <a href="https://arxiv.org/abs/2308.03943">arXiv:2308.03943</a> <span class="src-r">Read: abstract</span></li></ul><h3>Scalar field</h3><ul class="srcs"><li><span class="src-a">M. W. Choptuik</span>, <cite>Universality and scaling in gravitational collapse of a massless scalar field</cite>. Phys.Rev.Lett. 70 (1993) 9. <a href="https://inspirehep.net/literature/33714">INSPIRE record 33714</a> <span class="src-r">Read: not read</span></li><li><span class="src-a">M. W. Choptuik, E. W. Hirschmann, S. L. Liebling, F. Pretorius</span>, <cite>Critical Collapse of the Massless Scalar Field in Axisymmetry</cite>. Phys.Rev. D68 (2003) 044007. <a href="https://arxiv.org/abs/gr-qc/0305003">arXiv:gr-qc/0305003</a> <span class="src-r">Read: abstract and parts of the text</span></li><li><span class="src-a">M. W. Choptuik, E. W. Hirschmann, S. L. Liebling, F. Pretorius</span>, <cite>Critical Collapse of a Complex Scalar Field with Angular Momentum</cite>. Phys.Rev.Lett. 93 (2004) 131101. <a href="https://arxiv.org/abs/gr-qc/0405101">arXiv:gr-qc/0405101</a> <span class="src-r">Read: abstract</span></li><li><span class="src-a">N. Deppe, L. E. Kidder, M. A. Scheel, S. A. Teukolsky</span>, <cite>Critical behavior in 3-d gravitational collapse of massless scalar fields</cite>. Phys. Rev. D 99, 024018 (2019). <a href="https://arxiv.org/abs/1802.08682">arXiv:1802.08682</a> <span class="src-r">Read: abstract</span></li><li><span class="src-a">T. W. Baumgarte</span>, <cite>Aspherical deformations of the Choptuik spacetime</cite>. Phys. Rev. D 98, 084012 (2018). <a href="https://arxiv.org/abs/1807.10342">arXiv:1807.10342</a> <span class="src-r">Read: abstract and parts of the text</span></li><li><span class="src-a">K. Marouda, D. Cors, H. R. Rüter, F. Atteneder, D. Hilditch</span>, <cite>Twist-free axisymmetric critical collapse of a complex scalar field</cite>. Phys.Rev.D 109 (2024) 124042 (reference from INSPIRE). <a href="https://arxiv.org/abs/2402.06724">arXiv:2402.06724</a> <span class="src-r">Read: abstract and parts of the text</span></li><li><span class="src-a">K. Marouda, D. Cors, H. R. Rüter, A. Vaño-Viñuales, D. Hilditch</span>, <cite>Twist and higher modes of a complex scalar field at the threshold of collapse</cite>. Phys. Rev. D 113, 024062 (2026). <a href="https://arxiv.org/abs/2511.04649">arXiv:2511.04649</a> <span class="src-r">Read: abstract</span></li><li><span class="src-a">C. Gundlach, T. W. Baumgarte, D. Hilditch</span>, <cite>Simulations of gravitational collapse in null coordinates. II. Critical collapse of an axisymmetric scalar field</cite>. Phys.Rev.D 110 (2024) 024019. <a href="https://arxiv.org/abs/2404.15839">arXiv:2404.15839</a> <span class="src-r">Read: abstract; passages of the text read for the cost estimate</span></li></ul><h3>Collisions</h3><ul class="srcs"><li><span class="src-a">F. Pretorius, W. E. East</span>, <cite>Black Hole Formation from the Collision of Plane-Fronted Gravitational Waves</cite>. Phys. Rev. D 98, 084053 (2018). <a href="https://arxiv.org/abs/1807.11562">arXiv:1807.11562</a> <span class="src-r">Read: full text, in part</span></li><li><span class="src-a">M. W. Choptuik, F. Pretorius</span>, <cite>Ultra Relativistic Particle Collisions</cite>. Phys.Rev.Lett.104:111101,2010. <a href="https://arxiv.org/abs/0908.1780">arXiv:0908.1780</a> <span class="src-r">Read: full text, in part</span></li><li><span class="src-a">W. E. East, F. Pretorius</span>, <cite>Ultrarelativistic black hole formation</cite>. Phys. Rev. Lett. 110, 101101 (2013). <a href="https://arxiv.org/abs/1210.0443">arXiv:1210.0443</a> <span class="src-r">Read: full text, in part</span></li><li><span class="src-a">L. Rezzolla, K. Takami</span>, <cite>Black-hole production from ultrarelativistic collisions</cite>. Class. Quantum Grav. 30 (2013) 012001. <a href="https://arxiv.org/abs/1209.6138">arXiv:1209.6138</a> <span class="src-r">Read: abstract and parts of the text</span></li><li><span class="src-a">K.-J. Jin, W.-M. Suen</span>, <cite>Critical Phenomena in Head-on Collisions of Neutron Stars</cite>. Phys.Rev.Lett.98:131101,2007. <a href="https://arxiv.org/abs/gr-qc/0603094">arXiv:gr-qc/0603094</a> <span class="src-r">Read: abstract</span></li><li><span class="src-a">T. Kellermann, L. Rezzolla, D. Radice</span>, <cite>Critical Phenomena in Neutron Stars II: Head-on Collisions</cite>. Class.Quant.Grav.27:235016,2010. <a href="https://arxiv.org/abs/1007.2797">arXiv:1007.2797</a> <span class="src-r">Read: abstract</span></li><li><span class="src-a">J. Expósito Patiño, V. Cardoso, H. R. Rüter</span>, <cite>The weight of light: colliding pulses of radiation in General Relativity</cite>. No journal reference listed. <a href="https://arxiv.org/abs/2607.15761">arXiv:2607.15761</a> <span class="src-r">Read: full text, in part</span></li><li><span class="src-a">F. Pretorius, D. Khurana</span>, <cite>Black Hole Mergers and Unstable Circular Orbits</cite>. Class.Quant.Grav.24:S83-S108,2007. <a href="https://arxiv.org/abs/gr-qc/0702084">arXiv:gr-qc/0702084</a> <span class="src-r">Read: abstract</span></li><li><span class="src-a">U. Sperhake, V. Cardoso, F. Pretorius, E. Berti, J. A. González</span>, <cite>The high-energy collision of two black holes</cite>. Phys.Rev.Lett.101:161101,2008. <a href="https://arxiv.org/abs/0806.1738">arXiv:0806.1738</a> <span class="src-r">Read: abstract</span></li><li><span class="src-a">U. Sperhake, V. Cardoso, F. Pretorius, E. Berti, T. Hinderer, N. Yunes</span>, <cite>Cross section, final spin and zoom-whirl behavior in high-energy black hole collisions</cite>. Phys.Rev.Lett.103:131102,2009. <a href="https://arxiv.org/abs/0907.1252">arXiv:0907.1252</a> <span class="src-r">Read: abstract</span></li><li><span class="src-a">H. Zhu, F. Pretorius, J. M. Stone</span>, <cite>Trapping, Irregular Waveforms, and Efficient Radiation in Ultra-relativistic Black Hole Encounters</cite>. No journal reference listed. <a href="https://arxiv.org/abs/2604.26253">arXiv:2604.26253</a> <span class="src-r">Read: abstract</span></li><li><span class="src-a">D. N. Page</span>, <cite>Critical Gravitational Inspiral of Two Massless Particles</cite>. No journal reference listed. <a href="https://arxiv.org/abs/2209.15014">arXiv:2209.15014</a> <span class="src-r">Read: abstract</span></li><li><span class="src-a">D. N. Page</span>, <cite>Can Two Ultrarelativistic Objects Lose Almost All Their Energy to Gravitational Radiation?</cite> No journal reference listed. <a href="https://arxiv.org/abs/2212.03890">arXiv:2212.03890</a> <span class="src-r">Read: abstract</span></li><li><span class="src-a">J. Li</span>, <cite>Outer trapped surface formation from gravitational waves collision</cite>. No journal reference listed. <a href="https://arxiv.org/abs/2610.26320">arXiv:2610.26320</a> <span class="src-r">Read: abstract</span></li></ul><h3>Trapped surfaces, S-matrix, amplitudes</h3><ul class="srcs"><li><span class="src-a">D. M. Eardley, S. B. Giddings</span>, <cite>Classical Black Hole Production in High-Energy Collisions</cite>. Phys.Rev. D66 (2002) 044011. <a href="https://arxiv.org/abs/gr-qc/0201034">arXiv:gr-qc/0201034</a> <span class="src-r">Read: abstract</span></li><li><span class="src-a">E. Kohlprath, G. Veneziano</span>, <cite>Black holes from high-energy beam–beam collisions</cite>. JHEP 0206 (2002) 057. <a href="https://arxiv.org/abs/gr-qc/0203093">arXiv:gr-qc/0203093</a> <span class="src-r">Read: abstract</span></li><li><span class="src-a">S. B. Giddings, V. S. Rychkov</span>, <cite>Black Holes from Colliding Wavepackets</cite>. Phys.Rev. D70 (2004) 104026. <a href="https://arxiv.org/abs/hep-th/0409131">arXiv:hep-th/0409131</a> <span class="src-r">Read: abstract</span></li><li><span class="src-a">D. Amati, M. Ciafaloni, G. Veneziano</span>, <cite>Towards an S-matrix Description of Gravitational Collapse</cite>. JHEP0802:049,2008. <a href="https://arxiv.org/abs/0712.1209">arXiv:0712.1209</a> <span class="src-r">Read: full text, in part</span></li><li><span class="src-a">G. Marchesini, E. Onofri</span>, <cite>High energy gravitational scattering: a numerical study</cite>. JHEP 0806:104,2008. <a href="https://arxiv.org/abs/0803.0250">arXiv:0803.0250</a> <span class="src-r">Read: abstract and parts of the text</span></li><li><span class="src-a">G. Veneziano, J. Wosiek</span>, <cite>Exploring an S-matrix for gravitational collapse</cite>. JHEP 0809:023,2008. <a href="https://arxiv.org/abs/0804.3321">arXiv:0804.3321</a> <span class="src-r">Read: full text, in part</span></li><li><span class="src-a">G. Veneziano, J. Wosiek</span>, <cite>Exploring an S-matrix for gravitational collapse II: a momentum space analysis</cite>. JHEP 0809:024,2008. <a href="https://arxiv.org/abs/0805.2973">arXiv:0805.2973</a> <span class="src-r">Read: abstract</span></li><li><span class="src-a">M. Ciafaloni, D. Colferai</span>, <cite>S-matrix and Quantum Tunneling in Gravitational Collapse</cite>. JHEP 0811:047,2008. <a href="https://arxiv.org/abs/0807.2117">arXiv:0807.2117</a> <span class="src-r">Read: abstract</span></li><li><span class="src-a">L. Álvarez-Gaumé, C. Gómez, A. Sabio Vera, A. Tavanfar, M. A. Vázquez-Mozo</span>, <cite>Critical formation of trapped surfaces in the collision of gravitational shock waves</cite>. JHEP 0902:009,2009. <a href="https://arxiv.org/abs/0811.3969">arXiv:0811.3969</a> <span class="src-r">Read: full text, in part</span></li><li><span class="src-a">L. Álvarez-Gaumé, C. Gómez, A. Sabio Vera, A. Tavanfar, M. A. Vázquez-Mozo</span>, <cite>Gluon Saturation and Black Hole Criticality</cite>. No journal reference listed. <a href="https://arxiv.org/abs/0710.2517">arXiv:0710.2517</a> <span class="src-r">Read: abstract</span></li><li><span class="src-a">L. Álvarez-Gaumé, C. Gómez, M. A. Vázquez-Mozo</span>, <cite>Scaling Phenomena in Gravity from QCD</cite>. Phys.Lett.B 649 (2007) 478. <a href="https://arxiv.org/abs/hep-th/0611312">arXiv:hep-th/0611312</a> <span class="src-r">Read: abstract</span></li><li><span class="src-a">G. Dvali, C. Gomez, R. S. Isermann, D. Lüst, S. Stieberger</span>, <cite>Black Hole Formation and Classicalization in Ultra-Planckian 2 → N Scattering</cite>. No journal reference on the arXiv record. <a href="https://arxiv.org/abs/1409.7405">arXiv:1409.7405</a> <span class="src-r">Read: abstract</span></li><li><span class="src-a">K. Häring, A. Zhiboedov</span>, <cite>Gravitational Regge bounds</cite>. SciPost Phys. 16, 034 (2024). <a href="https://arxiv.org/abs/2202.08280">arXiv:2202.08280</a> <span class="src-r">Read: abstract</span></li></ul>
+<h3>Cited for the time-step limit only</h3>
+<ul class="srcs">
+  <li><a href="https://arxiv.org/abs/1211.6632">arXiv:1211.6632</a>. Cited for the Courant limit of spherical polar coordinates. Our notes hold the identifier and the quoted passages; the title, authors and journal reference were not recorded. <span class="src-r">Read: passages of the text</span></li>
+</ul>
+</section>
+
+<footer>Compiled on 11 December 2026. Statements about papers carry a marker of how they were read; computing times refer to the machine described under Feasibility and are estimates unless marked as measured.</footer>
+</main>
+</div>
+</div>
+
+<script type="application/json" id="lapse-data">{"t":[0.0,0.25,0.5,0.75,1.0,1.25,1.5,1.75,2.0,2.25,2.5,2.75,3.0,3.25,3.5,3.75,4.0,4.25,4.5,4.75,5.0,5.25,5.5,5.75,6.0,6.25,6.5,6.75,7.0,7.25,7.5,7.75,8.0,8.25,8.5,8.75,9.0,9.25,9.5,9.75,10.0,10.25,10.5,10.75,11.0,11.25,11.5,11.75,12.0,12.25,12.5,12.75,13.0,13.25,13.5,13.75,14.0,14.25,14.5,14.75,15.0,15.25,15.5,15.75,16.0,16.25,16.5,16.75,17.0,17.25,17.5,17.75,18.0,18.25,18.5,18.75,19.0,19.25,19.5,19.75,20.0],"a":[{"name":"A = −3.3","c":1,"v":[0.373585,0.3696,0.358165,0.340684,0.319706,0.298526,0.281586,0.275052,0.290589,0.360846,0.55542,0.625004,0.461293,0.32739,0.26525,0.25475,0.281787,0.336684,0.405206,0.469176,0.511975,0.518809,0.483925,0.420986,0.345602,0.252775,0.158303,0.101965,0.084754,0.103849,0.167305,0.23868,0.31838,0.352089,0.291705,0.242339,0.222187,0.22866,0.272823,0.349975,0.427499,0.487917,0.533363,0.568595,0.596924,0.620217,0.639816,0.656876,0.672125,0.686058,0.699068,0.711251,0.722763,0.73362,0.743827,0.753462,0.762498,0.771013,0.779012,0.78651,0.793579,0.800229,0.806476,0.812379,0.817934,0.823194,0.828165,0.832859,0.837318,0.841539,0.84556,0.849384,0.853017,0.856491,0.859807,0.862966,0.865998,0.868893,0.871677,0.874347,0.876908],"end":"run stopped at t = 20.00"},{"name":"A = −3.7","c":2,"v":[0.300321,0.298446,0.292965,0.284218,0.27288,0.259772,0.246057,0.233156,0.222728,0.21725,0.221031,0.244668,0.326613,0.592421,0.63734,0.44558,0.296144,0.20238,0.149532,0.121977,0.110499,0.111108,0.123367,0.148629,0.187913,0.237688,0.290524,0.340066,0.384285,0.42192,0.447909,0.454448,0.434624,0.388609,0.324881,0.256377,0.193972,0.142594,0.102381,0.070899,0.047071,0.030298,0.019206,0.012203,0.007824,0.005093,0.003375,0.00227,0.001547,0.001062,0.000723,0.000473,0.000274,0.000103,-4.4e-05,-0.000141,-8.2e-05,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"end":"non-finite data from t = 14.25"}],"b":[{"name":"A = −3.0","c":1,"v":[0.43069,0.424323,0.406439,0.380461,0.352331,0.329804,0.324009,0.355789,0.475086,0.645317,0.574058,0.444627,0.400112,0.428956,0.499532,0.569501,0.595184,0.55654,0.479992,0.392821,0.295724,0.252223,0.300233,0.399244,0.454193,0.455769,0.460324,0.487842,0.531809,0.57835,0.618775,0.651913,0.678964,0.701392,0.720464,0.736918,0.751288,0.764065,0.775486,0.785835,0.795251,0.803841,0.811758,0.819043,0.825805,0.832081,0.837905,0.843353,0.848447,0.853209,0.857695,0.861907,0.865891,0.869655,0.873207,0.876582,0.879776,0.88282,0.885715,0.888466,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"end":"run stopped at t = 14.75"},{"name":"A = −4.0","c":2,"v":[0.248253,0.247305,0.244506,0.239953,0.233856,0.226443,0.218069,0.209172,0.200191,0.191725,0.18449,0.179373,0.177819,0.182491,0.19981,0.253559,0.487379,0.765241,0.520416,0.360758,0.245589,0.168493,0.119271,0.088406,0.06878,0.056368,0.048676,0.044405,0.042933,0.044201,0.04875,0.057992,0.074502,0.101838,0.142402,0.191988,0.240534,0.281875,0.316374,0.347097,0.375165,0.399042,0.415065,0.418263,0.404623,0.373185,0.327535,0.274169,0.220511,0.172121,0.131464,0.09925,0.074472,0.05587,0.042087,0.03185,0.024269,0.018585,0.0143,0.011046,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"end":"run stopped at t = 14.75"}]}</script>
+<script>
+(function () {
+  // tally of component states, from the data-status attribute of each row
+  var tally = document.getElementById('tally');
+  if (tally) {
+    tally.querySelectorAll('span').forEach(function (el) {
+      el.textContent = document.querySelectorAll('#t-components tr[data-status="' + el.dataset.tally + '"]').length;
+    });
+  }
+
+  // figure: crosshair and readout
+  var src = document.getElementById('lapse-data');
+  if (!src) return;
+  var D = JSON.parse(src.textContent);
+  var X0 = 36, XS = 17.6, Y0 = 252, YS = 224, VBW = 420, STEP = 0.25;
+  var SUP = {'-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹'};
+  function fmt(v) {
+    if (Math.abs(v) >= 0.01) return v.toFixed(3).replace('-', '−');
+    var p = v.toExponential(1).split('e');
+    var e = String(parseInt(p[1], 10)).split('').map(function (c) { return SUP[c] || c; }).join('');
+    return p[0].replace('-', '−') + ' × 10' + e;
+  }
+  document.querySelectorAll('.panel').forEach(function (panel) {
+    var P = D[panel.dataset.panel];
+    var svg = panel.querySelector('svg'), tip = panel.querySelector('.tip');
+    var xh = svg.querySelector('.xhair'), dots = svg.querySelectorAll('.hd');
+    var idx = -1;
+    function show(i) {
+      i = Math.max(0, Math.min(D.t.length - 1, i));
+      idx = i;
+      var t = D.t[i], x = X0 + XS * t;
+      xh.setAttribute('x1', x); xh.setAttribute('x2', x);
+      tip.textContent = '';
+      var head = document.createElement('div');
+      head.className = 'tip-t'; head.textContent = 't = ' + t.toFixed(2);
+      tip.appendChild(head);
+      P.forEach(function (s, k) {
+        var v = s.v[i];
+        var row = document.createElement('div'); row.className = 'tip-row';
+        var key = document.createElement('span'); key.className = 'key k' + s.c;
+        var val = document.createElement('strong'); val.textContent = v === null ? '–' : fmt(v);
+        var name = document.createElement('span'); name.textContent = v === null ? s.name + ', ' + s.end : s.name;
+        row.appendChild(key); row.appendChild(val); row.appendChild(name);
+        tip.appendChild(row);
+        if (v === null) { dots[k].style.visibility = 'hidden'; }
+        else { dots[k].style.visibility = 'visible'; dots[k].setAttribute('cx', x); dots[k].setAttribute('cy', Y0 - YS * v); }
+      });
+      panel.classList.add('is-hover');
+      var r = svg.getBoundingClientRect(), pr = panel.getBoundingClientRect(), sc = r.width / VBW;
+      var px = r.left - pr.left + x * sc;
+      tip.style.left = ''; tip.style.right = '';
+      if (px > pr.width / 2) tip.style.right = (pr.width - px + 12) + 'px'; else tip.style.left = (px + 12) + 'px';
+      tip.style.top = (r.top - pr.top + 34 * sc) + 'px';
+    }
+    function hide() {
+      panel.classList.remove('is-hover');
+      for (var k = 0; k < dots.length; k++) dots[k].style.visibility = 'hidden';
+      idx = -1;
+    }
+    function fromPointer(e) {
+      var r = svg.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width * VBW;
+      show(Math.round((x - X0) / XS / STEP));
+    }
+    svg.addEventListener('pointermove', fromPointer);
+    svg.addEventListener('pointerdown', fromPointer);
+    svg.addEventListener('pointerleave', hide);
+    svg.addEventListener('focus', function () { show(idx < 0 ? 0 : idx); });
+    svg.addEventListener('blur', hide);
+    svg.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { show(idx + 1); e.preventDefault(); }
+      else if (e.key === 'ArrowLeft') { show(idx - 1); e.preventDefault(); }
+      else if (e.key === 'Escape') { hide(); }
+    });
+  });
+})();
+</script>
