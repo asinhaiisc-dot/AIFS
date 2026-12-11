@@ -1,0 +1,31 @@
+p* between 0.006937403716348983 and 0.006937403716348984 (neighbouring doubles: True)
+gamma                        = 0.37397   windows 7.8e-05  p* 2.4e-06  resolution 1.0e-05  second family 2.0e-05  -> sum 1.10e-04
+period of the fine structure = 4.60650   windows 1.7e-03  p* 5.5e-05  resolution 1.0e-04  second family 5.0e-04  -> sum 2.31e-03
+2 gamma period               = 3.44541   windows 2.0e-03  p* 4.2e-05  resolution 1.0e-04  second family 2.0e-04  -> sum 2.29e-03
+    drop the third nearest the threshold   gamma 0.37397  period 4.6063  rms 0.0038
+    drop the third farthest from it        gamma 0.37397  period 4.6068  rms 0.0026
+    window -29..-12                        gamma 0.37398  period 4.6065  rms 0.0029
+    window -29..-10                        gamma 0.37398  period 4.6065  rms 0.0034
+    window -29..-8                         gamma 0.37403  period 4.6077  rms 0.0036
+    window -28..-12                        gamma 0.37397  period 4.6066  rms 0.0029
+    window -28..-10                        gamma 0.37397  period 4.6065  rms 0.0034
+    window -28..-8                         gamma 0.37404  period 4.6077  rms 0.0037
+    window -26..-12                        gamma 0.37397  period 4.6065  rms 0.0031
+    window -26..-10                        gamma 0.37397  period 4.6064  rms 0.0036
+    window -26..-8                         gamma 0.37405  period 4.6081  rms 0.0038
+    6 harmonics                            gamma 0.37397  period 4.6066  rms 0.0049
+    10 harmonics                           gamma 0.37397  period 4.6065  rms 0.0022
+shift estimate (no fitted shape): period 4.6064, Delta 3.4453, gamma 0.37397, scatter 0.0012
+Delta from echo ratios = 3.44543 (extrema [5, 6, 7]), spread 9.4e-05, resolution 1.4e-04, second family 1.2e-04 -> sum 3.54e-04
+   per extremum, last dispersing run: 2:2.4994 3:3.2928 4:3.4422 5:3.4453 6:3.4455 7:3.4454 8:3.4435 9:3.2960
+   per extremum, first black-hole run: 2:2.4994 3:3.2928 4:3.4422 5:3.4453 6:3.4455 7:3.4455 8:3.4514
+  \gammafit = 0.3740(2)
+  \periodfit = 4.606(3)
+  \deltascaling = 3.445(3)
+  \deltaecho = 3.4454(4)
+  \nraysmain = 6479
+  \nraysmin = 1620
+  \nraysmax = 6479
+  \nextrema = 10
+  \gammasecond = 0.3740
+  \deltasecond = 3.4455

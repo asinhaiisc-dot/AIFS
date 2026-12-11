@@ -1,0 +1,42 @@
+# Critical exponent gamma for a perfect fluid with pressure P = k rho (spherical symmetry).
+# source=maison: D. Maison, Phys. Lett. B 366, 82 (1996), arXiv:gr-qc/9504008, Table 1 (linear perturbation of the self-similar solution).
+# source=neilsen_choptuik: D. W. Neilsen and M. W. Choptuik, Class. Quantum Grav. 17, 761 (2000), arXiv:gr-qc/9812053, Table 1, column "Measured" (time evolutions); there Gamma = k + 1.
+# Values copied by script from the LaTeX sources of the two arXiv papers; k_label is the value as printed.
+source,k,k_label,gamma
+maison,0.010000,0.01,0.1143
+maison,0.050000,0.05,0.1478
+maison,0.100000,0.10,0.1875
+maison,0.150000,0.15,0.2251
+maison,0.200000,0.20,0.2614
+maison,0.250000,0.25,0.2970
+maison,0.300000,0.30,0.3322
+maison,0.333333,1/3,0.3558
+maison,0.350000,0.35,0.3676
+maison,0.400000,0.40,0.4035
+maison,0.450000,0.45,0.4400
+maison,0.500000,0.50,0.4774
+maison,0.550000,0.55,0.5159
+maison,0.600000,0.60,0.5556
+maison,0.650000,0.65,0.5967
+maison,0.700000,0.70,0.6392
+maison,0.750000,0.75,0.6834
+maison,0.800000,0.80,0.7294
+maison,0.850000,0.85,0.7775
+maison,0.888000,0.888,0.8157
+neilsen_choptuik,0.050000,Gamma=1.05,0.15
+neilsen_choptuik,0.100000,Gamma=1.1,0.19
+neilsen_choptuik,0.200000,Gamma=1.2,0.26
+neilsen_choptuik,0.300000,Gamma=1.3,0.33
+neilsen_choptuik,0.333333,Gamma=4/3,0.36
+neilsen_choptuik,0.400000,Gamma=1.4,0.40
+neilsen_choptuik,0.500000,Gamma=1.5,0.48
+neilsen_choptuik,0.600000,Gamma=1.6,0.56
+neilsen_choptuik,0.700000,Gamma=1.7,0.64
+neilsen_choptuik,0.800000,Gamma=1.8,0.73
+neilsen_choptuik,0.888000,Gamma=1.888,0.82
+neilsen_choptuik,0.890000,Gamma=1.89,0.82
+neilsen_choptuik,0.900000,Gamma=1.9,0.83
+neilsen_choptuik,0.920000,Gamma=1.92,0.86
+neilsen_choptuik,0.950000,Gamma=1.95,0.9
+neilsen_choptuik,0.990000,Gamma=1.99,1
+neilsen_choptuik,1.000000,Gamma=2,1

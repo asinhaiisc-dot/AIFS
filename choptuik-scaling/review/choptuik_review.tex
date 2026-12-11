@@ -1,0 +1,230 @@
+% Choptuik scaling in four dimensions: a two-page review.
+% Build with pdfLaTeX (see ../build.sh).  numbers.tex is written by ../figures/make_figures.py.
+\pdfinfoomitdate=1 \pdftrailerid{} \pdfsuppressptexinfo=-1
+\documentclass[9pt,twocolumn]{extarticle}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[a4paper,margin=1.45cm,top=1.3cm,bottom=1.45cm,columnsep=0.55cm]{geometry}
+\usepackage{amsmath,graphicx,booktabs,cite}
+\usepackage[font=small,labelfont=bf,skip=3pt]{caption}
+\usepackage[protrusion=true,expansion=true]{microtype}
+\usepackage[colorlinks=true,allcolors=black,pdfcreator={},pdfproducer={}]{hyperref}
+\hypersetup{pdftitle={Choptuik scaling: critical gravitational collapse in four dimensions}}
+\input{numbers.tex}
+\setlength{\parindent}{1em}\setlength{\parskip}{0pt}
+\setlength{\textfloatsep}{7pt plus 2pt}\setlength{\floatsep}{6pt}\setlength{\dbltextfloatsep}{7pt plus 2pt}
+\setlength{\abovedisplayskip}{3pt plus 1pt}\setlength{\belowdisplayskip}{3pt plus 1pt}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{5pt plus 2pt}{2pt}{\normalfont\normalsize\bfseries}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\pagestyle{empty}
+\newcommand{\ps}{p_*}
+\begin{document}
+\twocolumn[{\begin{center}
+{\Large\bfseries Choptuik scaling: critical gravitational collapse in four dimensions}\\[3pt]
+{\small A two-page review prepared for Aninda Sinha by Claude (an AI model), 11 December 2026. Every number is taken from the
+cited source as fetched for this note; Fig.~1 was computed for it.}
+\end{center}\vspace{4pt}}]
+
+\section{The phenomenon}
+Take a one-parameter family of smooth initial data for gravity plus matter such that large values of the parameter
+$p$ form a black hole and small values disperse. Choptuik~\cite{Cho93} evolved a spherical massless scalar field and found
+three things at the threshold $\ps$: the black-hole mass can be made arbitrarily small and obeys
+\begin{equation}
+ M \propto (p-\ps)^{\gamma},\qquad \gamma\simeq0.37,
+\end{equation}
+with the same $\gamma$ for every family; near the threshold all families approach one \emph{critical solution} in the
+strong-field region; and that solution is discretely self-similar (DSS): with $T$ the proper time at the centre, $T_*$ the
+accumulation time, $\tau=-\ln(T_*-T)$ and $x=r/(T_*-T)$, the dimensionless fields obey $Z(\tau+\Delta,x)=Z(\tau,x)$
+(``echoing''). With adaptive mesh refinement Choptuik located $\ps$ to a relative $10^{-15}$ and saw the power law over
+six orders of magnitude in $M$~\cite{GHM25}. By analogy with phase transitions this is called type~II behaviour, with
+$p-\ps$ in the role of the reduced temperature. The standard reviews are Refs.~\cite{GMG07,GHM25}; the second adds
+the simulations beyond spherical symmetry and the mathematical results.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{../figures/fig_scalar.pdf}
+\caption{\textbf{Computed for this note} (not taken from the literature): spherical massless scalar field,
+$\phi=p\,r^2e^{-(r-3)^2}$ on an outgoing light cone, \nraysmain\ rays. (a)~Largest central Ricci scalar of dispersing runs
+against distance from the threshold. (b)~The same minus the fitted straight line; curve: fitted periodic function.
+(c)~Central field of the best-tuned dispersing run against logarithmic time. The uncertainties cover fit window,
+resolution, time step, threshold precision and a second family of data; no literature value enters. Literature values:
+$\gamma=0.374(1)$~\cite{Gun97}, $\Delta=3.445452402(3)$~\cite{MG03}, period $\Delta/2\gamma=4.61(1)$~\cite{GD98}.}
+\end{figure*}
+
+\section{Why: one unstable mode}
+The critical solution $Z_*$ is an attractor of codimension one: its linear perturbations have exactly one growing mode,
+$Z\simeq Z_*+C_0(p)\,e^{\lambda_0\tau}Z_0$ with $C_0(\ps)=0$~\cite{KHA95,Gun97}. A near-critical evolution is funnelled
+towards $Z_*$ and leaves it when $(p-\ps)e^{\lambda_0\tau}$ is of order one; the only scale left is $e^{-\tau}$ at that
+moment, so every dimensionful quantity is a power of $|p-\ps|$, and $\gamma=1/\lambda_0$. In renormalisation-group
+language $Z_*$ is a fixed point (CSS, below) or a limit cycle (DSS) of the flow in $\tau$, and $Z_0$ its one relevant
+direction~\cite{KHA95,GHM25}. For the scalar field, $Z_*$ and
+its spectrum are known only numerically, as a nonlinear eigenvalue problem for $\Delta$~\cite{Gun95,Gun97}:
+$\gamma=0.374\pm0.001$~\cite{Gun97} and $\Delta=3.445452402(3)$~\cite{MG03}. The solution contains a naked
+singularity at $T_*$, reached from smooth data but only on the threshold; at its Cauchy horizon the curvature is finite
+and continuous but not differentiable~\cite{MG03}.
+
+Three consequences are worth knowing. (i)~Subcritical data show the same exponent: the largest curvature reached scales
+as $R_{\max}\propto(\ps-p)^{-2\gamma}$~\cite{GD98}. (ii)~Because $Z_*$ is periodic rather than constant in $\tau$, a
+universal periodic \emph{fine structure} sits on top of the power law, $\ln M=\gamma\ln(p-\ps)+c+f(\gamma\ln(p-\ps)+c)$
+with $f$ of period $\Delta$~\cite{Gun97,HP97}; for the real scalar field $\phi_*\to-\phi_*$ after half a period, so
+metric quantities repeat after $\Delta/2$ and the period in $\ln|p-\ps|$ is $\Delta/2\gamma\simeq4.61$~\cite{GD98,HP97}.
+(iii)~The number of echoes grows only as $\gamma\,|\ln|p-\ps||/\Delta$~\cite{GHM25}: one more period costs a factor
+$e^{\Delta/\gamma}\approx10^{4}$ in tuning, so double precision ($10^{-15}$) shows fewer than four.
+
+\section{A worked example (Fig.~1)}
+To see how hard the numbers are to obtain, I wrote a short code for this note: Garfinkle's null-coordinate
+scheme~\cite{Gar95}, but on a fixed set of ingoing rays clustered geometrically around the ray that reaches the
+accumulation point, so that every echo is equally resolved and all runs share one threshold. For
+$\phi=p\,r^2e^{-(r-3)^2}$ the threshold was located to the last bit of a double, and $R_{\max}$ was measured for
+dispersing runs. A fit of a straight line plus a periodic function of free period over $-28\le\ln[(\ps-p)/\ps]\le-10$
+gives $\gamma=\gammafit$ and a period $\periodfit$; ratios of successive gaps between the extrema of the central field
+give $\Delta=\deltaecho$. The uncertainties are sums of the changes under other fit windows, other resolutions
+(\nraysmin\ to \nraysmax\ rays) and time step, a threshold shifted by three last-bit units, and a second family (a
+$\tanh$ kink, which gives $\gamma=\gammasecond$, $\Delta=\deltasecond$). No literature value enters the fits. Closer to the threshold than
+$e^{-28}$ the abscissa is limited by double precision and the points are not used. The agreement with the values above
+shows that a few hundred short runs of a code of under 300 lines reproduce the exponent to three digits and the period to four;
+code, data and a log of the checks are in the accompanying repository.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{../figures/fig_fluid.pdf}
+\caption{\textbf{Redrawn from published tables} (not computed here): critical exponent of a perfect fluid, from linear
+perturbations of the CSS solution~\cite{Mai96} and from time evolutions~\cite{NC00} (the two rightmost points are
+quoted to one digit there; Ref.~\cite{BCGN02} finds $\simeq0.94$ at $k=1$). Shading: where the spherical critical
+solution has growing non-spherical modes~\cite{Gun02}.}
+\end{figure}
+
+\section{Other matter, spherical symmetry}
+Table~1 collects the best-studied models. A perfect fluid with $P=k\rho$ has a \emph{continuously} self-similar (CSS)
+critical solution and an exponent that depends strongly on $k$ (Fig.~2)~\cite{EC94,KHA95,Mai96,NC00}: universality holds
+within a model, not across models. The complex scalar field also has a CSS solution, with $\gamma\approx0.387106$, but
+it has a further growing mode and the threshold is still governed by Choptuik's solution~\cite{HE95,GHM25}. When the
+field equations contain a scale, the threshold can instead be a static or
+oscillating unstable star (type~I): the black-hole mass is then finite at the threshold, and what scales is the lifetime
+of the intermediate state, $t\simeq-\lambda_0^{-1}\ln|p-\ps|$~\cite{GHM25}. Yang--Mills~\cite{CCB96} and the massive
+scalar field~\cite{BCG97} show both types in different regions of the space of data; in their type~II regime the scale
+drops out at small distances and the critical solution is only asymptotically self-similar~\cite{Gun97b}. Charge and
+angular momentum are
+irrelevant perturbations with exponents of their own: $Q\propto(p-\ps)^{\delta}$ with $\delta=0.883\pm0.007$ in scalar
+electrodynamics~\cite{GMG96}, seen in simulations~\cite{HP97b}; for the scalar field an angular-momentum exponent
+$\mu\simeq0.76$ is predicted~\cite{GGM99} but untested; for fluids with $1/9<k<0.49$,
+$\mu=\gamma\,5(1+3k)/[3(1+k)]$~\cite{Gun02}, consistent with simulations of rotating radiation fluid~\cite{BG16}.
+Radiation-fluid scaling makes primordial black holes much lighter than the horizon mass possible~\cite{NJ98}.
+
+\begin{table}[b]
+\caption{Critical collapse in spherical symmetry (last row: axisymmetric vacuum). All entries from the cited papers.}
+\centering\footnotesize\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Matter & Crit.\ solution & $\gamma$ & $\Delta$\\
+\midrule
+massless scalar~\cite{Gun97,MG03} & DSS & $0.374(1)$ & $3.445452402(3)$\\
+radiation fluid~\cite{EC94,KHA95} & CSS & $0.3558019$ & --\\
+fluid, $P=k\rho$~\cite{Mai96} & CSS & $0.1143$ ($k=0.01$) to & --\\
+ & & $0.8157$ ($k=0.888$) & \\
+stiff fluid, $k=1$~\cite{BCGN02} & CSS & $\simeq0.94$ & --\\
+SU(2) Yang--Mills~\cite{Gun97b} & DSS (type II) & $0.1964(7)$ & $0.73784(2)$\\
+SU(2) Yang--Mills~\cite{CCB96} & static (type I) & mass gap & --\\
+axion--dilaton~\cite{HHS96} & CSS & $0.264$ & --\\
+complex scalar~\cite{HE95,GHM25} & Choptuik's DSS & $0.374$ & $3.445$\\
+vacuum, axisym. & not universal & $\simeq0.37$~\cite{AE93} & $0.6$~\cite{GHM25}; $0.5$, $0.1$~\cite{BGH23}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Beyond spherical symmetry}
+All non-spherical linear perturbations of Choptuik's solution decay~\cite{MG99}, so the phenomenon should survive small
+departures from sphericity. Axisymmetric evolutions confirm this: small deformations decay at the predicted
+rates~\cite{Bau18} and the solution persists for moderately non-spherical data~\cite{GBH24}. Larger deformations
+grow, the effective $\gamma$ and $\Delta$ drift downwards, and the solution can split into two centres on the
+axis~\cite{CHLP03,Bau18}: a deformation that is stable linearly becomes unstable at finite amplitude~\cite{Bau18}. For
+fluids the spherical critical solution has no growing non-spherical mode only for $1/9<k<0.49$
+(Fig.~2)~\cite{Gun02}.
+
+Vacuum gravitational waves are the case one most wants and the hardest. Abrahams and Evans~\cite{AE93} reported
+an exponent $\simeq0.37$ (read as $0.36$ in Ref.~\cite{GHM25}) and echoes, with $\Delta\simeq0.6$ according to
+Ref.~\cite{GHM25}, at modest tuning; thirty years later three independent codes agree with one
+another~\cite{Bau23} and the answer is unexpected: each family shows power-law scaling with a fine structure, but
+exponents and echoing periods differ between families (for example $\Delta\simeq0.5$ and $0.1$ for quadrupolar and
+hexadecapolar waves~\cite{BGH23}), and some threshold solutions are approximately DSS while others are not. What
+does repeat, irregularly, are local curvature features that look alike in all families~\cite{LK21}. There appears to be
+no universal critical solution in axisymmetric vacuum~\cite{GHM25}.
+
+\section{Rigorous results}
+For the spherical scalar field Christodoulou gave sufficient criteria for dispersal and for collapse~\cite{GHM25},
+constructed naked singularities from mildly singular data~\cite{Chr94}, and proved them non-generic~\cite{Chr99},
+the form cosmic censorship takes in this model. The Choptuik solution itself is proved to exist, by
+a computer-assisted proof that covers an open neighbourhood of the past light cone of the singularity and does not
+study perturbations~\cite{RT19}. Naked
+singularities have been constructed in vacuum without symmetry~\cite{RS19} and as DSS exteriors for the scalar
+field~\cite{CK24}. The first theorem about a black-hole \emph{threshold} is of another kind: in
+Einstein--Maxwell--Vlasov there are families whose critical solution is an extremal Reissner--Nordstr\"om black hole,
+with no naked singularity (``extremal critical collapse'')~\cite{KU24}.
+
+\section{Open questions}
+(1)~Prove that Choptuik's solution has exactly one unstable mode and is the attractor at the threshold; the existence
+proof does not treat perturbations~\cite{RT19}. (2)~Derive $\gamma$ and $\Delta$ other than by numerical solution
+of an eigenvalue problem. (3)~Vacuum: what organises the threshold if there is no universal solution, and does better
+tuning change the picture? (4)~The threshold solution of strongly non-spherical scalar collapse, beyond the two-centre bifurcation. (5)~Angular momentum: test
+$\mu\simeq0.76$, which needs evolutions without axisymmetry, and find the scaling functions predicted for soft fluids,
+$k<1/9$, where a second mode grows~\cite{Gun02,GHM25}. (6)~The stability conjectures behind extremal critical
+collapse~\cite{KU24}.
+
+
+
+\section{If you want to compute}
+There are three routes: time evolution, with mesh refinement~\cite{Cho93} or along null rays~\cite{Gar95} as here; the
+self-similar ansatz, which turns $Z_*$ into a boundary-value problem with $\Delta$ as eigenvalue~\cite{Gun95,Gun97}; and
+the perturbation spectrum of $Z_*$, which gives $\gamma$ without any fine-tuning~\cite{KHA95,Mai96}. Three lessons from
+the worked example: fit only beyond the first echoes, whose non-universal start shifts $\gamma$ in the fourth digit;
+measure $\Delta$ from $\partial_T\phi$ rather than $\phi$, which is defined only up to a constant so that its zeros
+are not equally spaced; and distrust the last decade before the threshold, where the threshold of the scaling law and
+that of the outcome differ by a few last-bit units.
+
+\footnotesize
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+\bibitem{Cho93} M. W. Choptuik, Phys. Rev. Lett. \textbf{70}, 9 (1993).
+\bibitem{GMG07} C. Gundlach, J. M. Mart\'in-Garc\'ia, Living Rev. Relativ. \textbf{10}, 5 (2007), arXiv:0711.4620.
+\bibitem{GHM25} C. Gundlach, D. Hilditch, J. M. Mart\'in-Garc\'ia, arXiv:2507.07636.
+\bibitem{KHA95} T. Koike, T. Hara, S. Adachi, Phys. Rev. Lett. \textbf{74}, 5170 (1995), gr-qc/9503007.
+\bibitem{Gun97} C. Gundlach, Phys. Rev. D \textbf{55}, 695 (1997), gr-qc/9604019.
+\bibitem{Gun95} C. Gundlach, Phys. Rev. Lett. \textbf{75}, 3214 (1995), gr-qc/9507054.
+\bibitem{MG03} J. M. Mart\'in-Garc\'ia, C. Gundlach, Phys. Rev. D \textbf{68}, 024011 (2003), gr-qc/0304070.
+\bibitem{GD98} D. Garfinkle, G. C. Duncan, Phys. Rev. D \textbf{58}, 064024 (1998), gr-qc/9802061.
+\bibitem{HP97} S. Hod, T. Piran, Phys. Rev. D \textbf{55}, 440 (1997), gr-qc/9606087.
+\bibitem{Gar95} D. Garfinkle, Phys. Rev. D \textbf{51}, 5558 (1995), gr-qc/9412008.
+\bibitem{EC94} C. R. Evans, J. S. Coleman, Phys. Rev. Lett. \textbf{72}, 1782 (1994), gr-qc/9402041.
+\bibitem{Mai96} D. Maison, Phys. Lett. B \textbf{366}, 82 (1996), gr-qc/9504008.
+\bibitem{NC00} D. W. Neilsen, M. W. Choptuik, Class. Quantum Grav. \textbf{17}, 761 (2000), gr-qc/9812053.
+\bibitem{CCB96} M. W. Choptuik, T. Chmaj, P. Bizo\'n, Phys. Rev. Lett. \textbf{77}, 424 (1996), gr-qc/9603051.
+\bibitem{BCG97} P. R. Brady, C. M. Chambers, S. M. C. V. Gon\c{c}alves, Phys. Rev. D \textbf{56}, R6057 (1997), gr-qc/9709014.
+\bibitem{GMG96} C. Gundlach, J. M. Mart\'in-Garc\'ia, Phys. Rev. D \textbf{54}, 7353 (1996), gr-qc/9606072.
+\bibitem{HP97b} S. Hod, T. Piran, Phys. Rev. D \textbf{55}, 3485 (1997), gr-qc/9606093.
+\bibitem{GGM99} D. Garfinkle, C. Gundlach, J. M. Mart\'in-Garc\'ia, Phys. Rev. D \textbf{59}, 104012 (1999), gr-qc/9811004.
+\bibitem{Gun02} C. Gundlach, Phys. Rev. D \textbf{65}, 084021 (2002), gr-qc/9906124.
+\bibitem{BG16} T. W. Baumgarte, C. Gundlach, Phys. Rev. Lett. \textbf{116}, 221103 (2016), arXiv:1603.04373.
+\bibitem{NJ98} J. C. Niemeyer, K. Jedamzik, Phys. Rev. Lett. \textbf{80}, 5481 (1998), astro-ph/9709072.
+\bibitem{BCGN02} P. R. Brady, M. W. Choptuik, C. Gundlach, D. W. Neilsen, Class. Quantum Grav. \textbf{19}, 6359 (2002), gr-qc/0207096.
+\bibitem{Gun97b} C. Gundlach, Phys. Rev. D \textbf{55}, 6002 (1997), gr-qc/9610069.
+\bibitem{HHS96} R. S. Hamad\'e, J. H. Horne, J. M. Stewart, Class. Quantum Grav. \textbf{13}, 2241 (1996), gr-qc/9511024.
+\bibitem{HE95} E. W. Hirschmann, D. M. Eardley, Phys. Rev. D \textbf{52}, 5850 (1995), gr-qc/9506078.
+\bibitem{AE93} A. M. Abrahams, C. R. Evans, Phys. Rev. Lett. \textbf{70}, 2980 (1993).
+\bibitem{BGH23} T. W. Baumgarte, C. Gundlach, D. Hilditch, Phys. Rev. D \textbf{107}, 084012 (2023), arXiv:2303.05530.
+\bibitem{MG99} J. M. Mart\'in-Garc\'ia, C. Gundlach, Phys. Rev. D \textbf{59}, 064031 (1999), gr-qc/9809059.
+\bibitem{Bau18} T. W. Baumgarte, Phys. Rev. D \textbf{98}, 084012 (2018), arXiv:1807.10342.
+\bibitem{GBH24} C. Gundlach, T. W. Baumgarte, D. Hilditch, Phys. Rev. D \textbf{110}, 024019 (2024), arXiv:2404.15839.
+\bibitem{CHLP03} M. W. Choptuik, E. W. Hirschmann, S. L. Liebling, F. Pretorius, Phys. Rev. D \textbf{68}, 044007 (2003), gr-qc/0305003.
+\bibitem{Bau23} T. W. Baumgarte \emph{et al.}, Phys. Rev. Lett. \textbf{131}, 181401 (2023), arXiv:2305.17171.
+\bibitem{LK21} T. Ledvinka, A. Khirnov, Phys. Rev. Lett. \textbf{127}, 011104 (2021), arXiv:2102.09579.
+\bibitem{Chr94} D. Christodoulou, Ann. Math. \textbf{140}, 607 (1994).
+\bibitem{Chr99} D. Christodoulou, Ann. Math. \textbf{149}, 183 (1999), math/9901147.
+\bibitem{RT19} M. Reiterer, E. Trubowitz, Commun. Math. Phys. \textbf{368}, 143 (2019), arXiv:1203.3766.
+\bibitem{RS19} I. Rodnianski, Y. Shlapentokh-Rothman, arXiv:1912.08478.
+\bibitem{CK24} S. Cicortas, C. Kehle, arXiv:2412.09540.
+\bibitem{KU24} C. Kehle, R. Unger, arXiv:2402.10190.
+\end{thebibliography}
+\vspace{3pt}\noindent\emph{Provenance.} arXiv identifiers were confirmed by title and authors, and numbers read from
+abstracts, arXiv sources, INSPIRE or Ref.~\cite{GHM25}, on 11 December 2026; the exponent of Ref.~\cite{AE93} is from
+its abstract, its echoing period is quoted through Ref.~\cite{GHM25}. Code, data, the error budget and a table of every number with its source accompany
+this note (repository folder \emph{choptuik-scaling}).
+\end{document}
