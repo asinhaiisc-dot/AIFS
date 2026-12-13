@@ -1,0 +1,256 @@
+axisym_precision_estimate.wl   (tables A to I: formulas; table J: numerical experiment)
+
+TABLE A. Families used (gamma, period Delta of the geometry, period Delta/gamma of the wiggle in ln eps)
+family                                gamma   Delta    wiggle    source                                                      
+-----------------------------------------------------------------------------------------------------------------------------
+Teukolsky, Abrahams-Evans 1993        0.370   0.6000   1.62      [LIT] PRL 70, 2980 abstract: 0.37; Delta 0.5-0.6 as quoted in 2305.17171 
+time-asymmetric (TA+), 2021           0.350   1.0000   2.86      [LIT] 2102.09579: gamma 0.35(3); Delta 0.68,0.98,1.02,1.2   
+Brill A<0 centred, 2021/2023          0.190   0.6000   3.16      [LIT] 2102.09579: gamma 0.19(3); 2305.17171: Delta ~ 0.6    
+Brill A<0 centred, 2026 fit           0.230   0.7100   3.09      [LIT] 2607.10843 table of fits: gamma 0.22-0.23, Delta 0.67-0.71 
+time-asymmetric near thr., 2026       0.510   1.3200   2.59      [LIT] 2607.10843 table of fits, eps < ~3e-5: gamma 0.51(2), Delta 1.1-1.32 
+quadrupole Teukolsky, 2023            0.250   0.5300   2.12      [LIT] 2303.05530: gamma ~ 0.25, Delta ~ 0.53 (0.42 to 0.75) 
+hexadecapole Teukolsky, 2023          0.250   0.1000   0.40      [LIT] 2303.05530: Delta ~ 0.1; gamma NOT measured there, 0.25 [ASSUMED] 
+spherical scalar field (reference)    0.374   1.7227   4.61      [LIT]/[MEAS] gamma 0.374; geometry period 3.4454/2          
+
+TABLE B. Echo formula against reported echo counts  (bare = gamma ln(1/eps)/Delta)
+case                      eps        gamma   Delta   bare    reported                
+-------------------------------------------------------------------------------------
+TA+ 2102.09579            3.00e-7    0.350   1.000   5.3     5                       
+Brill A<0 2102.09579      2.30e-5    0.190   0.550   3.7     4                       
+quadrupole 2303.05530     6.00e-6    0.250   0.530   5.7     2 or 3                  
+scalar, double [MEAS]     1.25e-16   0.374   1.723   7.9     9 or 10 field extrema   
+
+TABLE C. Fine-tuning eps -> scales and echoes.   Family: Teukolsky, Abrahams-Evans 1993  (gamma = 0.370, Delta = 0.600)
+eps      decades     L/l_min     curv. growth  echoes n0=0 echoes n0=3 
+-----------------------------------------------------------------------
+1e-2     0.74        5.50e+0     9.1e+2        2.8         0.0         
+1e-4     1.48        3.02e+1     8.3e+5        5.7         2.7         
+1e-6     2.22        1.66e+2     7.6e+8        8.5         5.5         
+1e-8     2.96        9.12e+2     6.9e+11       11.4        8.4         
+1e-10    3.70        5.01e+3     6.3e+14       14.2        11.2        
+1e-12    4.44        2.75e+4     5.8e+17       17.0        14.0        
+
+TABLE C. Fine-tuning eps -> scales and echoes.   Family: time-asymmetric (TA+), 2021  (gamma = 0.350, Delta = 1.000)
+eps      decades     L/l_min     curv. growth  echoes n0=0 echoes n0=3 
+-----------------------------------------------------------------------
+1e-2     0.70        5.01e+0     6.3e+2        1.6         0.0         
+1e-4     1.40        2.51e+1     4.0e+5        3.2         0.2         
+1e-6     2.10        1.26e+2     2.5e+8        4.8         1.8         
+1e-8     2.80        6.31e+2     1.6e+11       6.4         3.4         
+1e-10    3.50        3.16e+3     1.0e+14       8.1         5.1         
+1e-12    4.20        1.58e+4     6.3e+16       9.7         6.7         
+
+TABLE C. Fine-tuning eps -> scales and echoes.   Family: Brill A<0 centred, 2021/2023  (gamma = 0.190, Delta = 0.600)
+eps      decades     L/l_min     curv. growth  echoes n0=0 echoes n0=3 
+-----------------------------------------------------------------------
+1e-2     0.38        2.40e+0     3.3e+1        1.5         0.0         
+1e-4     0.76        5.75e+0     1.1e+3        2.9         0.0         
+1e-6     1.14        1.38e+1     3.6e+4        4.4         1.4         
+1e-8     1.52        3.31e+1     1.2e+6        5.8         2.8         
+1e-10    1.90        7.94e+1     4.0e+7        7.3         4.3         
+1e-12    2.28        1.91e+2     1.3e+9        8.7         5.7         
+
+TABLE C. Fine-tuning eps -> scales and echoes.   Family: Brill A<0 centred, 2026 fit  (gamma = 0.230, Delta = 0.710)
+eps      decades     L/l_min     curv. growth  echoes n0=0 echoes n0=3 
+-----------------------------------------------------------------------
+1e-2     0.46        2.88e+0     6.9e+1        1.5         0.0         
+1e-4     0.92        8.32e+0     4.8e+3        3.0         0.0         
+1e-6     1.38        2.40e+1     3.3e+5        4.5         1.5         
+1e-8     1.84        6.92e+1     2.3e+7        6.0         3.0         
+1e-10    2.30        2.00e+2     1.6e+9        7.5         4.5         
+1e-12    2.76        5.75e+2     1.1e+11       9.0         6.0         
+
+TABLE C. Fine-tuning eps -> scales and echoes.   Family: time-asymmetric near thr., 2026  (gamma = 0.510, Delta = 1.320)
+eps      decades     L/l_min     curv. growth  echoes n0=0 echoes n0=3 
+-----------------------------------------------------------------------
+1e-2     1.02        1.05e+1     1.2e+4        1.8         0.0         
+1e-4     2.04        1.10e+2     1.4e+8        3.6         0.6         
+1e-6     3.06        1.15e+3     1.7e+12       5.3         2.3         
+1e-8     4.08        1.20e+4     2.1e+16       7.1         4.1         
+1e-10    5.10        1.26e+5     2.5e+20       8.9         5.9         
+1e-12    6.12        1.32e+6     3.0e+24       10.7        7.7         
+
+TABLE C. Fine-tuning eps -> scales and echoes.   Family: quadrupole Teukolsky, 2023  (gamma = 0.250, Delta = 0.530)
+eps      decades     L/l_min     curv. growth  echoes n0=0 echoes n0=3 
+-----------------------------------------------------------------------
+1e-2     0.50        3.16e+0     1.0e+2        2.2         0.0         
+1e-4     1.00        1.00e+1     1.0e+4        4.3         1.3         
+1e-6     1.50        3.16e+1     1.0e+6        6.5         3.5         
+1e-8     2.00        1.00e+2     1.0e+8        8.7         5.7         
+1e-10    2.50        3.16e+2     1.0e+10       10.9        7.9         
+1e-12    3.00        1.00e+3     1.0e+12       13.0        10.0        
+
+TABLE C. Fine-tuning eps -> scales and echoes.   Family: hexadecapole Teukolsky, 2023  (gamma = 0.250, Delta = 0.100)
+eps      decades     L/l_min     curv. growth  echoes n0=0 echoes n0=3 
+-----------------------------------------------------------------------
+1e-2     0.50        3.16e+0     1.0e+2        11.5        8.5         
+1e-4     1.00        1.00e+1     1.0e+4        23.0        20.0        
+1e-6     1.50        3.16e+1     1.0e+6        34.5        31.5        
+1e-8     2.00        1.00e+2     1.0e+8        46.1        43.1        
+1e-10    2.50        3.16e+2     1.0e+10       57.6        54.6        
+1e-12    3.00        1.00e+3     1.0e+12       69.1        66.1        
+
+TABLE C. Fine-tuning eps -> scales and echoes.   Family: spherical scalar field (reference)  (gamma = 0.374, Delta = 1.723)
+eps      decades     L/l_min     curv. growth  echoes n0=0 echoes n0=3 
+-----------------------------------------------------------------------
+1e-2     0.75        5.60e+0     9.8e+2        1.0         0.0         
+1e-4     1.50        3.13e+1     9.6e+5        2.0         0.0         
+1e-6     2.24        1.75e+2     9.5e+8        3.0         0.0         
+1e-8     2.99        9.82e+2     9.3e+11       4.0         1.0         
+1e-10    3.74        5.50e+3     9.1e+14       5.0         2.0         
+1e-12    4.49        3.08e+4     9.0e+17       6.0         3.0         
+
+TABLE D. eps needed to see N echoes, n0 = 0 echoes lost to the approach
+family                                N=2       N=3       N=4       N=5       N=6       N=7       N=8       
+------------------------------------------------------------------------------------------------------------
+Teukolsky, Abrahams-Evans 1993        3.9e-2    7.7e-3    1.5e-3    3.0e-4    5.9e-5    1.2e-5    2.3e-6    
+time-asymmetric (TA+), 2021           3.3e-3    1.9e-4    1.1e-5    6.2e-7    3.6e-8    2.1e-9    1.2e-10   
+Brill A<0 centred, 2021/2023          1.8e-3    7.7e-5    3.3e-6    1.4e-7    5.9e-9    2.5e-10   1.1e-11   
+Brill A<0 centred, 2026 fit           2.1e-3    9.5e-5    4.3e-6    2.0e-7    9.0e-9    4.1e-10   1.9e-11   
+time-asymmetric near thr., 2026       5.6e-3    4.2e-4    3.2e-5    2.4e-6    1.8e-7    1.4e-8    1.0e-9    
+quadrupole Teukolsky, 2023            1.4e-2    1.7e-3    2.1e-4    2.5e-5    3.0e-6    3.6e-7    4.3e-8    
+hexadecapole Teukolsky, 2023          4.5e-1    3.0e-1    2.0e-1    1.4e-1    9.1e-2    6.1e-2    4.1e-2    
+spherical scalar field (reference)    1.0e-4    1.0e-6    1.0e-8    1.0e-10   9.9e-13   9.9e-15   9.9e-17   
+
+TABLE D. eps needed to see N echoes, n0 = 3 echoes lost to the approach
+family                                N=2       N=3       N=4       N=5       N=6       N=7       N=8       
+------------------------------------------------------------------------------------------------------------
+Teukolsky, Abrahams-Evans 1993        3.0e-4    5.9e-5    1.2e-5    2.3e-6    4.6e-7    9.1e-8    1.8e-8    
+time-asymmetric (TA+), 2021           6.2e-7    3.6e-8    2.1e-9    1.2e-10   6.8e-12   3.9e-13   2.2e-14   
+Brill A<0 centred, 2021/2023          1.4e-7    5.9e-9    2.5e-10   1.1e-11   4.5e-13   1.9e-14   8.2e-16   
+Brill A<0 centred, 2026 fit           2.0e-7    9.0e-9    4.1e-10   1.9e-11   8.6e-13   3.9e-14   1.8e-15   
+time-asymmetric near thr., 2026       2.4e-6    1.8e-7    1.4e-8    1.0e-9    7.6e-11   5.7e-12   4.3e-13   
+quadrupole Teukolsky, 2023            2.5e-5    3.0e-6    3.6e-7    4.3e-8    5.2e-9    6.2e-10   7.5e-11   
+hexadecapole Teukolsky, 2023          1.4e-1    9.1e-2    6.1e-2    4.1e-2    2.7e-2    1.8e-2    1.2e-2    
+spherical scalar field (reference)    1.0e-10   9.9e-13   9.9e-15   9.9e-17   9.9e-19   9.9e-21   9.9e-23   
+
+TABLE E1. Round-off floor eps_floor = kappa * machine epsilon, per type
+type                      bits  digits   mach. eps  floor, kappa=0.5 [MEAS scalar, null] floor, kappa=1e2 [EST finite diff.] floor, kappa=1e4 [EST pessimistic] floor, kappa=1e6 [LIT belief, spectral] 
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+single (binary32)         24    6.9      1.19e-7    6.0e-8                      1.2e-5                      1.2e-3                      1.2e-1                      
+double (binary64)         53    15.7     2.22e-16   1.1e-16                     2.2e-14                     2.2e-12                     2.2e-10                     
+x87 extended (80-bit)     64    19.0     1.08e-19   5.4e-20                     1.1e-17                     1.1e-15                     1.1e-13                     
+double-double             106   31.6     2.47e-32   1.2e-32                     2.5e-30                     2.5e-28                     2.5e-26                     
+quadruple (binary128)     113   33.7     1.93e-34   9.6e-35                     1.9e-32                     1.9e-30                     1.9e-28                     
+octuple (binary256)       237   71.0     9.06e-72   4.5e-72                     9.1e-70                     9.1e-68                     9.1e-66                     
+
+TABLE E2. Smallest floating-point type for a target eps (safety factor 10): bits needed, type
+eps      kappa=0.5 [MEAS scalar, null]   kappa=1e2 [EST finite diff.]    kappa=1e4 [EST pessimistic]     kappa=1e6 [LIT belief, spectral] 
+-----------------------------------------------------------------------------------------------------------------------------------------
+1e-2     10 bits: single (binary32)      18 bits: single (binary32)      25 bits: double (binary64)      31 bits: double (binary64)      
+1e-4     17 bits: single (binary32)      25 bits: double (binary64)      31 bits: double (binary64)      38 bits: double (binary64)      
+1e-6     24 bits: single (binary32)      31 bits: double (binary64)      38 bits: double (binary64)      45 bits: double (binary64)      
+1e-8     30 bits: double (binary64)      38 bits: double (binary64)      45 bits: double (binary64)      51 bits: double (binary64)      
+1e-10    37 bits: double (binary64)      45 bits: double (binary64)      51 bits: double (binary64)      58 bits: x87 extended (80-bit)  
+1e-12    44 bits: double (binary64)      51 bits: double (binary64)      58 bits: x87 extended (80-bit)  65 bits: double-double          
+
+TABLE E3. The kappa model of section 3.4 (order of magnitude), Courant factor 1/2, gamma = 0.37
+scheme                                  n=100     n=300     n=1000    
+----------------------------------------------------------------------
+null scalar code: dim 1, m 0            0.61      0.61      0.61      
+first-order system: dim 2, m 1          0.09      0.05      0.03      
+BSSN-like: dim 2, m 2                   3.10      5.30      9.64      
+BSSN-like in 1 dim: dim 1, m 2          31.0      91.8      304.7     
+
+TABLE E4. Is the finest grid representable?  x/dx for collapse centres at z0 = 0.10 L, 68 points per smallest echo; bits needed (40 number spacings per grid spacing)
+eps      gamma = 0.19                                gamma = 0.37                                gamma = 0.51                                
+---------------------------------------------------------------------------------------------------------------------------------------------
+1e-2     1.6e+1, 11 bits: single (binary32)          3.7e+1, 12 bits: single (binary32)          7.1e+1, 13 bits: single (binary32)          
+1e-4     3.9e+1, 12 bits: single (binary32)          2.1e+2, 15 bits: single (binary32)          7.4e+2, 16 bits: single (binary32)          
+1e-6     9.4e+1, 13 bits: single (binary32)          1.1e+3, 17 bits: single (binary32)          7.8e+3, 20 bits: single (binary32)          
+1e-8     2.2e+2, 15 bits: single (binary32)          6.2e+3, 19 bits: single (binary32)          8.2e+4, 23 bits: single (binary32)          
+1e-10    5.4e+2, 16 bits: single (binary32)          3.4e+4, 22 bits: single (binary32)          8.6e+5, 27 bits: double (binary64)          
+1e-12    1.3e+3, 17 bits: single (binary32)          1.9e+5, 24 bits: single (binary32)          9.0e+6, 30 bits: double (binary64)          
+
+TABLE F1. Digits of the amplitude and tolerance of the irregular part of the initial-data error (safety 10)
+eps      digits of A needed    irregular ID error <=     
+---------------------------------------------------------
+1e-2     3                     1e-3                      
+1e-4     5                     1e-5                      
+1e-6     7                     1e-7                      
+1e-8     9                     1e-9                      
+1e-10    11                    1e-11                     
+1e-12    13                    1e-13                     
+
+TABLE F2. Rounding noise of a 2D elliptic initial-data solve on n points per dimension (relative)
+n       double, typical     double, worst       quad, typical       quad, worst         
+----------------------------------------------------------------------------------------
+100     2.2e-14             9.0e-13             1.9e-32             7.8e-31             
+300     6.7e-14             8.1e-12             5.8e-32             7.0e-30             
+1000    2.2e-13             9.0e-11             1.9e-31             7.8e-29             
+3000    6.7e-13             8.1e-10             5.8e-31             7.0e-28             
+
+TABLE G. Grid points per shortest wavelength (and per smallest echo = 8 wavelengths) for a relative accuracy a of gamma and Delta
+a        order 2               order 4               order 6               order 8               spectral              
+-----------------------------------------------------------------------------------------------------------------------
+1e-2     25.7 (205)            8.5 (68)              5.9 (48)              5.0 (40)              7.7 (62)              
+1e-3     81.1 (649)            15.1 (121)            8.7 (70)              6.7 (53)              10.0 (80)             
+1e-4     256.5 (2052)          26.8 (215)            12.8 (102)            8.9 (71)              12.4 (99)             
+
+TABLE H. Grids for 4th-order differences, a = 1e-2 (68 points per smallest echo), gamma = 0.19; 2 space dimensions (axisymmetry)
+eps      L/l_min     uniform: pts/dim  uniform: points   levels    adaptive: points  N_theta if z0=0.1 L   
+-----------------------------------------------------------------------------------------------------------
+1e-2     2.4e+0      2.6e+3            6.8e+6            4         3.7e+5            2.6e+1                
+1e-4     5.8e+0      6.3e+3            3.9e+7            5         4.4e+5            6.1e+1                
+1e-6     1.4e+1      1.5e+4            2.3e+8            6         5.2e+5            1.5e+2                
+1e-8     3.3e+1      3.6e+4            1.3e+9            8         6.6e+5            3.5e+2                
+1e-10    7.9e+1      8.6e+4            7.5e+9            9         7.4e+5            8.5e+2                
+1e-12    1.9e+2      2.1e+5            4.3e+10           10        8.1e+5            2.0e+3                
+
+TABLE H. Grids for 4th-order differences, a = 1e-2 (68 points per smallest echo), gamma = 0.25; 2 space dimensions (axisymmetry)
+eps      L/l_min     uniform: pts/dim  uniform: points   levels    adaptive: points  N_theta if z0=0.1 L   
+-----------------------------------------------------------------------------------------------------------
+1e-2     3.2e+0      3.4e+3            1.2e+7            4         3.7e+5            3.4e+1                
+1e-4     1.0e+1      1.1e+4            1.2e+8            6         5.2e+5            1.1e+2                
+1e-6     3.2e+1      3.4e+4            1.2e+9            7         5.9e+5            3.4e+2                
+1e-8     1.0e+2      1.1e+5            1.2e+10           9         7.4e+5            1.1e+3                
+1e-10    3.2e+2      3.4e+5            1.2e+11           11        8.9e+5            3.4e+3                
+1e-12    1.0e+3      1.1e+6            1.2e+12           12        9.6e+5            1.1e+4                
+
+TABLE H. Grids for 4th-order differences, a = 1e-2 (68 points per smallest echo), gamma = 0.37; 2 space dimensions (axisymmetry)
+eps      L/l_min     uniform: pts/dim  uniform: points   levels    adaptive: points  N_theta if z0=0.1 L   
+-----------------------------------------------------------------------------------------------------------
+1e-2     5.5e+0      6.0e+3            3.6e+7            5         4.4e+5            5.9e+1                
+1e-4     3.0e+1      3.3e+4            1.1e+9            7         5.9e+5            3.2e+2                
+1e-6     1.7e+2      1.8e+5            3.3e+10           10        8.1e+5            1.8e+3                
+1e-8     9.1e+2      9.9e+5            9.8e+11           12        9.6e+5            9.7e+3                
+1e-10    5.0e+3      5.4e+6            3.0e+13           15        1.2e+6            5.3e+4                
+1e-12    2.8e+4      3.0e+7            9.0e+14           17        1.3e+6            2.9e+5                
+
+TABLE H. Grids for 4th-order differences, a = 1e-2 (68 points per smallest echo), gamma = 0.51; 2 space dimensions (axisymmetry)
+eps      L/l_min     uniform: pts/dim  uniform: points   levels    adaptive: points  N_theta if z0=0.1 L   
+-----------------------------------------------------------------------------------------------------------
+1e-2     1.0e+1      1.1e+4            1.3e+8            6         5.2e+5            1.1e+2                
+1e-4     1.1e+2      1.2e+5            1.4e+10           9         7.4e+5            1.2e+3                
+1e-6     1.1e+3      1.2e+6            1.6e+12           13        1.0e+6            1.2e+4                
+1e-8     1.2e+4      1.3e+7            1.7e+14           16        1.3e+6            1.3e+5                
+1e-10    1.3e+5      1.4e+8            1.9e+16           19        1.5e+6            1.3e+6                
+1e-12    1.3e+6      1.4e+9            2.1e+18           23        1.8e+6            1.4e+7                
+
+TABLE I. Truncation error per scale (and normalised constraint violation) allowed for a relative accuracy a of gamma, Delta
+a        truncation error per feature <=   points per wavelength: order 2 / 4 / 6 / 8 / spectral 
+-----------------------------------------------------------------------------------------
+1e-2     1e-2                              26 / 8 / 6 / 5 / 8                            
+1e-3     1e-3                              81 / 15 / 9 / 7 / 10                          
+1e-4     1e-4                              257 / 27 / 13 / 9 / 12                        
+
+Threshold amplitude of ONE family from three codes [LIT 2305.17171]: -3.509144, -3.509091, -3.5088.
+  relative spread between the two refined codes: 1.5e-5;  to the third: 9.8e-5;  best fine-tuning within one code: 1.2e-7 [LIT 2607.10843]
+  => eps quoted in a paper is relative to that code's own threshold at that resolution.
+
+TABLE J. Round-off floor of bisection in the one-unstable-mode model (gamma = 0.375, Delta = 1.762)
+digits            K^2     eps measured threshold found         wrong   tests   eps_floor   kappa       echoes    gamma ln(1/floor)/Delta 
+----------------------------------------------------------------------------------------------------------------------------------
+machine (15.95)   0       2^-52       8.944271909999e-1       0       46      2.2e-16     1.0e+0      8.0       7.7               
+machine (15.95)   1e+6    2^-52       8.944271910015e-1       19      104     1.6e-11     7.3e+4      5.3       5.3               
+20                0       2^-64       8.944271909999e-1       0       62      5.4e-20     1.0e+0      10.2      9.4               
+20                1e+6    2^-64       8.944271909999e-1       31      104     4.0e-14     7.3e+5      6.9       6.6               
+34                0       2^-110      8.944271909999e-1       0       62      7.7e-34     1.0e+0      17.9      16.2              
+34                1e+6    2^-110      8.944271909999e-1       36      104     4.5e-28     5.9e+5      14.2      13.4              
+
+Reading table J: 'wrong' = runs on the wrong side of the bracket out of 'tests' probes;
+eps_floor = half-width of the band in which wrong outcomes occur (never less than the measured number spacing);
+kappa = eps_floor / (eps measured).  'echoes' = turns completed by the dispersing run at the edge of that band;
+the last column is the echo formula of section 3.3 evaluated at the floor (they should agree up to a constant).
+With K = 0 the floor is the last digit of the type; with K^2 = 10^6 it is four to five digits higher;
+going from 16 to 20 to 34 digits moves the floor down by the same number of digits.  More bisection steps do not help; more digits do.

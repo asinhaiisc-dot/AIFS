@@ -1,0 +1,38 @@
+#### brillz BH@H parameter file. NOTE: only commondata CodeParameters appear here ###
+###########################
+###########################
+### Module: nrpy.equations.general_relativity.InitialData_Cartesian
+BH1_mass = 0.5                        # (REAL)
+BH1_posn_x = 0.0                      # (REAL)
+BH1_posn_y = 0.0                      # (REAL)
+BH1_posn_z = 0.5                      # (REAL)
+BH2_mass = 0.5                        # (REAL)
+BH2_posn_x = 0.0                      # (REAL)
+BH2_posn_y = 0.0                      # (REAL)
+BH2_posn_z = -0.5                     # (REAL)
+###########################
+###########################
+### Module: nrpy.infrastructures.BHaH.CurviBoundaryConditions.register_all
+outer_bc_type = "radiation"           # (char[50])
+###########################
+###########################
+### Module: nrpy.infrastructures.BHaH.MoLtimestepping.register_all
+CFL_FACTOR = 0.5                      # (REAL)
+t_final = 24.0                        # (REAL)
+###########################
+###########################
+### Module: nrpy.infrastructures.BHaH.diagnostics.diagnostics
+diagnostics_output_every = 0.25       # (REAL)
+###########################
+###########################
+### Module: nrpy.infrastructures.BHaH.diagnostics.progress_indicator
+output_progress_every = 1             # (int)
+###########################
+###########################
+### Module: nrpy.infrastructures.BHaH.general_relativity.rhs_eval
+KreissOliger_strength_gauge = 0.3     # (REAL)
+KreissOliger_strength_nongauge = 0.3  # (REAL)
+###########################
+###########################
+### Module: nrpy.infrastructures.BHaH.numerical_grids_and_timestep
+convergence_factor = 1.0              # (REAL)

@@ -1,0 +1,12 @@
+build done 13:37:25
+-rwxr-xr-x 1 root root 1521024 Dec 12 13:37 <SCRATCH>
+tables done 13:37:28
+d0 rc=0 wall=83.431182666 rows=21
+d0_repeat rc=0 wall=77.860475081 rows=21
+d1e-14 rc=0 wall=68.028851357 rows=21
+d1e-13 rc=0 wall=63.181230876 rows=21
+d1e-12 rc=0 wall=71.332030117 rows=21
+d1e-11 rc=0 wall=74.092580559 rows=21
+d1e-10 rc=0 wall=77.481196590 rows=21
+d1e-8 rc=0 wall=77.337253050 rows=21
+CHAIN-DONE

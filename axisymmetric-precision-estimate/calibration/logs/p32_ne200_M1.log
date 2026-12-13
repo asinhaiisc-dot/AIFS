@@ -1,0 +1,19 @@
+widened bracket
+round   1 width 3.865e+06 last-bit units  rel 3.000e-01  DDDB
+round   2 width 7.731e+05 last-bit units  rel 7.895e-02  BBBD  NOT MONOTONE
+round   3 width 1.546e+05 last-bit units  rel 1.657e-02  DBBB
+round   4 width 3.092e+04 last-bit units  rel 3.315e-03  DDDD
+round   5 width 6.185e+03 last-bit units  rel 6.630e-04  DDDD
+round   6 width 1.237e+03 last-bit units  rel 1.327e-04  BDBB  NOT MONOTONE
+round   7 width 2.480e+02 last-bit units  rel 2.660e-05  DDDD
+round   8 width 4.900e+01 last-bit units  rel 5.255e-06  DDBD  NOT MONOTONE
+round   9 width 1.000e+01 last-bit units  rel 1.073e-06  DBDB  NOT MONOTONE
+round  10 width 2.000e+00 last-bit units  rel 2.145e-07  DDDB
+round  11 width 1.000e+00 last-bit units  rel 1.073e-07  B
+bracket: neighbouring numbers, relative width 1.073e-07; last dispersing run: 2 extrema of the central field, 725 steps, max|c1| = 0.3823
+last-bit scan (64 consecutive amplitudes): DDDBBBDDDDBBDBDDDDDBBDDDDDDDDDBDBBBBDDDBDDBDBDBBBDDDBBDBDDBDDDBD
+  switches: 28, mixed band: 61 last-bit units
+sub-last-bit scan (step 1/8 unit, 105 amplitudes): DDDBDDBDDDDDDDDDDDDDBDDDDDDDDDDBDDDDDDDDBBDDBDDDDDDDDDDDDDDDDBDDBDBDDDDDDDDDDBDDDDDDDBBDDDDBDDDDDDBDDDBDD
+  switches: 28, mixed band: 12.75 last-bit units
+scatter test: rms residual of ln max|c1| = 1.453e-04, slope = -8.4817e-06 per last-bit unit (expected about gamma/256 = 1.4609e-03) -> round-off noise of the threshold = 17.128 last-bit units
+done prec=32 ne=200.0 N=3240: 248 evolutions, 8.2 s

@@ -1,0 +1,32 @@
+round   1 width 9.224e+17 last-bit units  rel 1.000e-16  DDBB
+round   2 width 1.845e+17 last-bit units  rel 2.001e-17  DDBB
+round   3 width 3.690e+16 last-bit units  rel 4.001e-18  DDBB
+round   4 width 7.380e+15 last-bit units  rel 8.003e-19  DDBB
+round   5 width 1.476e+15 last-bit units  rel 1.601e-19  DBBB
+round   6 width 2.952e+14 last-bit units  rel 3.201e-20  DDDD
+round   7 width 5.904e+13 last-bit units  rel 6.402e-21  DDDD
+round   8 width 1.181e+13 last-bit units  rel 1.280e-21  DDDD
+round   9 width 2.361e+12 last-bit units  rel 2.561e-22  DDBB
+round  10 width 4.723e+11 last-bit units  rel 5.122e-23  DDDD
+round  11 width 9.446e+10 last-bit units  rel 1.024e-23  DDBB
+round  12 width 1.889e+10 last-bit units  rel 2.049e-24  DDBB
+round  13 width 3.778e+09 last-bit units  rel 4.097e-25  DDBB
+round  14 width 7.557e+08 last-bit units  rel 8.195e-26  BBBB
+round  15 width 1.511e+08 last-bit units  rel 1.639e-26  DDDD
+round  16 width 3.023e+07 last-bit units  rel 3.278e-27  BBBB
+round  17 width 6.045e+06 last-bit units  rel 6.556e-28  BBBB
+round  18 width 1.209e+06 last-bit units  rel 1.311e-28  DDBB
+round  19 width 2.418e+05 last-bit units  rel 2.622e-29  DDDB
+round  20 width 4.836e+04 last-bit units  rel 5.245e-30  DDDD
+round  21 width 9.672e+03 last-bit units  rel 1.049e-30  DDBB
+round  22 width 1.934e+03 last-bit units  rel 2.097e-31  BBBB
+round  23 width 3.870e+02 last-bit units  rel 4.197e-32  DDDB
+round  24 width 7.800e+01 last-bit units  rel 8.459e-33  DDDD
+round  25 width 1.600e+01 last-bit units  rel 1.735e-33  DDDD
+round  26 width 3.000e+00 last-bit units  rel 3.253e-34  DBBB
+round  27 width 1.000e+00 last-bit units  rel 1.084e-34  DD
+bracket: neighbouring numbers, relative width 1.084e-34; last dispersing run: 16 extrema of the central field, 935 steps, max|c1| = 1.489e+08
+last-bit scan (16 consecutive amplitudes): DDDDDDDDBBBBBBBB
+  switches: 1, mixed band: 0 last-bit units
+scatter test: rms residual of ln max|c1| = 6.674e-14, slope = 1.1385e-13 per last-bit unit (expected about gamma/256 = 1.4609e-03) -> round-off noise of the threshold = 0.586 last-bit units
+done prec=128 ne=50.0 N=810: 142 evolutions, 276.4 s

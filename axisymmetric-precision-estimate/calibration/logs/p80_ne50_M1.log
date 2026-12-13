@@ -1,0 +1,34 @@
+round   1 width 8.500e+17 last-bit units  rel 5.085e-02  DDBB
+round   2 width 1.700e+17 last-bit units  rel 1.027e-02  DDDB
+round   3 width 3.400e+16 last-bit units  rel 2.072e-03  BBBB
+round   4 width 6.800e+15 last-bit units  rel 4.151e-04  BBBB
+round   5 width 1.360e+15 last-bit units  rel 8.302e-05  DDBB
+round   6 width 2.720e+14 last-bit units  rel 1.661e-05  DDBB
+round   7 width 5.440e+13 last-bit units  rel 3.321e-06  DBBB
+round   8 width 1.088e+13 last-bit units  rel 6.642e-07  DDDD
+round   9 width 2.176e+12 last-bit units  rel 1.328e-07  DDBB
+round  10 width 4.352e+11 last-bit units  rel 2.657e-08  DDDB
+round  11 width 8.704e+10 last-bit units  rel 5.314e-09  DBBB
+round  12 width 1.741e+10 last-bit units  rel 1.063e-09  DDDD
+round  13 width 3.482e+09 last-bit units  rel 2.126e-10  DBBB
+round  14 width 6.963e+08 last-bit units  rel 4.251e-11  DDDB
+round  15 width 1.393e+08 last-bit units  rel 8.502e-12  DDBB
+round  16 width 2.785e+07 last-bit units  rel 1.700e-12  DDDB
+round  17 width 5.571e+06 last-bit units  rel 3.401e-13  DBBB
+round  18 width 1.114e+06 last-bit units  rel 6.802e-14  DDDD
+round  19 width 2.228e+05 last-bit units  rel 1.360e-14  DDBB
+round  20 width 4.457e+04 last-bit units  rel 2.721e-15  DDDD
+round  21 width 8.913e+03 last-bit units  rel 5.441e-16  DBBB
+round  22 width 1.783e+03 last-bit units  rel 1.088e-16  DDDD
+round  23 width 3.570e+02 last-bit units  rel 2.179e-17  DDDD
+round  24 width 7.100e+01 last-bit units  rel 4.334e-18  DBBB
+round  25 width 1.400e+01 last-bit units  rel 8.547e-19  DDBB
+round  26 width 3.000e+00 last-bit units  rel 1.831e-19  DBBB
+round  27 width 1.000e+00 last-bit units  rel 6.105e-20  BB
+bracket: neighbouring numbers, relative width 6.105e-20; last dispersing run: 12 extrema of the central field, 934 steps, max|c1| = 2.012e+07
+last-bit scan (64 consecutive amplitudes): DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+  switches: 1, mixed band: 0 last-bit units
+sub-last-bit scan (step 1/8 unit, 105 amplitudes): DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+  switches: 1, mixed band: 0.0 last-bit units
+scatter test: rms residual of ln max|c1| = 1.641e-03, slope = 2.5412e-03 per last-bit unit (expected about gamma/256 = 1.4609e-03) -> round-off noise of the threshold = 0.646 last-bit units
+done prec=80 ne=50.0 N=810: 311 evolutions, 22.3 s

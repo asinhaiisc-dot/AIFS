@@ -1,0 +1,23 @@
+Tables A to I: 240 lines in the Mathics output, 240 in the Python output; about 1081 number fields.
+Lines that differ: 0
+
+Table J: 6 rows in the Mathics output, 6 in the Python output.
+digits            K^2     eps measured threshold found         wrong   tests   eps_floor   kappa       echoes    gamma ln(1/floor)/Delta
+  mathics: machine (15.95)   0       2^-52       8.944271909999e-1       0       46      2.2e-16     1.0e+0      8.0       7.7
+  python : machine (15.95)   0       2^-52       8.944271909999e-1       0       46      2.2e-16     1.0e+0      8.0       7.7
+  -> identical
+  mathics: machine (15.95)   1e+6    2^-52       8.944271910015e-1       19      104     1.6e-11     7.3e+4      5.3       5.3
+  python : machine (15.95)   1e+6    2^-52       8.944271910015e-1       19      104     1.6e-11     7.3e+4      5.3       5.3
+  -> identical
+  mathics: 20                0       2^-64       8.944271909999e-1       0       62      5.4e-20     1.0e+0      10.2      9.4
+  python : 20                0       2^-69       8.944271909999e-1       0       22      1.7e-21     1.0e+0      10.8      10.2
+  -> differ
+  mathics: 20                1e+6    2^-64       8.944271909999e-1       31      104     4.0e-14     7.3e+5      6.9       6.6
+  python : 20                1e+6    2^-69       8.944271909999e-1       8       104     4.7e-17     2.7e+4      7.8       8.0
+  -> differ
+  mathics: 34                0       2^-110      8.944271909999e-1       0       62      7.7e-34     1.0e+0      17.9      16.2
+  python : 34                0       2^-115      8.944271909999e-1       0       22      2.4e-35     1.0e+0      17.1      17.0
+  -> differ
+  mathics: 34                1e+6    2^-110      8.944271909999e-1       36      104     4.5e-28     5.9e+5      14.2      13.4
+  python : 34                1e+6    2^-115      8.944271909999e-1       17      104     1.8e-30     7.3e+4      14.5      14.6
+  -> differ

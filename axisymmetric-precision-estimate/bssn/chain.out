@@ -1,0 +1,6 @@
+gen start 13:34:56
+gen done 13:35:26
+PATCH FAILED
+patching file diagnostics/diagnostics.c
+Hunk #1 FAILED at 63.
+1 out of 1 hunk FAILED -- saving rejects to file diagnostics/diagnostics.c.rej

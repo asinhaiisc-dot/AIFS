@@ -1,0 +1,33 @@
+== initial-data solver (psi - 1 on the solver's grid; header skipped) ==
+delta      max|u(A(1+delta)) - u(A)| / max|u|     divided by delta
+1e-14      7.739e-15                              0.7739
+1e-13      1.168e-13                              1.1684
+1e-12      1.620e-12                              1.6195
+1e-11      1.945e-11                              1.9450
+1e-10      2.002e-10                              2.0017
+1e-8       2.092e-08                              2.0919
+linear response (from delta = 1e-8): 2.0919 per unit delta
+  delta 1e-14: deviation from linear response = 1.318e-14  -> equivalent amplitude noise 6.30e-15 = 28.4 machine epsilons
+  delta 1e-13: deviation from linear response = 9.235e-14  -> equivalent amplitude noise 4.41e-14 = 198.8 machine epsilons
+  delta 1e-12: deviation from linear response = 4.724e-13  -> equivalent amplitude noise 2.26e-13 = 1017.0 machine epsilons
+  delta 1e-11: deviation from linear response = 1.469e-12  -> equivalent amplitude noise 7.02e-13 = 3163.4 machine epsilons
+  delta 1e-10: deviation from linear response = 9.024e-12  -> equivalent amplitude noise 4.31e-12 = 19427.8 machine epsilons
+  delta 1e-08: deviation from linear response = 0.000e+00  -> equivalent amplitude noise 0.00e+00 = 0.0 machine epsilons
+
+== evolution: central lapse (column 2 of the monitor), difference from the unperturbed run ==
+repeat of the unperturbed run is bit-identical in all monitored columns: True
+t      delta=1e-14     delta=1e-13     delta=1e-12     delta=1e-11     delta=1e-10     delta=1e-8       kappa(1e-14)  kappa(1e-13)  kappa(1e-12)
+ 0.00  1.998e-15       3.475e-14       4.606e-13       5.632e-12       5.892e-11       6.192e-09       30.5          197.6         1153.7        
+ 0.50  1.388e-15       2.953e-14       4.040e-13       4.917e-12       5.111e-11       5.354e-09       33.4          201.9         1105.4        
+ 1.00  1.388e-15       2.109e-14       2.766e-13       3.502e-12       3.510e-11       3.640e-09       27.9          189.4         1081.8        
+ 1.50  9.992e-16       1.932e-14       2.850e-13       3.218e-12       3.324e-11       3.427e-09       31.9          196.5         758.8         
+ 2.00  4.940e-15       6.362e-14       9.348e-13       1.044e-11       1.047e-10       1.089e-08       24.6          187.3         637.9         
+ 2.50  1.044e-14       2.395e-13       2.739e-12       4.284e-11       4.371e-10       4.553e-08       34.7          213.5         1794.2        
+ 3.00  1.998e-15       9.170e-14       1.692e-12       2.739e-11       2.833e-10       3.026e-08       42.1          313.9         1986.0        
+ 3.50  7.105e-15       6.878e-14       5.529e-13       4.093e-12       4.076e-11       3.821e-09       38.7          360.2         2012.5        
+ 4.00  1.626e-14       2.255e-13       2.650e-12       2.994e-11       3.070e-10       3.159e-08       21.8          128.9         725.6         
+ 4.50  2.737e-14       3.145e-13       3.778e-12       4.287e-11       4.414e-10       4.560e-08       18.0          139.7         773.0         
+ 5.00  1.465e-14       1.743e-13       2.142e-12       2.209e-11       2.295e-10       2.369e-08       17.2          119.0         432.8         
+
+kappa(delta) = |difference - linear response * delta| / (linear response) / machine epsilon:
+the rounding noise of the central lapse expressed as an equivalent relative change of the amplitude.
