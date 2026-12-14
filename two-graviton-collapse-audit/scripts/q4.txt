@@ -1,0 +1,20 @@
+Nakamura1984	a Nakamura and t linearized Einstein equations and t initial data
+Nakamura-wave	t Nakamura and t initial data
+Nakamura-abs	abstracts.value:"Nakamura" and abstracts.value:"initial data" and abstracts.value:"gravitational waves" and date > 2015
+Nakamura-full	fulltext:"Nakamura waves"
+mixed-Nakamura	fulltext:"mixed Nakamura"
+Brill-abs-hiD	abstracts.value:"Brill wave" and abstracts.value:"dimensions"
+Brill-full-hiD	fulltext:"Brill waves" and fulltext:"higher dimensions" and t gravitational
+GWcollapse-abs	abstracts.value:"gravitational waves" and abstracts.value:"critical collapse" and abstracts.value:"dimensions"
+vac-crit-abs	abstracts.value:"vacuum" and abstracts.value:"critical collapse" and date > 2018
+crit-sugra-abs	abstracts.value:"critical collapse" and abstracts.value:"supergravity"
+crit-fluid-abs	abstracts.value:"perfect fluid" and abstracts.value:"critical" and abstracts.value:"higher dimensions" and abstracts.value:"collapse"
+CPW-abs-hiD	abstracts.value:"colliding plane waves" and abstracts.value:"higher dimensional"
+CPW-abs-11	abstracts.value:"colliding" and abstracts.value:"plane waves" and abstracts.value:"eleven"
+trapped-abs	abstracts.value:"trapped surface" and abstracts.value:"shock waves" and abstracts.value:"higher dimensions"
+largeD-crit-abs	abstracts.value:"large D" and abstracts.value:"critical collapse"
+hiD-collapse-GW-num	abstracts.value:"higher dimensions" and abstracts.value:"gravitational wave" and abstracts.value:"collapse" and abstracts.value:"numerical" and date > 2018
+graviton-BH-form	abstracts.value:"gravitons" and abstracts.value:"black hole formation" and abstracts.value:"dimensions" and date > 2018
+Sinha-Das	a Sinha, Aninda and a Das, Diptarka
+squashed-collapse	abstracts.value:"Bianchi IX" and abstracts.value:"collapse" and abstracts.value:"vacuum" and date > 2015
+cohomog2-odd	abstracts.value:"cohomogeneity-two" and abstracts.value:"collapse"

@@ -1,0 +1,256 @@
+<title>Two-graviton collapse audit</title>
+<meta name="claude:search" content="A literature audit for a physicist: which published work comes closest to simulating gravitational collapse in 9, 10 or 11 spacetime dimensions with the symmetry of two incoming gravitons. A report page with a symmetry table, a ranked closest-work table, tables of thresholds and exponents against dimension, drawbacks, and a source list with evidence labels. Also about Nakamura wave initial data, critical collapse, shock-wave collisions and higher-dimensional numerical relativity.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* Layout: one reading column (about 70 characters) set like a journal page; tables break out to a wider band and scroll on their own. */
+:root{
+  --paper:#f5f6f8; --panel:#ffffff; --ink:#1a2230; --muted:#566072; --rule:#d3d9e2;
+  --accent:#0d5f73; --accent-soft:#e1eff2;
+  --read:#1b6843; --read-bg:#e2f1e8; --abs:#84570a; --abs-bg:#f7ecd1; --inf:#5a3d96; --inf-bg:#ece6f6;
+  --serif:"STIX Two Text","STIX Two Math",Georgia,"Times New Roman",serif;
+  --sans:"IBM Plex Sans",-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --paper:#11151b; --panel:#191f28; --ink:#e2e7ee; --muted:#9aa5b4; --rule:#2c3543;
+  --accent:#6fc4d4; --accent-soft:#15313a;
+  --read:#80d1a6; --read-bg:#143225; --abs:#e3ba69; --abs-bg:#3a2e10; --inf:#baa4ea; --inf-bg:#2a2141; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --paper:#11151b; --panel:#191f28; --ink:#e2e7ee; --muted:#9aa5b4; --rule:#2c3543;
+  --accent:#6fc4d4; --accent-soft:#15313a;
+  --read:#80d1a6; --read-bg:#143225; --abs:#e3ba69; --abs-bg:#3a2e10; --inf:#baa4ea; --inf-bg:#2a2141; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:17px/1.6 var(--serif);margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
+.col{max-width:44rem;margin:0 auto}
+.wide{max-width:70rem;margin:0 auto}
+a{color:var(--accent);text-underline-offset:2px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header .kicker{font:500 12.5px/1.4 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+h1{font:600 clamp(1.6rem,4.2vw,2.15rem)/1.2 var(--serif);margin:.35em 0 .3em;text-wrap:balance}
+.by{font:400 14px/1.5 var(--sans);color:var(--muted)}
+nav{font:500 13.5px/1.5 var(--sans);display:flex;flex-wrap:wrap;gap:4px 16px;margin:18px 0 0;padding:10px 0;border-block:1px solid var(--rule)}
+nav a{text-decoration:none}
+h2{font:600 1.32rem/1.25 var(--sans);margin:2.4em 0 .5em;text-wrap:balance}
+h2 .tag{font:500 12.5px/1 var(--mono);color:var(--accent);display:block;margin-bottom:6px;letter-spacing:.03em}
+h3{font:600 1.02rem/1.3 var(--sans);margin:1.6em 0 .3em}
+p{margin:.6em 0}
+ul,ol{margin:.5em 0;padding-left:1.3em} li{margin:.35em 0}
+.answer{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:14px 20px 12px;margin:22px 0 0}
+.answer h2{margin:.1em 0 .3em;font-size:1.1rem}
+.answer ol{padding-left:1.2em}
+.id{font:400 .82em/1 var(--mono);white-space:nowrap}
+.ev{font:500 11px/1 var(--sans);letter-spacing:.03em;border-radius:3px;padding:2px 5px;white-space:nowrap;vertical-align:.08em}
+.ev.t{color:var(--read);background:var(--read-bg)} .ev.a{color:var(--abs);background:var(--abs-bg)} .ev.i{color:var(--inf);background:var(--inf-bg)}
+.legend{font:400 13.5px/1.6 var(--sans);color:var(--muted);margin:14px 0 0}
+.tw{overflow-x:auto;margin:14px 0 6px;border:1px solid var(--rule);border-radius:6px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font:400 14px/1.45 var(--sans);font-variant-numeric:tabular-nums}
+th,td{padding:8px 11px;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule)}
+tr:last-child td{border-bottom:0}
+th{font-weight:600;font-size:12.5px;letter-spacing:.03em;color:var(--muted);background:var(--accent-soft);white-space:nowrap}
+td.n,th.n{text-align:right;white-space:nowrap}
+td b{font-weight:600}
+.rank{font:500 13px/1 var(--mono);color:var(--accent)}
+.cap{font:400 13px/1.5 var(--sans);color:var(--muted);margin:4px 2px 0}
+blockquote{margin:.7em 0;padding:.1em 0 .1em 14px;border-left:3px solid var(--rule);color:var(--muted);font-style:italic}
+.src{font:400 14.5px/1.5 var(--sans)} .src li{margin:.45em 0}
+footer{font:400 13px/1.5 var(--sans);color:var(--muted);margin-top:3em;padding-top:12px;border-top:1px solid var(--rule)}
+sup,sub{line-height:0}
+</style>
+
+<div class="col">
+<header>
+  <div class="kicker">Literature audit · prepared for Aninda Sinha · 14 December 2026</div>
+  <h1>Collapse simulations in <i>D</i> = 9, 10, 11 for two incoming gravitons</h1>
+  <div class="by">What comes closest in the literature, what it found, and where it falls short. Written by Claude; the reading of the request is Claude's, and was adjusted once by Aninda's remark on initial data during the work.</div>
+  <nav aria-label="Sections">
+    <a href="#symmetry">Symmetries</a><a href="#data">Initial data</a><a href="#closest">Closest work</a><a href="#findings">Findings</a><a href="#drawbacks">Drawbacks</a><a href="#next">What is missing</a><a href="#checked">What was checked</a><a href="#sources">Sources</a>
+  </nav>
+</header>
+
+<section class="answer" aria-labelledby="ans">
+  <h2 id="ans">The answer first</h2>
+  <ol>
+    <li><b>The closest existing work is your own.</b> Das and Sinha, <a href="https://arxiv.org/abs/2612.06779">arXiv:2612.06779</a>, evolve vacuum gravity in <i>D</i> = 9, 10, 11 with exactly the head-on symmetry (rotations about the axis, reflection through the transverse plane), tuned to the threshold. I found no other nonlinear vacuum evolution with this symmetry above four dimensions, in agreement with the paper's own statement.</li>
+    <li><b>What that work leaves open is what you asked about.</b> Its data are one pulse at rest at <i>t</i> = 0 (time-symmetric); "Nothing collides". Two incoming gravitons need data that are purely ingoing and, ideally, two separate packets.</li>
+    <li><b>"Nakamura wave initial data" is a real term</b> (Baumgarte, Gundlach, Hilditch 2026, <a href="https://arxiv.org/abs/2606.27431">arXiv:2606.27431</a>), but those data are also an equal mix of ingoing and outgoing waves. A purely ingoing wave needs the Nakamura part and the time-symmetric part together. "Mixed Nakamura conditions" is a fair name for that; I did not find the phrase in the literature.</li>
+    <li><b>An <i>SO</i>(<i>D</i>−2)-symmetric packet contains no graviton moving exactly along the axis.</b> A beam with a definite linear polarization needs the smaller symmetry <i>SO</i>(<i>p</i>)×<i>SO</i>(<i>q</i>), <i>p</i>+<i>q</i> = <i>D</i>−2, and a 3+1 code. A nonzero impact parameter needs <i>SO</i>(<i>D</i>−3), also 3+1.</li>
+    <li><b>For two bodies, the literature in <i>D</i> = 9 to 11 has bounds, not evolutions.</b> Trapped-surface constructions for colliding shock waves give a largest impact parameter of 1.57, 1.61, 1.65 gravitational radii and at most 40 to 42% radiated energy head-on.</li>
+    <li><b>Evolutions of two bodies in <i>D</i> &gt; 4 all use black holes</b>: up to <i>D</i> = 10 from rest, up to <i>D</i> = 8 with boosts (0.7 of light speed there). They have no dispersal side and so no threshold in amplitude.</li>
+    <li><b>Published vacuum threshold solutions in <i>D</i> = 9 exist only for squashed spheres</b> (time and radius only): echoing period ≈ 0.78 for one deformation, 0.67 for another. The period depends on the symmetry, so these numbers do not transfer to a collision.</li>
+    <li><b>The main risk to the physics claim</b> is universality: in four dimensions three codes agree that axisymmetric vacuum collapse has no single critical solution at the tuning reached. In <i>D</i> = 9 to 11 the only evidence either way is two profiles in one code.</li>
+  </ol>
+</section>
+
+<p class="legend">Evidence labels used below: <span class="ev t">text</span> read in the paper's text; <span class="ev a">abstract</span> abstract or database record only; <span class="ev i">inference</span> my own reasoning, not taken from a source.</p>
+
+<h2 id="symmetry"><span class="tag">§1</span>Which symmetries two incoming gravitons allow</h2>
+<p>Take two gravitons of energy <i>E</i> each, moving along ±<i>z</i> in <i>D</i> spacetime dimensions. The two momenta are invariant under rotations <i>SO</i>(<i>D</i>−2) of the transverse directions, and under <i>z</i> → −<i>z</i> combined with exchange. A polarization is a symmetric traceless tensor in the transverse space, with <i>D</i>(<i>D</i>−3)/2 states: 27, 35, 44 for <i>D</i> = 9, 10, 11. No such tensor is invariant under all of <i>SO</i>(<i>D</i>−2); the largest subgroup that fixes one is <i>SO</i>(<i>p</i>)×<i>SO</i>(<i>q</i>) with <i>p</i>+<i>q</i> = <i>D</i>−2, for the polarization diag(<i>q</i>,…,<i>q</i>, −<i>p</i>,…,−<i>p</i>). <span class="ev i">inference</span></p>
+<p>In the quantum problem only the pair has to be invariant, and the product of two polarizations does contain a singlet (in four dimensions: equal helicities). A classical spacetime is stricter: before the collision the packets are far apart, so a symmetry of the spacetime is a symmetry of each packet alone. An <i>SO</i>(<i>D</i>−2)-symmetric packet is therefore built from gravitons on cones around the axis, with zero amplitude on the axis. For <i>D</i> ≥ 5 it carries exactly one gravitational degree of freedom (a three-dimensional metric plus the radius of the orbit sphere), with no twist. In four dimensions these are the Brill and Teukolsky <i>l</i> = 2, <i>m</i> = 0 waves. <span class="ev i">inference</span></p>
+<p>Why this symmetry is still the right first target: for <i>E</i> far above the Planck mass the field of a quantum at distances far above its wavelength is a shock wave fixed by its energy alone, which is polarization-blind and <i>SO</i>(<i>D</i>−2)-symmetric head-on. Giddings and Rychkov show the classical trapped-surface argument survives for a wave packet wider than the Planck length. <span class="ev t">text</span> And with maximal supersymmetry "one function gives all two-to-two amplitudes of the graviton multiplet" (Das and Sinha), so polarization enters as a known factor. <span class="ev t">text</span></p>
+</div>
+
+<div class="wide">
+<div class="tw"><table>
+<thead><tr><th>Symmetry</th><th>Incoming state it admits</th><th>What it leaves out</th><th>Coordinates left</th><th>Used in the literature for</th></tr></thead>
+<tbody>
+<tr><td><b><i>SO</i>(<i>D</i>−2)</b> about the axis, plus <i>z</i> → −<i>z</i></td><td>two particles, shocks, black holes, or vacuum packets with no on-axis component, head-on</td><td>polarization; impact parameter</td><td><i>t</i>, <i>ρ</i>, <i>z</i> (2+1)</td><td>Das and Sinha (vacuum, <i>D</i> = 9 to 11); head-on shock and black-hole work</td></tr>
+<tr><td><b><i>SO</i>(<i>D</i>−3)</b></td><td>the same with impact parameter <i>b</i></td><td>polarization</td><td><i>t</i>, <i>z</i>, <i>x</i>, <i>ρ</i> (3+1)</td><td>Yoshino and Rychkov (bounds to <i>D</i> = 11); black-hole collisions to <i>D</i> = 10</td></tr>
+<tr><td><b><i>SO</i>(<i>p</i>)×<i>SO</i>(<i>q</i>)</b>, <i>p</i>+<i>q</i> = <i>D</i>−2</td><td>a beam along the axis with linear polarization diag(<i>q</i>,…,−<i>p</i>,…); both beams the same up to sign</td><td>other polarizations; impact parameter</td><td><i>t</i>, <i>z</i>, <i>ρ</i><sub>1</sub>, <i>ρ</i><sub>2</sub> (3+1): four-dimensional metric plus two scalars</td><td>nothing found</td></tr>
+<tr><td><b>Plane symmetry</b></td><td>exact plane-wave gravitons, any polarization and profile</td><td>finite energy, asymptotic flatness, a black hole, a threshold</td><td><i>u</i>, <i>v</i> (1+1)</td><td>exact colliding plane waves, including type IIB</td></tr>
+<tr><td><b>Squashed sphere</b>, odd <i>D</i> only</td><td>a spherically converging wave of one fixed angular shape</td><td>two bodies, a collision axis</td><td><i>t</i>, <i>r</i> (1+1)</td><td>Bizoń and collaborators (<i>D</i> = 5, 9); control runs of Das and Sinha (<i>D</i> = 9, 11)</td></tr>
+</tbody></table></div>
+<p class="cap">Splits available: (<i>p</i>,<i>q</i>) = (1,6), (2,5), (3,4) in <i>D</i> = 9; (1,7), (2,6), (3,5), (4,4) in <i>D</i> = 10; (1,8), (2,7), (3,6), (4,5) in <i>D</i> = 11. The whole table is my analysis; the last column is from the papers.</p>
+</div>
+
+<div class="col">
+<p><b>Where a threshold can sit.</b> For point sources colliding head-on there is none: the only length is the gravitational radius, and Eardley and Giddings construct a trapped surface at every energy. <span class="ev t">text</span> A threshold needs a second length: the impact parameter (the quantity a partial-wave amplitude resolves, at 3+1 cost), or the width or amplitude of extended packets at <i>b</i> = 0 (2+1 cost, the analogue of the four-dimensional Brill-wave threshold). <span class="ev i">inference</span></p>
+
+<h2 id="data"><span class="tag">§2</span>Initial data: time-symmetric, Nakamura, purely incoming</h2>
+<p>Initial data are a spatial metric and an extrinsic curvature <i>K<sub>ij</sub></i> (the rate of change of that metric) on one slice. Three kinds matter here.</p>
+<ul>
+  <li><b>Time-symmetric</b> (<i>K<sub>ij</sub></i> = 0): Brill waves, the usual Teukolsky-type data, and the Gaussian and shell profiles of Das and Sinha ("Initial data are at rest at t = 0 (time symmetric)"). <span class="ev t">text</span> At linear level they are the sum of an ingoing and an outgoing wave.</li>
+  <li><b>Nakamura waves</b>: "the initial slice would have a flat spatial metric with non-zero extrinsic curvature. This is the approach adopted in Nakamura [36] … and we will therefore refer to these solutions as 'Nakamura' waves" (Baumgarte, Gundlach, Hilditch 2026; reference [36] is T. Nakamura, Prog. Theor. Phys. 72, 746, 1984). <span class="ev t">text</span> The same paper notes that "the initial data describe a superposition of ingoing and outgoing waves". <span class="ev t">text</span> At linear level they are the difference of the two waves. <span class="ev i">inference</span></li>
+  <li><b>Purely incoming</b>: needs both a metric perturbation and <i>K<sub>ij</sub></i>, in the proportion that cancels the outgoing wave. This is the combination Aninda called mixed Nakamura conditions. The phrase returns no hit in an INSPIRE full-text search and the word "mixed" does not occur in the 2026 paper. Four-dimensional precedents for data that are not time-symmetric: Abrahams and Evans ("a mostly incoming pulse with pure l = 2 angular dependence", per the 2025 review), and Miyama 1980 and Ledvinka and Khirnov 2021, both listed as time-asymmetric in the overview table of <span class="id">arXiv:2607.10843</span>. <span class="ev t">text</span></li>
+</ul>
+<p>Two consequences. First, with a metric perturbation and <i>K<sub>ij</sub></i> both present, the linear solution no longer solves the momentum constraint exactly, so that constraint has to be solved numerically too; the simplification that motivated Nakamura data is lost. <span class="ev i">inference</span> Second, closed-form linear waves written with seed functions <i>F</i>(<i>t</i> ± <i>r</i>) exist only in even <i>D</i>: the radial profiles are Bessel functions of order <i>l</i> + (<i>D</i>−3)/2, half-integer in <i>D</i> = 10 and integer in <i>D</i> = 9 and 11, where one is left with integrals of the kind Yoshino and Shibata use for their five-dimensional test (Bessel order <i>n</i> = <i>l</i>+1 = 3 there). <span class="ev i">inference</span> Cardoso, Dias and Lemos restrict their study of radiation to even dimensions "due to the difficulties in handling the wave tails in odd dimensions". <span class="ev a">abstract</span></p>
+
+<h2 id="closest"><span class="tag">§3 · (a)</span>What comes closest, ranked</h2>
+<p>The target: a classical evolution in <i>D</i> = 9, 10 or 11 of two incoming vacuum wave packets with the head-on symmetry, tuned to the threshold of black-hole formation.</p>
+</div>
+
+<div class="wide">
+<div class="tw"><table>
+<thead><tr><th></th><th>Work</th><th><i>D</i></th><th>Symmetry</th><th>Matter</th><th>Initial data</th><th>Method</th><th>What was found</th><th>Gap to the target</th></tr></thead>
+<tbody>
+<tr><td class="rank">1</td><td>Das, Sinha 2026<br><a class="id" href="https://arxiv.org/abs/2612.06779">2612.06779</a> <span class="ev t">text</span></td><td>9, 10, 11</td><td><i>SO</i>(<i>D</i>−2) and reflection</td><td>vacuum</td><td>time-symmetric; one pulse (Gaussian, shell)</td><td>BSSN reduced by the symmetry, maximal slicing, zero shift; 128² grid; tuned to 10<sup>−6</sup> to 10<sup>−7</sup></td><td>five foci; successive central proper-time intervals in ratio ≈ 0.37, focal widths ≈ 0.3, impact parameters of rays turning at the foci 0.4 to 0.6; same in three <i>D</i> and two profiles to 5%</td><td>one pulse, not two packets; not incoming; <i>b</i> = 0; "The last step … is not converged", "the normalized constraint error is of order one between foci"</td></tr>
+<tr><td class="rank">2</td><td>Axisymmetric vacuum threshold in four dimensions<br><a class="id" href="https://arxiv.org/abs/2305.17171">2305.17171</a>, <a class="id" href="https://arxiv.org/abs/2607.10843">2607.10843</a>, <a class="id" href="https://arxiv.org/abs/2606.27431">2606.27431</a> <span class="ev t">text</span> (third), earlier review (first two)</td><td>4</td><td>axisymmetric, twist-free</td><td>vacuum</td><td>Brill, Teukolsky, Nakamura; some time-asymmetric</td><td>three independent codes</td><td>a threshold exists; echoes; Nakamura families give echoing periods 0.5 to 0.85 and 0.52 to 0.88, Teukolsky 0.67 to 0.73; "no evidence for a unique critical solution"</td><td><i>D</i> = 4; one centred wave</td></tr>
+<tr><td class="rank">3</td><td>Pretorius, East 2018<br><a class="id" href="https://arxiv.org/abs/1807.11562">1807.11562</a> <span class="ev t">text</span> (abstract)<br>Li 2026 <a class="id" href="https://arxiv.org/abs/2610.26320">2610.26320</a> <span class="ev t">text</span> (abstract)</td><td>4</td><td>head-on axisymmetric; none</td><td>null particles; vacuum</td><td>two incoming plane-fronted waves</td><td>evolution; rigorous proof</td><td>"a black hole forms promptly, with essentially no matter escaping"; an outer trapped surface forms from "two transversely localized, nearly plane-fronted gravitational waves"</td><td><i>D</i> = 4; sourced fronts, not tuned; the proof stops at the trapped surface</td></tr>
+<tr><td class="rank">4</td><td>Shock-wave trapped surfaces: Eardley, Giddings <a class="id" href="https://arxiv.org/abs/gr-qc/0201034">gr-qc/0201034</a>; Yoshino, Rychkov <a class="id" href="https://arxiv.org/abs/hep-th/0503171">hep-th/0503171</a> <span class="ev t">text</span>; Yoshino, Nambu; Kohlprath, Veneziano <span class="ev a">abstract</span></td><td>4 to 11</td><td><i>SO</i>(<i>D</i>−2), <i>SO</i>(<i>D</i>−3)</td><td>point or beam sources</td><td>two incoming shocks</td><td>trapped surface on the fronts; no evolution</td><td>trapped surface for every energy at <i>b</i> = 0; largest <i>b</i> and mass bounds against <i>D</i> (next section)</td><td>sources, not vacuum; a bound on one slice; nothing at threshold</td></tr>
+<tr><td class="rank">5</td><td>Black-hole collisions: Cook et al. <a class="id" href="https://arxiv.org/abs/1709.10514">1709.10514</a>; Sperhake, Cook, Wang <a class="id" href="https://arxiv.org/abs/1909.02997">1909.02997</a> <span class="ev t">text</span>; Okawa et al.; Andrade, Figueras, Sperhake <span class="ev a">abstract</span></td><td>4 to 10 from rest; 5 to 8 boosted</td><td><i>SO</i>(<i>D</i>−3)</td><td>vacuum with black holes</td><td>two incoming bodies</td><td>BSSN with the modified cartoon reduction, moving punctures</td><td>radiated energy against <i>D</i> and speed; pinch-off instabilities with angular momentum</td><td>no dispersal side, so no threshold; <i>D</i> ≥ 9 only from rest; nothing in <i>D</i> = 11</td></tr>
+<tr><td class="rank">6</td><td>Squashed-sphere vacuum collapse: Bizoń et al. <a class="id" href="https://arxiv.org/abs/gr-qc/0506074">gr-qc/0506074</a>, <a class="id" href="https://arxiv.org/abs/gr-qc/0511064">gr-qc/0511064</a> <span class="ev t">text</span></td><td>5, 9</td><td>time and radius only</td><td>vacuum</td><td>regular families, including "ingoing" Gaussians in <i>D</i> = 5</td><td>1+1 evolution</td><td>discretely self-similar threshold solution; <i>D</i> = 9: echoing period ≈ 0.78, mass exponent ≈ 1.64</td><td>not a collision symmetry; odd <i>D</i> only; one degree of freedom</td></tr>
+<tr><td class="rank">7</td><td>Scalar field and axion-dilaton thresholds: Sorkin, Oren <a class="id" href="https://arxiv.org/abs/hep-th/0502034">hep-th/0502034</a>; Bland et al. <a class="id" href="https://arxiv.org/abs/gr-qc/0507088">gr-qc/0507088</a>; Álvarez-Gaumé, Hatefi <a class="id" href="https://arxiv.org/abs/1108.0078">1108.0078</a> <span class="ev t">text</span> (tables)</td><td>4 to 14; 4 to 10</td><td>spherical</td><td>scalar; type IIB axion and dilaton</td><td>ingoing pulses</td><td>1+1 evolution; self-similar ansatz</td><td>exponents against <i>D</i> (next section)</td><td>matter; spherical symmetry</td></tr>
+<tr><td class="rank">8</td><td>Exact colliding plane waves: Gürses et al.; Gutperle, Pioline; Chen et al. <span class="ev a">abstract</span></td><td>even <i>D</i>; 10</td><td>plane</td><td>vacuum; form flux and dilaton</td><td>two incoming plane waves with polarization</td><td>exact solutions</td><td>"late time curvature singularity is always developed"</td><td>infinite energy; no black hole; no threshold</td></tr>
+</tbody></table></div>
+</div>
+
+<div class="col">
+<h2 id="findings"><span class="tag">§4 · (b)</span>Physics findings</h2>
+
+<h3>Bounds for two colliding bodies in <i>D</i> = 9, 10, 11</h3>
+</div>
+<div class="wide">
+<div class="tw"><table>
+<thead><tr><th>Quantity</th><th class="n"><i>D</i> = 4</th><th class="n">9</th><th class="n">10</th><th class="n">11</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Head-on: lower bound on the final black-hole mass, in units of the total energy</td><td class="n">0.707</td><td class="n">0.596</td><td class="n">0.588</td><td class="n">0.581</td><td>Eardley, Giddings, Table I <span class="ev t">text</span></td></tr>
+<tr><td>Largest impact parameter with a trapped surface, <i>b</i><sub>max</sub>/<i>r</i><sub>0</sub></td><td class="n">0.841</td><td class="n">1.570</td><td class="n">1.613</td><td class="n">1.648</td><td>Yoshino, Rychkov, Table II <span class="ev t">text</span></td></tr>
+<tr><td>Radiated fraction, head-on shocks, first-order perturbation theory</td><td class="n">25.0%</td><td class="n">38.9%</td><td class="n">40.0%</td><td class="n">40.9%</td><td>Coelho, Herdeiro, Sampaio; fits 1/2 − 1/<i>D</i> <span class="ev t">text</span></td></tr>
+</tbody></table></div>
+<p class="cap"><i>r</i><sub>0</sub> = (8π<i>G<sub>D</sub>μ</i>/Ω<sub><i>D</i>−3</sub>)<sup>1/(<i>D</i>−3)</sup> with <i>μ</i> the energy of each particle. The first two rows are sufficient conditions on one slice, so the true threshold in <i>b</i> is at least as large and the true radiated fraction at most 40 to 42%.</p>
+</div>
+
+<div class="col">
+<p>Radiated energy shows a disagreement in trend. Black-hole collisions extrapolated to light speed give 12.9, 10.1, 7.7, 5.5, 4.5% of the total mass in <i>D</i> = 4 to 8, falling with <i>D</i> (Sperhake, Cook, Wang). <span class="ev t">text</span> The first-order shock-wave estimate rises with <i>D</i> towards one half. In four dimensions second order lowers the shock estimate (16.3% against 25.0%). <span class="ev t">text</span> Nothing has been computed at speed in <i>D</i> ≥ 9. From rest, equal masses show "a mild increase in the radiative efficiency" with <i>D</i> up to 10 (Cook et al.). <span class="ev t">text</span></p>
+
+<h3>Thresholds and exponents against <i>D</i></h3>
+<p>The echoing period Δ is the logarithm of the factor by which lengths shrink from one echo to the next; the length exponent says how a length scale of the outcome grows with distance from threshold.</p>
+</div>
+<div class="wide">
+<div class="tw"><table>
+<thead><tr><th>System</th><th class="n"><i>D</i></th><th class="n">Echoing period Δ</th><th class="n">Length exponent</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Vacuum, head-on symmetry, one pulse</td><td class="n">9, 10, 11</td><td class="n">≈ 1.0 per focus (time ratio 0.37)</td><td class="n">not given</td><td>Das, Sinha <span class="ev t">text</span>; Δ from the ratio is mine</td></tr>
+<tr><td>Vacuum, seven-sphere as three-sphere bundle over four-sphere</td><td class="n">9</td><td class="n">≈ 0.78</td><td class="n">1.64/6 = 0.273</td><td>Bizoń et al. 2005 <span class="ev t">text</span></td></tr>
+<tr><td>Vacuum, sphere deformed along its Hopf circle</td><td class="n">9; 11</td><td class="n">0.670; 0.676</td><td class="n">not given</td><td>Das, Sinha <span class="ev t">text</span></td></tr>
+<tr><td>Vacuum, squashed three-sphere</td><td class="n">5</td><td class="n">≈ 0.47</td><td class="n">0.3289/2 = 0.164</td><td>Bizoń, Chmaj, Schmidt <span class="ev t">text</span></td></tr>
+<tr><td>Massless scalar, spherical</td><td class="n">9; 10; 11</td><td class="n">2.61; 2.55; 2.51</td><td class="n">0.442; 0.447; 0.44</td><td>Sorkin, Oren, Table 1 <span class="ev t">text</span></td></tr>
+<tr><td>Massless scalar, spherical (second group)</td><td class="n">9; 10; 11</td><td class="n">2.63; 2.50; 2.46</td><td class="n">0.453; 0.456; 0.459</td><td>Bland et al., Table I <span class="ev t">text</span></td></tr>
+<tr><td>Axion and dilaton of type IIB, spherical, continuously self-similar</td><td class="n">9; 10</td><td class="n">none</td><td class="n">0.373; 0.347</td><td>Álvarez-Gaumé, Hatefi, Table 2 <span class="ev t">text</span></td></tr>
+<tr><td>Axisymmetric vacuum, Nakamura and Teukolsky data</td><td class="n">4</td><td class="n">0.5 to 0.88; 0.67 to 0.73</td><td class="n">family-dependent</td><td>Baumgarte, Gundlach, Hilditch 2026 <span class="ev t">text</span></td></tr>
+</tbody></table></div>
+<p class="cap">The vacuum papers quote the exponent of the black-hole mass, which has dimension length<sup><i>D</i>−3</sup>; dividing by <i>D</i>−3 is my conversion. The axion-dilaton authors warn that the third digit "should not be trusted, specially in dimensions 9 and 10".</p>
+</div>
+
+<div class="col">
+<ul>
+  <li><b>In vacuum the period depends on the symmetry.</b> Two deformations of the same seven-sphere give 0.78 and 0.67; the head-on runs give about 1.0. Das and Sinha say so themselves ("so the ratio depends on the symmetry"). <span class="ev t">text</span></li>
+  <li><b>A coincidence noted by the authors:</b> the period times the growth rate of the unstable mode is ≈ 2.85 in both <i>D</i> = 5 and <i>D</i> = 9 for the squashed-sphere models, unexplained. <span class="ev t">text</span></li>
+  <li><b>Scalar field:</b> the two groups disagree on whether the exponent peaks near <i>D</i> = 11 to 13 (Sorkin and Oren) or rises monotonically to ≈ 0.466 (Bland et al.); at <i>D</i> = 9 to 11 they agree within errors. <span class="ev t">text</span></li>
+  <li><b>Spreading the sources:</b> Álvarez-Gaumé and collaborators find a critical transverse width for trapped-surface formation in <i>D</i> = 4 and 5 (exponents 1/2), and "when D &gt; 5 there is always a solution … for any transverse spread". <span class="ev t">text</span> Their energy profiles are cusped at the centre for <i>D</i> &gt; 4 (their Eq. 3.13), which I read as the reason; for packets with finite central density I expect a threshold in the width in every <i>D</i>. <span class="ev i">inference</span></li>
+  <li><b>The amplitude side:</b> in four dimensions the reduced-action model of Amati, Ciafaloni and Veneziano has a critical impact parameter of order <i>G</i>√<i>s</i>, and Veneziano and Wosiek read a 3/2 power there as "M<sub>BH</sub> ∼ (R − R<sub>c</sub>)<sup>γ</sup>, with γ = 3/4". <span class="ev t">text</span> I found no extension to <i>D</i> &gt; 4; the 2008 paper says it "will not present major problems". In <i>D</i> = 9 to 11 the amplitude-side statement is the ladder of absorption bands of Das and Sinha, with steps 0.4 to 0.5.</li>
+</ul>
+
+<h3>What changes with <i>D</i></h3>
+<ul>
+  <li><b>Gravity falls off faster.</b> The gravitational radius grows only as <i>E</i><sup>1/(<i>D</i>−3)</sup>: exponents 1/6, 1/7, 1/8. Simulations see nearly flat space close to the bodies (good for wave extraction) and "increasingly steep gradients in the metric variables as the number of dimensions increases" (bad for boosts; this limited <i>D</i> = 8 to 0.7 of light speed). <span class="ev t">text</span></li>
+  <li><b>No stable bound orbits.</b> In <i>D</i> = 6, "we do not find binaries completing multiple orbits without finetuning of the initial data". <span class="ev a">abstract</span> So near-threshold behaviour in <i>b</i> is scatter or merge, with little whirl.</li>
+  <li><b>With angular momentum the end state need not be a black hole.</b> In <i>D</i> = 6 and 7 a dumbbell horizon forms and pinches off through "a local Gregory-Laflamme-type instability"; the large-<i>D</i> analysis expects this "very likely for D ≳ 8". <span class="ev a">abstract</span> Das and Sinha find the two elastic returns of their amplitudes near the bar-mode and axisymmetric instability onsets of the rotating black hole. <span class="ev t">text</span></li>
+  <li><b>Odd against even <i>D</i>.</b> Squashed-sphere reductions exist only in odd <i>D</i>; closed-form linear waves and sharp wave propagation only in even <i>D</i>. <i>D</i> = 10 and <i>D</i> = 9, 11 are therefore not on the same footing for either the control runs or the incoming data. <span class="ev i">inference</span> for the second half</li>
+  <li><b>Supergravity content.</b> Vacuum gravity is a consistent truncation of the maximal supergravities, so vacuum initial data stay in vacuum classically. <span class="ev i">inference</span> I found no threshold study with form fields in ten or eleven dimensions; the axion-dilaton work is the only type IIB matter sector treated, and it is spherical.</li>
+</ul>
+
+<h2 id="drawbacks"><span class="tag">§5 · (c)</span>Drawbacks</h2>
+<h3>By family</h3>
+<ul>
+  <li><b>Das and Sinha (the baseline).</b> By its own account: the data are time-symmetric and nothing collides; the spacetimes carry no angular momentum, so the comparison with bands in impact parameter goes through probe light rays, which give "an impact parameter but no amplitude or phase"; the last step is not converged (timing ratio 0.37 to 0.38 on the fine grid, 0.40 to 0.42 on the medium one); the normalized constraint error is of order one between foci; the compactness was evaluated in <i>D</i> = 10 only. <span class="ev t">text</span> From outside: one code, one slicing, two profiles; the four-dimensional record is that such agreement did not survive more families.</li>
+  <li><b>Four-dimensional vacuum threshold work.</b> <i>D</i> = 4; single centred waves; tuning limited to about six or seven digits; the threshold solution is family-dependent. It is the main reason to doubt universality in <i>D</i> = 9 to 11.</li>
+  <li><b>Shock-wave bounds.</b> Point or dust sources; a trapped surface on one slice is sufficient, not necessary; no information on what happens at or below threshold; the spread-source study uses centrally cusped profiles.</li>
+  <li><b>Perturbative shock radiation.</b> First order only in <i>D</i> &gt; 4; second order changes the four-dimensional number by a third; opposite trend with <i>D</i> to the black-hole extrapolations.</li>
+  <li><b>Black-hole collisions.</b> The bodies are horizons, so there is no dispersal and no amplitude threshold; boosts stop at 0.7 to 0.91 of light speed; <i>D</i> = 9, 10 only from rest, <i>D</i> = 11 not at all; earlier codes failed above <i>D</i> = 6 from "gauge issues and difficulties in the regularization of variables in the dimensional reduction". <span class="ev t">text</span></li>
+  <li><b>Squashed-sphere collapse.</b> Not the symmetry of a collision; odd <i>D</i> only; one degree of freedom; the period it gives is specific to the deformation.</li>
+  <li><b>Matter thresholds.</b> Spherical symmetry and matter fields; they give the scale of exponents, not the vacuum answer.</li>
+  <li><b>Exact plane waves.</b> Infinite energy; the singularity they form is not a black hole; no threshold.</li>
+  <li><b>S-matrix models.</b> The model with a critical impact parameter is four-dimensional and approximate; its exponent is called tentative by its authors.</li>
+</ul>
+<h3>Overall</h3>
+<ul>
+  <li>No work in any dimension evolves two colliding vacuum wave packets tuned to threshold. In four dimensions the two-packet work is sourced and collapses promptly; in <i>D</i> &gt; 4 the vacuum work has one pulse.</li>
+  <li>No work treats a polarized beam (<i>SO</i>(<i>p</i>)×<i>SO</i>(<i>q</i>)) in any dimension.</li>
+  <li>No evolution in <i>D</i> = 9 to 11 has a nonzero impact parameter, which is the variable the partial-wave amplitude resolves.</li>
+  <li>No purely incoming wave data have been constructed for <i>D</i> &gt; 4.</li>
+</ul>
+
+<h2 id="next"><span class="tag">§6 · (d)</span>What a next simulation would need</h2>
+<ul>
+  <li><b>Data.</b> Either two boosted packets on the axis, or one purely ingoing wave made from a metric part and an extrinsic-curvature part, with the momentum constraint solved numerically. In <i>D</i> = 10 the linear seed can be written in closed form; in <i>D</i> = 9 and 11 it needs Bessel integrals.</li>
+  <li><b>Formalism.</b> The reduction already in use: BSSN on the orbit sphere (Zilhão et al. 2010; Cook et al. 2016, which gives regularised expressions at the axis). The same framework covers <i>SO</i>(<i>D</i>−3) for an impact parameter, at 3+1 cost. An <i>SO</i>(<i>p</i>)×<i>SO</i>(<i>q</i>) beam would need a reduction on two spheres, which I did not find written down.</li>
+  <li><b>Checks.</b> A second slicing or gauge and, if possible, a second code for the last echoes; more than two families of data; convergence of the last focus, which is where the comparison with the amplitude rests.</li>
+  <li><b>Scope.</b> A head-on run answers the question at zero angular momentum only. The bands sit at finite impact parameter, where the classical end state in these dimensions may be a pinching bar, not a black hole.</li>
+</ul>
+
+<h2 id="checked"><span class="tag">§7</span>What was checked, and what was not</h2>
+<ul>
+  <li><b>Identifiers.</b> Every arXiv number below was confirmed against its INSPIRE record (title, authors, journal) on 14 December 2026. Two numbers recalled at the start were wrong and were corrected.</li>
+  <li><b>Read in the text</b> (arXiv PDF): Das and Sinha 2612.06779 (main text, End Matter, Supplement S5 and S7); Baumgarte, Gundlach, Hilditch 2606.27431; Bizoń et al. gr-qc/0511064 and gr-qc/0506074 (numbers); Eardley and Giddings; Yoshino and Rychkov (abstract, Table II); Giddings and Rychkov (abstract, conclusions); Álvarez-Gaumé et al. 0811.3969; Coelho, Herdeiro, Sampaio 1203.5355 (abstract, table); Cook et al. 1709.10514; Sperhake, Cook, Wang 1909.02997; Sorkin and Oren, Bland et al., Álvarez-Gaumé and Hatefi (tables); the 2025 review 2507.07636 (sections on vacuum and higher dimensions); Veneziano and Wosiek (the exponent passage); Yoshino and Shibata (wave-packet test and appendix).</li>
+  <li><b>Abstract only:</b> Yoshino and Nambu; Kohlprath and Veneziano; Okawa, Nakao, Shibata; the Andrade papers; Cook, Wang, Sperhake 2018; Zilhão et al.; Witek et al.; the modified-cartoon paper; the large-<i>D</i> papers; the plane-wave papers; Cardoso, Dias, Lemos; Marchesini and Onofri; the Giddings papers; the bootstrap papers of Guerrieri and collaborators; Das and Sinha 2607.05503; Pretorius and East and Li beyond their abstracts.</li>
+  <li><b>Not read:</b> Nakamura's 1984 paper itself (described here through the 2026 paper); Shibata and Nakamura 1995; Ledvinka and Khirnov 2021; Miyama 1980.</li>
+  <li><b>Not redone:</b> the four-dimensional baseline (three codes agree on a threshold; scaling per family only). It is cited from the <a href="https://claude.ai/artifact/24yrM2W4UvQjVg7zGS2idk">earlier write-up in this channel</a>.</li>
+  <li><b>"Nothing found" statements</b> rest on INSPIRE searches in three forms (title, abstract, full text) on one day. They are evidence of absence in that database, not proof.</li>
+  <li><b>My own inferences</b>, not taken from a source: the symmetry analysis of §1; that Nakamura data are the difference of ingoing and outgoing waves; the cost of mixed data; the even-against-odd <i>D</i> statement on closed-form waves; the reading of the cusped profiles; the conversion of mass exponents to length exponents.</li>
+  <li><b>Nothing here was computed.</b> No simulation was run and no number of any paper was reproduced.</li>
+</ul>
+
+<h2 id="sources"><span class="tag">§8</span>Sources</h2>
+<ul class="src">
+  <li>D. Das, A. Sinha, "Black Hole Scales in the Gravitational S-Matrix", <a href="https://arxiv.org/abs/2612.06779">arXiv:2612.06779</a> (2026). Also "Bootstrapping 'black holes' at low impact parameter", <a href="https://arxiv.org/abs/2607.05503">arXiv:2607.05503</a>.</li>
+  <li>T. W. Baumgarte, C. Gundlach, D. Hilditch, "Critical collapse of vacuum spacetimes: Nakamura wave initial data", <a href="https://arxiv.org/abs/2606.27431">arXiv:2606.27431</a>, Phys. Rev. D 114, 044064 (2026). T. Nakamura, Prog. Theor. Phys. 72, 746 (1984).</li>
+  <li>A. Adhikari et al., "Comparing twist-free axisymmetric gravitational waves near the black hole threshold", <a href="https://arxiv.org/abs/2607.10843">arXiv:2607.10843</a>, Phys. Rev. D 114, 044095 (2026). T. W. Baumgarte et al., <a href="https://arxiv.org/abs/2305.17171">arXiv:2305.17171</a>, Phys. Rev. Lett. 131, 181401 (2023).</li>
+  <li>C. Gundlach, D. Hilditch, J. M. Martín-García, "Critical Phenomena in Gravitational Collapse", <a href="https://arxiv.org/abs/2507.07636">arXiv:2507.07636</a> (2025).</li>
+  <li>F. Pretorius, W. E. East, <a href="https://arxiv.org/abs/1807.11562">arXiv:1807.11562</a>, Phys. Rev. D 98, 084053 (2018). J. Li, <a href="https://arxiv.org/abs/2610.26320">arXiv:2610.26320</a> (2026).</li>
+  <li>D. M. Eardley, S. B. Giddings, <a href="https://arxiv.org/abs/gr-qc/0201034">gr-qc/0201034</a>, Phys. Rev. D 66, 044011 (2002). H. Yoshino, Y. Nambu, <a href="https://arxiv.org/abs/gr-qc/0209003">gr-qc/0209003</a>, Phys. Rev. D 67, 024009 (2003). H. Yoshino, V. S. Rychkov, <a href="https://arxiv.org/abs/hep-th/0503171">hep-th/0503171</a>, Phys. Rev. D 71, 104028 (2005). E. Kohlprath, G. Veneziano, <a href="https://arxiv.org/abs/gr-qc/0203093">gr-qc/0203093</a>, JHEP 06 (2002) 057. S. B. Giddings, V. S. Rychkov, <a href="https://arxiv.org/abs/hep-th/0409131">hep-th/0409131</a>, Phys. Rev. D 70, 104026 (2004).</li>
+  <li>L. Álvarez-Gaumé, C. Gómez, A. Sabio Vera, A. Tavanfar, M. A. Vázquez-Mozo, <a href="https://arxiv.org/abs/0811.3969">arXiv:0811.3969</a>, JHEP 02 (2009) 009; <a href="https://arxiv.org/abs/0804.1464">arXiv:0804.1464</a>, Nucl. Phys. B 806, 327 (2009).</li>
+  <li>C. Herdeiro, M. O. P. Sampaio, C. Rebelo, <a href="https://arxiv.org/abs/1105.2298">arXiv:1105.2298</a>, JHEP 07 (2011) 121. F. S. Coelho, C. Herdeiro, M. O. P. Sampaio, <a href="https://arxiv.org/abs/1203.5355">arXiv:1203.5355</a>, Phys. Rev. Lett. 108, 181102 (2012).</li>
+  <li>H. Yoshino, M. Shibata, <a href="https://arxiv.org/abs/0907.2760">arXiv:0907.2760</a>, Phys. Rev. D 80, 084025 (2009). M. Zilhão et al., <a href="https://arxiv.org/abs/1001.2302">arXiv:1001.2302</a>, Phys. Rev. D 81, 084052 (2010). H. Witek et al., <a href="https://arxiv.org/abs/1006.3081">arXiv:1006.3081</a>, <a href="https://arxiv.org/abs/1011.0742">arXiv:1011.0742</a>. H. Okawa, K. Nakao, M. Shibata, <a href="https://arxiv.org/abs/1105.3331">arXiv:1105.3331</a>, Phys. Rev. D 83, 121501 (2011).</li>
+  <li>W. G. Cook, P. Figueras, M. Kunesch, U. Sperhake, S. Tunyasuvunakool, <a href="https://arxiv.org/abs/1603.00362">arXiv:1603.00362</a>, Int. J. Mod. Phys. D 25, 1641013 (2016). W. G. Cook, U. Sperhake, E. Berti, V. Cardoso, <a href="https://arxiv.org/abs/1709.10514">arXiv:1709.10514</a>, Phys. Rev. D 96, 124006 (2017). W. G. Cook, D. Wang, U. Sperhake, <a href="https://arxiv.org/abs/1808.05834">arXiv:1808.05834</a>, Class. Quantum Grav. 35, 235008 (2018). U. Sperhake, W. Cook, D. Wang, <a href="https://arxiv.org/abs/1909.02997">arXiv:1909.02997</a>, Phys. Rev. D 100, 104046 (2019).</li>
+  <li>T. Andrade, R. Emparan, D. Licht, R. Luna, <a href="https://arxiv.org/abs/1812.05017">arXiv:1812.05017</a>, <a href="https://arxiv.org/abs/1908.03424">arXiv:1908.03424</a>. T. Andrade, P. Figueras, U. Sperhake, <a href="https://arxiv.org/abs/2011.03049">arXiv:2011.03049</a>, JHEP 03 (2022) 111.</li>
+  <li>P. Bizoń, T. Chmaj, B. G. Schmidt, <a href="https://arxiv.org/abs/gr-qc/0506074">gr-qc/0506074</a>, Phys. Rev. Lett. 95, 071102 (2005); <a href="https://arxiv.org/abs/gr-qc/0608102">gr-qc/0608102</a>. P. Bizoń, T. Chmaj, A. Rostworowski, B. G. Schmidt, Z. Tabor, <a href="https://arxiv.org/abs/gr-qc/0511064">gr-qc/0511064</a>, Phys. Rev. D 72, 121502 (2005). S. J. Szybka, T. Chmaj, <a href="https://arxiv.org/abs/0711.4612">arXiv:0711.4612</a>. B. Porto Veronese, C. Gundlach, <a href="https://arxiv.org/abs/2209.08404">arXiv:2209.08404</a>. O. J. C. Dias, C. Gundlach, J. E. Santos, B. Way, <a href="https://arxiv.org/abs/2610.22475">arXiv:2610.22475</a>.</li>
+  <li>E. Sorkin, Y. Oren, <a href="https://arxiv.org/abs/hep-th/0502034">hep-th/0502034</a>, Phys. Rev. D 71, 124005 (2005). J. Bland, B. Preston, M. Becker, G. Kunstatter, V. Husain, <a href="https://arxiv.org/abs/gr-qc/0507088">gr-qc/0507088</a>, Class. Quantum Grav. 22, 5355 (2005). D. Garfinkle, C. Cutler, G. C. Duncan, <a href="https://arxiv.org/abs/gr-qc/9908044">gr-qc/9908044</a>. M. Rozali, B. Way, <a href="https://arxiv.org/abs/1807.10283">arXiv:1807.10283</a>. C. R. Clark, G. L. Pimentel, <a href="https://arxiv.org/abs/2504.10590">arXiv:2504.10590</a>. C. Ecker, F. Ecker, D. Grumiller, <a href="https://arxiv.org/abs/2601.14358">arXiv:2601.14358</a>.</li>
+  <li>L. Álvarez-Gaumé, E. Hatefi, <a href="https://arxiv.org/abs/1108.0078">arXiv:1108.0078</a>, Class. Quantum Grav. 29, 025006 (2012). E. Hatefi, E. Vanzan, <a href="https://arxiv.org/abs/2005.11646">arXiv:2005.11646</a>.</li>
+  <li>M. Gürses, E. O. Kahya, A. Karasu, <a href="https://arxiv.org/abs/gr-qc/0204041">gr-qc/0204041</a>. M. Gutperle, B. Pioline, <a href="https://arxiv.org/abs/hep-th/0308167">hep-th/0308167</a>. B. Chen, C.-S. Chu, K. Furuta, F.-L. Lin, <a href="https://arxiv.org/abs/hep-th/0311135">hep-th/0311135</a>. V. Cardoso, Ó. J. C. Dias, J. P. S. Lemos, <a href="https://arxiv.org/abs/hep-th/0212168">hep-th/0212168</a>.</li>
+  <li>D. Amati, M. Ciafaloni, G. Veneziano, <a href="https://arxiv.org/abs/0712.1209">arXiv:0712.1209</a>, JHEP 02 (2008) 049. G. Veneziano, J. Wosiek, <a href="https://arxiv.org/abs/0804.3321">arXiv:0804.3321</a>, JHEP 09 (2008) 023. G. Marchesini, E. Onofri, <a href="https://arxiv.org/abs/0803.0250">arXiv:0803.0250</a>. S. B. Giddings, M. Srednicki, <a href="https://arxiv.org/abs/0711.5012">arXiv:0711.5012</a>. A. Guerrieri, J. Penedones, P. Vieira, <a href="https://arxiv.org/abs/2102.02847">arXiv:2102.02847</a>. A. Guerrieri, H. Murali, J. Penedones, P. Vieira, <a href="https://arxiv.org/abs/2212.00151">arXiv:2212.00151</a>.</li>
+</ul>
+
+<footer>The quotes and their locations are in the notes file that accompanies this page (literature_notes.md). The work journal kept during the audit: <a href="https://claude.ai/artifact/Vm1QDV4Z5yUdxMppDiknJj">journal page</a>.</footer>
+</div>

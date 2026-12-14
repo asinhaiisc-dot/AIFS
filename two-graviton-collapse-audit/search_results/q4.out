@@ -1,0 +1,55 @@
+## Nakamura1984 [a Nakamura and t linearized Einstein equations and t initial data] total=1 
+   recid 215475 | arXiv:- | 1984 | cites 8 | Nakamura, T. | GENERAL SOLUTIONS TO THE LINEARIZED EINSTEIN EQUATIONS AND INITIAL DATA FOR THREE-DIMENSIONAL TIME EVOLUTION OF PURE GRAVITATIONAL WAVES | Prog.Theor.Phys. 72 (1984) 746
+## Nakamura-wave [t Nakamura and t initial data] total=1 
+   recid 3174128 | arXiv:2606.27431 | 2026 | cites 3 | Baumgarte, Thomas W.; Gundlach, Carsten; Hilditch, David | Critical collapse of vacuum spacetimes: Nakamura wave initial data | Phys.Rev.D 114 (2026) 044064
+## Nakamura-abs [abstracts.value:"Nakamura" and abstracts.value:"initial data" and abstracts.value:"gravitational waves" and date > 2015] total=2 
+   recid 2957237 | arXiv:2508.01414 | 2025 | cites 0 | Alotaibi, Faisal | Gravitational Waves from Simulated Mergers of 2 and 3 Black Holes | 
+   recid 3212515 | arXiv:2610.09336 | 2026 | cites 0 | Qiao, Chen-Kai; Liu, Shu-Yuan | Collisions of Multiple Black Holes: A Numerical Relativity Study | 
+## Nakamura-full [fulltext:"Nakamura waves"] total=2 
+   recid 3174128 | arXiv:2606.27431 | 2026 | cites 3 | Baumgarte, Thomas W.; Gundlach, Carsten; Hilditch, David | Critical collapse of vacuum spacetimes: Nakamura wave initial data | Phys.Rev.D 114 (2026) 044064
+   recid 1655006 | arXiv:- | 2009 | cites 0 | Bode, Tanja | The Robustness of Binary Black Hole Mergers and Waveforms | 
+## mixed-Nakamura [fulltext:"mixed Nakamura"] total=0 
+## Brill-abs-hiD [abstracts.value:"Brill wave" and abstracts.value:"dimensions"] total=2 
+   recid 777277 | arXiv:0801.1823 | 2008 | cites 9 | Korobkin, Oleg; Aksoylu, Burak; Holst, Michael; Pazos, Enrique; Tiglio, Manuel | Solving the Einstein constraint equations on multi-block triangulations using finite element methods | Class.Quant.Grav. 26 (2009) 145007
+   recid 1924757 | arXiv:- | 2010 | cites 0 | Korobkin, Oleg | Non-axisymmetric instabilities in self-gravitating tori around black holes, and solving Einstein constraints with superconvergent finite element methods | 
+## Brill-full-hiD [fulltext:"Brill waves" and fulltext:"higher dimensions" and t gravitational] total=3 
+   recid 865700 | arXiv:1008.3319 | 2010 | cites 35 | Sorkin, Evgeny | On critical collapse of gravitational waves | Class.Quant.Grav. 28 (2011) 025011
+   recid 2944628 | arXiv:2507.07636 | 2025 | cites 34 | Gundlach, Carsten; Hilditch, David; Martín-García, José M. | Critical Phenomena in Gravitational Collapse | 
+   recid 1328615 | arXiv:1411.4971 | 2014 | cites 1 | Masterson, Andrew | Evolution and Regularisation of Vacuum Brill Gravitational Waves in Spherical Polar Coordinates | 
+## GWcollapse-abs [abstracts.value:"gravitational waves" and abstracts.value:"critical collapse" and abstracts.value:"dimensions"] total=0 
+## vac-crit-abs [abstracts.value:"vacuum" and abstracts.value:"critical collapse" and date > 2018] total=10 
+   recid 2944628 | arXiv:2507.07636 | 2025 | cites 34 | Gundlach, Carsten; Hilditch, David; Martín-García, José M. | Critical Phenomena in Gravitational Collapse | 
+   recid 1752351 | arXiv:1909.00850 | 2019 | cites 29 | Baumgarte, Thomas W.; Gundlach, Carsten; Hilditch, David | Critical phenomena in the gravitational collapse of electromagnetic waves | Phys.Rev.Lett. 123 (2019) 171103
+   recid 2780754 | arXiv:2404.15839 | 2024 | cites 18 | Gundlach, Carsten; Baumgarte, Thomas W.; Hilditch, David | Simulations of gravitational collapse in null coordinates. II. Critical collapse of an axisymmetric scalar field | Phys.Rev.D 110 (2024) 024019
+   recid 1857624 | arXiv:2104.03980 | 2021 | cites 17 | Mendoza, Maria F. Perez; Baumgarte, Thomas W. | Critical phenomena in the gravitational collapse of electromagnetic dipole and quadrupole waves | Phys.Rev.D 103 (2021) 124048
+   recid 2966624 | arXiv:2509.03587 | 2025 | cites 11 | Tomašević, Marija; Wu, Chih-Hung | Quantum critical collapse abhors a naked singularity | Phys.Rev.D 113 (2026) 104029
+   recid 3215465 | arXiv:2610.20705 | 2026 | cites 3 | Wu, Chih-Hung | Quantum critical collapse in the large $D$ limit | 
+## crit-sugra-abs [abstracts.value:"critical collapse" and abstracts.value:"supergravity"] total=1 
+   recid 3212090 | arXiv:2610.07085 | 2026 | cites 0 | Khan, Imtiaz; Ullah, Niamat; Muhammad, Ali; Khan, Mussawir; Mustafa, G. +2 | Primordial black holes and scalar-induced gravitational waves in the supersymmetric 331 model from SU(6) | 
+## crit-fluid-abs [abstracts.value:"perfect fluid" and abstracts.value:"critical" and abstracts.value:"higher dimensions" and abstracts.value:"collapse"] total=2 
+   recid 783100 | arXiv:0804.1464 | 2008 | cites 28 | Alvarez-Gaume, Luis; Gomez, Cesar; Sabio Vera, Agustin; Tavanfar, Alireza; Vazquez-Mozo, Miguel A. | Critical gravitational collapse: towards a holographic understanding of the Regge region | Nucl.Phys.B 806 (2009) 327
+   recid 1860805 | arXiv:2104.11940 | 2021 | cites 4 | Bourg, Patrick; Gundlach, Carsten | Critical collapse of a spherically symmetric ultrarelativistic fluid in 2+1 dimensions | Phys.Rev.D 103 (2021) 124055
+## CPW-abs-hiD [abstracts.value:"colliding plane waves" and abstracts.value:"higher dimensional"] total=0 
+## CPW-abs-11 [abstracts.value:"colliding" and abstracts.value:"plane waves" and abstracts.value:"eleven"] total=0 
+## trapped-abs [abstracts.value:"trapped surface" and abstracts.value:"shock waves" and abstracts.value:"higher dimensions"] total=0 
+## largeD-crit-abs [abstracts.value:"large D" and abstracts.value:"critical collapse"] total=6 
+   recid 1223115 | arXiv:1303.1995 | 2013 | cites 139 | Emparan, Roberto; Grumiller, Daniel; Tanabe, Kentaro | Large-D gravity and low-D strings | Phys.Rev.Lett. 110 (2013) 251102
+   recid 1684230 | arXiv:1807.10283 | 2018 | cites 14 | Rozali, Moshe; Way, Benson | Gravitating scalar stars in the large D limit | JHEP 11 (2018) 106
+   recid 2912179 | arXiv:2504.10590 | 2025 | cites 9 | Clark, Craig R.; Pimentel, Guilherme L. | Black hole critical collapse in infinite dimensions: continuous self-similar solutions | JHEP 11 (2025) 017
+   recid 3109820 | arXiv:2601.14358 | 2026 | cites 7 | Ecker, Christian; Ecker, Florian; Grumiller, Daniel | Analytic Discrete Self-Similar Solutions of Einstein-Klein-Gordon at Large <math display="inline"><mi>D</mi></math> | Phys.Rev.Lett. 136 (2026) 191401
+   recid 3215465 | arXiv:2610.20705 | 2026 | cites 3 | Wu, Chih-Hung | Quantum critical collapse in the large $D$ limit | 
+   recid 3239746 | arXiv:2612.11898 | 2026 | cites 0 | Clark, Craig R.; Pimentel, Guilherme L. | A Guide to the Critical Collapse of a Perfect Fluid | 
+## hiD-collapse-GW-num [abstracts.value:"higher dimensions" and abstracts.value:"gravitational wave" and abstracts.value:"collapse" and abstracts.value:"numerical" and date > 2018] total=1 
+   recid 2627391 | arXiv:- | 2023 | cites 5 | Ruffini, Remo; Vereshchagin, Gregory V. | The Sixteenth Marcel Grossmann Meeting | 
+## graviton-BH-form [abstracts.value:"gravitons" and abstracts.value:"black hole formation" and abstracts.value:"dimensions" and date > 2018] total=1 
+   recid 3237891 | arXiv:2612.06779 | 2026 | cites 0 | Das, Diptarka; Sinha, Aninda | Black Hole Scales in the Gravitational S-Matrix | 
+## Sinha-Das [a Sinha, Aninda and a Das, Diptarka] total=4 
+   recid 1324474 | arXiv:- | 2014 | cites 15 | Bhattacharjee, R.; Bhattacharjee, S.S.; Basu, K.; Rajesh, P.V.; Raut, R. +14 | Level lifetimes in P32 obtained using the Doppler-shift attenuation method with thick molecular targets | Phys.Rev.C 90 (2014) 044319
+   recid 3178074 | arXiv:2607.05503 | 2026 | cites 3 | Das, Diptarka; Sinha, Aninda | Bootstrapping "black holes" at low impact parameter | 
+   recid 1504412 | arXiv:- | 2014 | cites 0 | Bhattacharjee, R.; Bhattacharjee, S.S.; Samanta, S.; Das, S.; Ghosh, N. +21 | Lifetime Measurements in $sdpf$ Nuclei with Thick Molecular Target | DAE Symp.Nucl.Phys. 59 (2014) 138
+   recid 3237891 | arXiv:2612.06779 | 2026 | cites 0 | Das, Diptarka; Sinha, Aninda | Black Hole Scales in the Gravitational S-Matrix | 
+## squashed-collapse [abstracts.value:"Bianchi IX" and abstracts.value:"collapse" and abstracts.value:"vacuum" and date > 2015] total=0 
+## cohomog2-odd [abstracts.value:"cohomogeneity-two" and abstracts.value:"collapse"] total=3 
+   recid 697840 | arXiv:gr-qc/0511064 | 2005 | cites 18 | Bizon, P.; Chmaj, T.; Rostworowski, A.; Schmidt, B.G.; Tabor, Z. | On vacuum gravitational collapse in nine dimensions | Phys.Rev.D 72 (2005) 121502
+   recid 717459 | arXiv:gr-qc/0605114 | 2006 | cites 6 | Bizon, Piotr; Schmidt, Bernd G. | How to bypass Birkhoff through extra dimensions (a simple framework for investigating the gravitational collapse in vacuum) | Int.J.Mod.Phys.D 15 (2006) 2217
+   recid 826446 | arXiv:- | 2009 | cites 0 | Szybka, Sebastian J. | Chaos and vacuum gravitational collapse | AIP Conf.Proc. 1122 (2009) 172

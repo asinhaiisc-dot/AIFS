@@ -1,0 +1,56 @@
+EG2002	a Eardley and a Giddings and t classical black hole production
+YN2002	a Yoshino and a Nambu and t hoop conjecture
+YN2003	a Yoshino and a Nambu and t grazing collision
+YR2005	a Yoshino and a Rychkov and t improved analysis
+KV2002	a Kohlprath and a Veneziano and t black holes
+GR2004	a Giddings and a Rychkov and t wavepackets
+HSR-shock	a Herdeiro and a Sampaio and t shock waves
+AG-crit-trapped	a Alvarez-Gaume and a Vazquez-Mozo and t critical formation of trapped surfaces
+AG-regge	a Alvarez-Gaume and a Vazquez-Mozo and t Regge
+YS2009	a Yoshino and a Shibata and t higher-dimensional numerical relativity
+Zilhao2010	a Zilhao and a Witek and t numerical relativity for D dimensional
+Witek-unequal	a Witek and t head-on collisions and t D=5
+ONS2011	a Okawa and a Nakao and a Shibata and t super-Planckian
+CWS2016	a Cook and a Sperhake and t higher dimensions
+SCW2019	a Sperhake and a Cook and t high-energy collision
+AELL	a Andrade and a Emparan and a Licht and t collisions
+AFS2020	a Andrade and a Figueras and a Sperhake and t cosmic censorship
+GCD1999	a Garfinkle and a Cutler and a Duncan and t Choptuik scaling
+SO2005	a Sorkin and a Oren and t Choptuik
+BPBKH	a Bland and a Kunstatter and t critical exponent
+RW2018	a Rozali and a Way and t large D
+BCS-5D	a Bizon and a Chmaj and a Schmidt and t vacuum gravitational collapse
+BCRST-9D	a Bizon and a Rostworowski and a Tabor and t nine dimensions
+SzC	a Szybka and a Chmaj and t vacuum gravitational collapse
+AGH-axdil	a Alvarez-Gaume and a Hatefi and t axion-dilaton
+Hatefi-later	a Hatefi and t axion-dilaton
+GKK2002	a Gurses and a Kahya and a Karasu and t colliding
+GP2003	a Gutperle and a Pioline and t colliding plane waves
+CCFL2004	a Chen and a Chu and a Furuta and t colliding plane waves
+VW2008	a Veneziano and a Wosiek and t S-matrix
+MO2008	a Marchesini and a Onofri and t gravitational scattering
+ACV2007	a Amati and a Ciafaloni and a Veneziano and t gravitational collapse
+ACV-all	a Amati and a Ciafaloni and a Veneziano
+CC	a Ciafaloni and a Colferai and t Planckian
+CC-all	a Ciafaloni and a Colferai and t gravitational
+GPV-string	a Guerrieri and a Penedones and a Vieira and t string theory
+GMPV-M	a Guerrieri and a Murali and a Penedones and t M-theory
+PE2018	a Pretorius and a East and t plane-fronted
+base-2305	arxiv:2305.17171
+base-2607	arxiv:2607.10843
+EP2012	a East and a Pretorius and t ultrarelativistic black hole formation
+CP2009	a Choptuik and a Pretorius and t ultra relativistic
+GSA2010	a Giddings and a Schmidt-Sommerfeld and a Andersen
+GS2007	a Giddings and a Srednicki and t black hole resonances
+DHRV-review	a Di Vecchia and a Heissenberg and a Russo and a Veneziano and t gravitational eikonal
+GV2014	a Gruzinov and a Veneziano and t massless particle collisions
+ABV2016	a Addazi and a Bianchi and a Veneziano
+CGHS-LRR	a Cardoso and a Gualtieri and a Herdeiro and a Sperhake and t numerical relativity
+GMG-LRR	a Gundlach and a Martin-Garcia and t critical phenomena in gravitational collapse
+ESTlargeD	a Emparan and a Suzuki and a Tanabe and t large D limit of general relativity
+EH-largeD	a Emparan and a Herzog and t large D
+Sorkin-critD	a Sorkin and t critical dimension
+TK2011	a Taves and a Kunstatter and t Choptuik
+BHKVO2002	a Husain and a Kunstatter and t scalar field collapse in any dimension
+CDL2003	a Cardoso and a Dias and a Lemos and t gravitational radiation in D-dimensional
+HIW	a Hollands and a Ishibashi and a Wald and t higher dimensional
