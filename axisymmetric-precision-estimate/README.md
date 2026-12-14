@@ -117,6 +117,13 @@ its output is `analysis.txt`. All [MEAS]:
   evolution adds no visible round-off noise; the initial-data solver sets kappa at 30 to 1,000.
 - Limits: one amplitude 6% from threshold, coarse grid, two lapse oscillations, one output quantity.
 
+## Code taken from nrpy
+
+`bssn/gen_axi.py` is a modified copy of `nrpy/examples/two_blackholes_collide.py` from nrpy
+(https://github.com/nrpy/nrpy, tag v2.2026.10), which is under the BSD 2-Clause License,
+"Copyright (c) 2023, Zachariah Etienne". `bssn/LICENSE-nrpy.txt` is nrpy's `LICENSE` file at that tag,
+unchanged. It also carries nrpy's notice for its TwoPunctures submodules (LGPLv2+), none of which is here.
+
 ## The calibration (`calibration/`)
 
 `collapse_T.c` is `choptuik-scaling/code/collapse.c` of https://github.com/asinhaiisc-dot/AIFS (commit 0a222cb)
@@ -156,13 +163,14 @@ drivers now use exact integer arithmetic (`exact_decimal`).
 
 ## Changes made for the repository copy
 
-This copy differs from the files delivered in the Slack thread in three places. The unmodified files are in the
+This copy differs from the files delivered in the Slack thread in four places. The unmodified files are in the
 archive attached there (`axisym_precision_deliverables.tar.gz`).
 
 - `bssn/chain2.out`, line 2: the output of `ls -la ... | cut -c1-60` ended in the first 16 characters of an
   absolute path on the machine the runs were made on; those 16 characters were replaced by the placeholder
   `<SCRATCH>`. Nothing else in that file was changed.
-- `README.md`: this section was added.
+- `bssn/LICENSE-nrpy.txt`: added on 2026-12-14 (see "Code taken from nrpy" above).
+- `README.md`: this section was added, and on 2026-12-14 the section "Code taken from nrpy".
 - `MANIFEST.sha256`: regenerated for this copy (sha256 of every file except the manifest itself).
 
 No file was left out.

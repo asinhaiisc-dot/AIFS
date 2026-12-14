@@ -49,6 +49,13 @@ are in `code/`, `scripts/` is `code/scripts/`, and `proto/runs/<run>/` is `runs/
 the form `/tmp/.../scratchpad/...` (the scripts set one at the top) refer to the machine the work was done
 on, which is not kept; edit them before running a script elsewhere.
 
+## Code taken from nrpy
+
+`code/gen_axi.py` is a modified copy of `nrpy/examples/two_blackholes_collide.py` from nrpy
+(https://github.com/nrpy/nrpy, tag v2.2026.10), which is under the BSD 2-Clause License,
+"Copyright (c) 2023, Zachariah Etienne". `code/LICENSE-nrpy.txt` is nrpy's `LICENSE` file at that tag,
+unchanged. It also carries nrpy's notice for its TwoPunctures submodules (LGPLv2+), none of which is here.
+
 ## How the prototype was run
 
 1. Environment: Python 3.13, gcc 13, `pip install nrpy` (version 2.2026.10) in a virtual environment.
